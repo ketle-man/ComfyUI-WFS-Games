@@ -1,0 +1,864 @@
+{
+  "prompts": {
+    "style": "retro artstyle, 1990s (style), arcade fighting game art, anime coloring, dramatic lighting, tarot card motif",
+    "negative": "3d, realistic, photorealistic, blurry, modern, text, watermark",
+    "gameover_negative": "smile, happy, cheerful",
+    "private_negative": "nsfw, nude, nipples, underwear, loli, child, weapon, armor",
+    "finish_negative": "gore, guro, dismemberment, decapitation, intestines",
+    "enemy": "holding a {card} tarot card",
+    "finish": "glowing tarot card floating in the air, magic aura, dramatic pose, red mist, sparks",
+    "flawless": "flawless victory, sparkles"
+  },
+  "stages": {
+    "cliff": {
+      "name": {
+        "en": "Cliff of Departure",
+        "ja": "旅立ちの崖",
+        "zh": "启程悬崖"
+      },
+      "clear_prompt": "edge of a cliff, blue sky, snowy mountains, white sun"
+    },
+    "altar": {
+      "name": {
+        "en": "Altar of Roses",
+        "ja": "薔薇の祭壇",
+        "zh": "玫瑰祭坛"
+      },
+      "clear_prompt": "temple altar, red roses and white lilies, candles, cup sword wand and pentacle on the altar"
+    },
+    "arena": {
+      "name": {
+        "en": "Golden Arena",
+        "ja": "黄金の闘技場",
+        "zh": "黄金斗技场"
+      },
+      "clear_prompt": "ancient arena ruins, golden field, yellow sky, flower petals"
+    },
+    "grave": {
+      "name": {
+        "en": "Twin Towers' Sunset",
+        "ja": "双塔の夕陽",
+        "zh": "双塔夕阳"
+      },
+      "clear_prompt": "graveyard at sunset, sun setting between two towers, river, mist"
+    },
+    "tower": {
+      "name": {
+        "en": "Tower of Lightning",
+        "ja": "雷の塔",
+        "zh": "雷之塔"
+      },
+      "clear_prompt": "stormy night, burning tower struck by lightning, rain"
+    },
+    "cosmos": {
+      "name": {
+        "en": "Sea of Stars",
+        "ja": "星の海",
+        "zh": "星之海"
+      },
+      "clear_prompt": "starry cosmos, floating tarot cards, magic circle floor, nebula"
+    },
+    "temple": {
+      "name": {
+        "en": "Sanctum of Two Pillars",
+        "ja": "双柱の神殿",
+        "zh": "双柱神殿"
+      },
+      "clear_prompt": "temple between a black pillar and a white pillar, veil of pomegranates, crescent moon, calm water"
+    },
+    "garden": {
+      "name": {
+        "en": "Garden of Plenty",
+        "ja": "豊穣の庭園",
+        "zh": "丰饶庭园"
+      },
+      "clear_prompt": "lush garden, golden wheat field, waterfall, cypress trees, flowers"
+    },
+    "throne": {
+      "name": {
+        "en": "Stone Throne",
+        "ja": "石の玉座",
+        "zh": "石之王座"
+      },
+      "clear_prompt": "stone throne decorated with ram heads, barren orange mountains, red sky"
+    },
+    "city": {
+      "name": {
+        "en": "Triumphal Gate",
+        "ja": "凱旋の門",
+        "zh": "凯旋之门"
+      },
+      "clear_prompt": "city walls and towers behind a river, golden sky, starry canopy"
+    },
+    "hell": {
+      "name": {
+        "en": "Abyssal Altar",
+        "ja": "奈落の祭壇",
+        "zh": "深渊祭坛"
+      },
+      "clear_prompt": "dark underworld cave, chained pedestal, flames, black smoke"
+    },
+    "moonland": {
+      "name": {
+        "en": "Path of the Moon",
+        "ja": "月の小径",
+        "zh": "月之小径"
+      },
+      "clear_prompt": "night path between two towers, moon with a face shedding dew, pool, wolf and dog howling"
+    },
+    "cathedral": {
+      "name": {
+        "en": "Holy Cathedral",
+        "ja": "聖なる大聖堂",
+        "zh": "神圣大教堂"
+      },
+      "clear_prompt": "gothic cathedral interior, rose window, grey pillars, candles, crossed keys emblem"
+    },
+    "eden": {
+      "name": {
+        "en": "Garden of Eden",
+        "ja": "エデンの園",
+        "zh": "伊甸园"
+      },
+      "clear_prompt": "garden of eden, tree of knowledge with apples and a serpent, tree of flames, angel in sunlight, mountain peak"
+    },
+    "peak": {
+      "name": {
+        "en": "Snowy Summit",
+        "ja": "雪の頂",
+        "zh": "雪之巅"
+      },
+      "clear_prompt": "snowy mountain summit at night, starry sky, cold wind, lantern light"
+    },
+    "heaven": {
+      "name": {
+        "en": "Wheel in the Sky",
+        "ja": "天空の輪",
+        "zh": "天空之轮"
+      },
+      "clear_prompt": "giant golden wheel in the sky among clouds, angel eagle lion and bull reading books in the corners"
+    },
+    "court": {
+      "name": {
+        "en": "Hall of Judgment",
+        "ja": "審判の間",
+        "zh": "审判之厅"
+      },
+      "clear_prompt": "courtroom hall, purple curtain between two grey pillars, golden scales, marble floor"
+    },
+    "forest": {
+      "name": {
+        "en": "Living Tree",
+        "ja": "生命の木",
+        "zh": "生命之树"
+      },
+      "clear_prompt": "forest at dawn, living T-shaped tree with green leaves, rope hanging from a branch, soft light"
+    },
+    "river": {
+      "name": {
+        "en": "Water's Edge",
+        "ja": "調和の水辺",
+        "zh": "调和水畔"
+      },
+      "clear_prompt": "calm pool at the foot of mountains, purple irises, a path leading to two peaks with a glowing golden crown of light between them, soft morning light"
+    },
+    "starpool": {
+      "name": {
+        "en": "Spring of Stars",
+        "ja": "星の泉",
+        "zh": "星之泉"
+      },
+      "clear_prompt": "night spring under a huge eight-pointed star and seven small stars, a tree with an ibis bird, starlight reflected on the water"
+    },
+    "sunwall": {
+      "name": {
+        "en": "Garden of the Sun",
+        "ja": "太陽の庭",
+        "zh": "太阳庭院"
+      },
+      "clear_prompt": "giant smiling sun with alternating straight and wavy rays, grey brick wall, tall sunflowers, bright blue sky"
+    },
+    "doomsday": {
+      "name": {
+        "en": "Day of Awakening",
+        "ja": "目覚めの日",
+        "zh": "觉醒之日"
+      },
+      "clear_prompt": "angel blowing a golden trumpet from the clouds, rays of light, icy mountains, open coffins floating on a grey sea"
+    },
+    "wreath": {
+      "name": {
+        "en": "World's Wreath",
+        "ja": "世界の環",
+        "zh": "世界之环"
+      },
+      "clear_prompt": "huge laurel wreath tied with red ribbons floating in a starry cosmos, angel eagle lion and bull in clouds at the four corners"
+    }
+  },
+  "characters": {
+    "fool": {
+      "prompt": "1boy, solo, adult, young man, blonde hair, red cap with green feather, orange floral tunic, white shirt, yellow boots, wooden staff",
+      "private": "1boy, solo, adult, young man, blonde hair, casual clothes, white shirt, sitting on grass with a small white dog, relaxed smile, upper body",
+      "win": "victory pose, staff over shoulder, small white dog jumping beside him, carefree grin, wind, cowboy shot",
+      "ending": "walking toward the horizon with a bundle on his staff, white dog following, sunrise, back view, looking back with a smile",
+      "gameover": "lying on the ground, dropped staff, dog licking his face, dizzy, dusk",
+      "intro": {
+        "en": "Where am I going? No idea! That's the fun part.",
+        "ja": "どこへ行くのかって？　知らないよ！　だから楽しいんだ。",
+        "zh": "要去哪里？不知道！所以才有趣嘛。"
+      },
+      "winq": {
+        "en": "Oops, sorry! I tripped and... won?",
+        "ja": "おっと、ごめん！　転んだら……勝っちゃった？",
+        "zh": "哎呀，抱歉！摔了一跤……就赢了？"
+      },
+      "ending_story": [
+        {
+          "en": "Noa held every card in his hands - and tossed them into the wind.",
+          "ja": "すべてのカードを手にしたノアは、それを風の中へ放り投げた。",
+          "zh": "诺亚将所有的牌握在手中——然后把它们抛向了风中。"
+        },
+        {
+          "en": "\"A journey you already know the end of is boring, right?\" Number zero sets out again.",
+          "ja": "「行き先の分かる旅なんてつまらないだろ？」　数字のない少年は、また歩き出す。",
+          "zh": "“知道终点的旅程多无聊啊？”没有数字的少年再次启程。"
+        }
+      ]
+    },
+    "magician": {
+      "prompt": "1girl, solo, adult, long black hair, red robe over white dress, golden infinity symbol above head, holding a white magic wand",
+      "private": "1girl, solo, adult, long black hair, casual clothes, white blouse, red skirt, reading a book in a library, gentle smile, upper body",
+      "win": "victory pose, raising a glowing wand to the sky, fire water wind and earth orbs circling around her, confident smile, cowboy shot",
+      "ending": "standing before a grand altar, four elemental lights, infinity symbol shining above her head, robe fluttering, serene smile",
+      "gameover": "kneeling on the floor, broken wand, scattered roses, tears, defeated, upper body",
+      "intro": {
+        "en": "All four elements answer to me. Shall I show you?",
+        "ja": "四つの元素はすべて私のもの。見せてあげましょうか？",
+        "zh": "四大元素皆听我号令。要让你见识一下吗？"
+      },
+      "winq": {
+        "en": "As above, so below. You simply fell.",
+        "ja": "上なるものは下なるもののごとし。あなたは落ちただけ。",
+        "zh": "如其在上，如其在下。你只是坠落了而已。"
+      },
+      "ending_story": [
+        {
+          "en": "With all the Arcana gathered, Mira's wand drew a circle of light without end.",
+          "ja": "アルカナをすべて集めたミラの杖が、終わりのない光の輪を描いた。",
+          "zh": "集齐所有大阿卡纳后，米拉的魔杖画出了永无止境的光环。"
+        },
+        {
+          "en": "\"Will is the first of all magic.\" The new world begins with her one word.",
+          "ja": "「意志こそがすべての魔法のはじまり」　新しい世界は、彼女の一言から始まる。",
+          "zh": "“意志是一切魔法的开端。”新的世界由她的一句话开始。"
+        }
+      ]
+    },
+    "strength": {
+      "prompt": "1girl, solo, adult, muscular woman, auburn hair, flower crown, white sleeveless dress, lion mane cape, golden gauntlets",
+      "private": "1girl, solo, adult, auburn hair, flower crown, casual clothes, white sundress, hugging a big gentle lion, laughing, upper body",
+      "win": "victory pose, flexing arm, a great lion roaring beside her, flower petals, bright smile, cowboy shot",
+      "ending": "sitting on a hill of golden flowers, resting against a sleeping lion, sunset, peaceful smile",
+      "gameover": "on her knees, exhausted, torn cape, lion lying beside her, sad, upper body",
+      "intro": {
+        "en": "True strength is gentle. ...But I won't hold back!",
+        "ja": "本当の力はやさしいもの。……でも手加減はしないよ！",
+        "zh": "真正的力量是温柔的。……不过我可不会手下留情！"
+      },
+      "winq": {
+        "en": "Good fight! Want to come pet my lion?",
+        "ja": "いい勝負だった！　うちのライオン、なでてく？",
+        "zh": "打得好！要来摸摸我的狮子吗？"
+      },
+      "ending_story": [
+        {
+          "en": "Leona closed her hand around the cards - not to rule, but to protect.",
+          "ja": "レオナはカードを握りしめた。支配するためではなく、守るために。",
+          "zh": "蕾欧娜握紧了牌——不是为了统治，而是为了守护。"
+        },
+        {
+          "en": "Her lion yawned beside her. The gentlest strength now watched over the world.",
+          "ja": "傍らでライオンがあくびをした。いちばんやさしい力が、世界を見守っている。",
+          "zh": "身旁的狮子打了个哈欠。最温柔的力量守望着这个世界。"
+        }
+      ]
+    },
+    "death": {
+      "prompt": "1girl, solo, adult, pale skin, white hair, black hooded cloak, skull mask pushed aside, black armor, red eyes, holding a giant scythe",
+      "private": "1girl, solo, adult, pale skin, white hair, red eyes, casual clothes, black sweater, holding a white flower, shy smile, upper body",
+      "win": "standing with a giant scythe, black cloak billowing, setting sun between two towers behind, cold gaze, cowboy shot",
+      "ending": "removing her skull mask at dawn, white rose in hand, gentle smile, sunrise between two towers",
+      "gameover": "collapsed on a grave, broken scythe, cloak torn, eyes closed, mist, upper body",
+      "intro": {
+        "en": "I am not an end. I am a change.",
+        "ja": "私は終わりではない。変化だ。",
+        "zh": "我并非终结。我是变化。"
+      },
+      "winq": {
+        "en": "Your old self is gone. Be reborn.",
+        "ja": "古いお前は刈り取った。生まれ変わるがいい。",
+        "zh": "旧的你已被收割。重生吧。"
+      },
+      "ending_story": [
+        {
+          "en": "Mors gathered every card, then swung her scythe once more - at the old world.",
+          "ja": "すべてのカードを集めたモルスは、もう一度だけ鎌を振るった。古い世界に向けて。",
+          "zh": "莫尔丝集齐了所有的牌，再一次挥动镰刀——斩向旧的世界。"
+        },
+        {
+          "en": "From what was cut away, new buds sprouted. Behind the mask, she was smiling.",
+          "ja": "刈り取られた跡から、新しい芽が生まれた。仮面の下で、彼女はほほえんでいた。",
+          "zh": "被割去之处萌发出新芽。面具之下，她在微笑。"
+        }
+      ]
+    },
+    "tower": {
+      "prompt": "1boy, solo, adult, giant muscular man, stone armor with glowing orange cracks, golden crown, beard, lightning around him",
+      "private": "1boy, solo, adult, giant muscular man, beard, casual clothes, simple tunic, rebuilding a stone wall, gentle smile, upper body",
+      "win": "victory pose, raising stone fist, lightning striking behind him, burning tower, roaring, cowboy shot",
+      "ending": "laying the first stone of a new tower at dawn, crown set aside on the ground, calm smile, rubble around",
+      "gameover": "kneeling among rubble, cracked armor, fallen crown, rain, despair, upper body",
+      "intro": {
+        "en": "Everything built on lies must fall. Starting with you!",
+        "ja": "偽りの上に建つものは、すべて崩れる。まずはお前からだ！",
+        "zh": "建立在谎言之上的一切终将崩塌。先从你开始！"
+      },
+      "winq": {
+        "en": "Crumble! Only the truth remains standing.",
+        "ja": "崩れ落ちろ！　立っていられるのは真実だけだ。",
+        "zh": "崩塌吧！唯有真实屹立不倒。"
+      },
+      "ending_story": [
+        {
+          "en": "Babel struck the gathered cards with lightning. The tower of false pride crumbled away.",
+          "ja": "バベルは集めたカードに雷を落とした。偽りの誇りの塔が崩れ去る。",
+          "zh": "巴别向集齐的牌降下雷霆。虚伪傲慢之塔轰然崩塌。"
+        },
+        {
+          "en": "From the rubble, he laid a single stone. \"This time, I build it on the truth.\"",
+          "ja": "瓦礫の中から、彼は石をひとつ置いた。「今度は真実の上に建てよう」",
+          "zh": "他从瓦砾中放下了一块石头。“这次，要建在真实之上。”"
+        }
+      ]
+    },
+    "priestess": {
+      "prompt": "1girl, solo, adult, long silver-blue hair, lunar crown with full moon and crescents, blue robe over white dress, equal-armed cross on chest, holding a scroll, calm",
+      "private": "1girl, solo, adult, long silver-blue hair, casual clothes, white cardigan, reading a book by a window at night, moonlight, gentle smile, upper body",
+      "win": "standing between a black pillar and a white pillar, scroll half open, glowing moon crown, serene gaze, cowboy shot",
+      "ending": "sitting on a throne between two pillars at night, crescent moon at her feet, veil of pomegranates behind her, mysterious smile",
+      "gameover": "kneeling by a dark pool, torn veil, fallen moon crown, tears, night, upper body",
+      "intro": {
+        "en": "Some things are known only in silence. Shall I teach you?",
+        "ja": "沈黙の中でしか知り得ないものがある。教えてあげましょうか？",
+        "zh": "有些事只能在沉默中领悟。要我教你吗？"
+      },
+      "winq": {
+        "en": "You saw only the surface of the water.",
+        "ja": "あなたが見たのは、水面だけ。",
+        "zh": "你看到的，只是水面而已。"
+      },
+      "ending_story": [
+        {
+          "en": "Sophia held the gathered cards to the moonlight and read what was written behind them.",
+          "ja": "ソフィアは集めたカードを月光にかざし、その裏に書かれたものを読んだ。",
+          "zh": "索菲亚将集齐的牌举向月光，读出了写在背面的东西。"
+        },
+        {
+          "en": "\"The answer was never in the cards.\" She closed the scroll, and the veil fell quiet once more.",
+          "ja": "「答えはカードの中にはなかった」　巻物を閉じると、ヴェールは再び静かに揺れた。",
+          "zh": "“答案从来不在牌中。”她合上卷轴，面纱再次静静飘动。"
+        }
+      ]
+    },
+    "empress": {
+      "prompt": "1girl, solo, adult, golden wavy hair, crown of twelve stars, myrtle wreath, white gown with pomegranate pattern, heart-shaped shield with venus symbol, golden scepter",
+      "private": "1girl, solo, adult, golden wavy hair, casual clothes, sundress, straw hat, holding a basket of fruit in a wheat field, laughing, upper body",
+      "win": "standing in a golden wheat field, raising her scepter, flowers blooming around her, warm smile, cowboy shot",
+      "ending": "resting on cushions in a lush garden by a waterfall, surrounded by flowers and wheat, crown of stars shining, motherly smile",
+      "gameover": "sitting on withered grass, broken scepter, wilted flowers, sad, upper body",
+      "intro": {
+        "en": "Everything grows in my garden. Even your defeat.",
+        "ja": "わたくしの庭では何でも育つの。あなたの敗北もね。",
+        "zh": "在我的庭园里万物生长。包括你的失败。"
+      },
+      "winq": {
+        "en": "There, there. Rest now and grow stronger.",
+        "ja": "よしよし。ゆっくり休んで、また強くなりなさい。",
+        "zh": "好了好了。好好休息，再变得更强吧。"
+      },
+      "ending_story": [
+        {
+          "en": "Flora sowed the gathered cards into the earth like seeds.",
+          "ja": "フローラは集めたカードを、種のように大地へまいた。",
+          "zh": "芙罗拉把集齐的牌像种子一样撒进了大地。"
+        },
+        {
+          "en": "By spring they had grown into a field of flowers. \"Fate should grow, not be decided.\"",
+          "ja": "春が来るころ、それは一面の花畑になった。「運命は決めるものじゃない。育てるものよ」",
+          "zh": "到了春天，它们长成了一片花海。“命运不该被决定，而该被培育。”"
+        }
+      ]
+    },
+    "emperor": {
+      "prompt": "1boy, solo, adult, old man, long white beard, golden crown with ram horns, steel armor under red robe, holding an ankh scepter and a golden orb, stern",
+      "private": "1boy, solo, adult, old man, long white beard, casual clothes, simple robe, playing chess in a garden, calm smile, upper body",
+      "win": "seated on a stone throne with ram heads, ankh scepter raised, red cape, commanding gaze, cowboy shot",
+      "ending": "standing on a castle balcony over barren mountains at dawn, holding orb and scepter, crown gleaming, dignified smile",
+      "gameover": "kneeling before an empty throne, crown fallen, cracked armor, despair, upper body",
+      "intro": {
+        "en": "Order is strength. Kneel, and it will be over quickly.",
+        "ja": "秩序こそ力。ひざまずけ、すぐに終わらせてやる。",
+        "zh": "秩序即是力量。跪下，很快就会结束。"
+      },
+      "winq": {
+        "en": "Know your place. That is the law of this world.",
+        "ja": "己の分をわきまえよ。それがこの世の法だ。",
+        "zh": "认清你的位置。这就是这个世界的法则。"
+      },
+      "ending_story": [
+        {
+          "en": "Magnus laid the gathered cards before his throne and wrote a new law upon them.",
+          "ja": "マグナスは集めたカードを玉座の前に並べ、その上に新たな法を記した。",
+          "zh": "马格努斯将集齐的牌摆在王座前，在上面写下了新的法律。"
+        },
+        {
+          "en": "\"Fate too shall answer to order.\" From that day on, the stars moved by his decree.",
+          "ja": "「運命もまた、秩序に従うべし」　その日から、星々は彼の定めに従って巡りはじめた。",
+          "zh": "“命运也须服从秩序。”自那天起，群星依照他的法令运转。"
+        }
+      ]
+    },
+    "chariot": {
+      "prompt": "1boy, solo, adult, young man, short brown hair, laurel crown with an eight-pointed star, silver armor with crescent moon pauldrons, navy cape with stars, holding a sword",
+      "private": "1boy, solo, adult, young man, short brown hair, casual clothes, t-shirt, washing a chariot by a river, grinning, upper body",
+      "win": "standing on a chariot pulled by a black sphinx and a white sphinx, sword raised, starry canopy above, triumphant, cowboy shot",
+      "ending": "riding a chariot through a city gate at sunrise, crowds cheering, cape flowing, confident smile",
+      "gameover": "lying beside an overturned chariot, broken sword, cape torn, dust, upper body",
+      "intro": {
+        "en": "Forward! Nothing stops my wheels!",
+        "ja": "前進あるのみ！　この車輪は誰にも止められない！",
+        "zh": "唯有前进！谁也挡不住我的车轮！"
+      },
+      "winq": {
+        "en": "Victory goes to whoever doesn't stop!",
+        "ja": "勝利は止まらなかった者のものだ！",
+        "zh": "胜利属于永不停步的人！"
+      },
+      "ending_story": [
+        {
+          "en": "Ares bound the gathered cards to the reins of his chariot.",
+          "ja": "アレスは集めたカードを、戦車の手綱に結びつけた。",
+          "zh": "阿瑞斯把集齐的牌系在了战车的缰绳上。"
+        },
+        {
+          "en": "The black and white sphinxes ran as one. \"Fate isn't a road you're given. It's the one you drive.\"",
+          "ja": "黒と白のスフィンクスが同じ方向へ駆けだす。「運命は与えられた道じゃない。自分で走る道だ」",
+          "zh": "黑白两头斯芬克斯朝同一个方向奔去。“命运不是被给予的路，而是自己驾驭的路。”"
+        }
+      ]
+    },
+    "devil": {
+      "prompt": "1boy, solo, adult, demon man, red skin, curved ram horns, inverted pentagram on forehead, bat wings, pointed tail, goat legs, holding a torch pointing down, chains",
+      "private": "1boy, solo, adult, demon man, red skin, curved horns, casual clothes, black hoodie, drinking coffee at a cafe, smirking, upper body",
+      "win": "perched on a black pedestal with chains, wings spread, torch blazing, sinister grin, cowboy shot",
+      "ending": "sitting on a throne of chains in the underworld, contracts floating around him, flames, satisfied grin",
+      "gameover": "bound by his own chains, wings torn, torch extinguished, defeated, upper body",
+      "intro": {
+        "en": "Sign here. All it costs is your soul. Cheap, isn't it?",
+        "ja": "ここに署名を。代償は魂ひとつ。安いものだろう？",
+        "zh": "在这里签名。代价只是一个灵魂。很便宜吧？"
+      },
+      "winq": {
+        "en": "The contract is sealed. You belong to me now.",
+        "ja": "契約成立だ。お前はもう私のものだ。",
+        "zh": "契约成立。你现在是我的了。"
+      },
+      "ending_story": [
+        {
+          "en": "Mephisto turned every gathered card into a contract.",
+          "ja": "メフィストは集めたカードを、一枚残らず契約書に変えた。",
+          "zh": "梅菲斯特把集齐的牌一张不剩地变成了契约书。"
+        },
+        {
+          "en": "\"Fate is just a desire you haven't written down yet.\" Somewhere, another chain rattled.",
+          "ja": "「運命とは、まだ書かれていない欲望のことさ」　どこかで、また鎖の鳴る音がした。",
+          "zh": "“所谓命运，不过是尚未写下的欲望罢了。”某处又传来了锁链的声响。"
+        }
+      ]
+    },
+    "moon": {
+      "prompt": "1girl, solo, adult, long silver hair, wolf ears, wolf tail, amber eyes, indigo leotard with crescent emblem, dewdrop pattern, holding a crescent blade",
+      "private": "1girl, solo, adult, long silver hair, wolf ears, casual clothes, oversized sweater, sitting on a windowsill gazing at the full moon, sleepy smile, upper body",
+      "win": "standing on a moonlit path between two towers, crescent blade raised, wolf and dog howling beside her, cowboy shot",
+      "ending": "sitting by a pool under a giant moon with a face, a wolf and a dog asleep beside her, dew falling like stars, dreamy smile",
+      "gameover": "lying on a misty path, crescent blade dropped, ears drooping, moon hidden by clouds, upper body",
+      "intro": {
+        "en": "Is what you see real? ...Want to find out?",
+        "ja": "あなたの見ているものは本物？……確かめてみる？",
+        "zh": "你看到的是真的吗？……要确认一下吗？"
+      },
+      "winq": {
+        "en": "Was it a dream? Or was it you?",
+        "ja": "夢だったのかな？　それとも、あなただったのかな？",
+        "zh": "是梦吗？还是说，是你呢？"
+      },
+      "ending_story": [
+        {
+          "en": "Luna scattered the gathered cards across the surface of the pool.",
+          "ja": "ルナは集めたカードを、池の水面に散らした。",
+          "zh": "露娜把集齐的牌撒在了池水的水面上。"
+        },
+        {
+          "en": "Reflected in the moonlight, each one showed a different future. \"Choosing one would be such a waste.\"",
+          "ja": "月明かりに映るカードは、一枚ごとに違う未来を見せた。「ひとつに決めるなんて、もったいないよ」",
+          "zh": "映在月光下的每一张牌都显现出不同的未来。“只选一个，太可惜了。”"
+        }
+      ]
+    },
+    "hierophant": {
+      "prompt": "1boy, solo, adult, old man, short white beard, triple papal tiara, red robe, white pallium with black crosses, crossed keys at the waist, triple cross staff",
+      "private": "1boy, solo, adult, old man, short white beard, casual clothes, cardigan, feeding pigeons in a plaza, kind smile, upper body",
+      "win": "standing before a cathedral altar, raising a triple cross staff, blessing gesture, rose window behind, solemn, cowboy shot",
+      "ending": "seated on a throne between two grey pillars, two kneeling acolytes, crossed keys at his feet, giving a blessing, warm smile",
+      "gameover": "kneeling in a ruined cathedral, fallen tiara, broken staff, despair, upper body",
+      "intro": {
+        "en": "Repent. The heavens may yet forgive you.",
+        "ja": "悔い改めよ。天はまだ、汝を許すやもしれぬ。",
+        "zh": "忏悔吧。上天或许还会宽恕你。"
+      },
+      "winq": {
+        "en": "Go in peace. And do not stray again.",
+        "ja": "安らかに行け。二度と道を外れぬように。",
+        "zh": "安心去吧。别再误入歧途。"
+      },
+      "ending_story": [
+        {
+          "en": "Benedict bound the gathered cards into a single holy book.",
+          "ja": "ベネディクトは集めたカードを、一冊の聖典に綴じた。",
+          "zh": "本笃将集齐的牌装订成了一本圣典。"
+        },
+        {
+          "en": "\"Fate needs a teacher, not a master.\" And the old keys opened a new gate.",
+          "ja": "「運命に必要なのは支配者ではない、導き手だ」　古い鍵が、新しい扉を開いた。",
+          "zh": "“命运需要的不是主宰，而是引路人。”古老的钥匙打开了新的门扉。"
+        }
+      ]
+    },
+    "lovers": {
+      "prompt": "1girl, solo, adult, strawberry blonde hair, rose flower crown, white angel wings, white dress with pink ribbon, heart on chest, holding a golden bow",
+      "private": "1girl, solo, adult, strawberry blonde hair, casual clothes, pink blouse, holding a heart-shaped chocolate box, shy smile, upper body",
+      "win": "flying above the garden of eden, bow drawn with a heart-tipped arrow, wings spread, sunlight, playful wink, cowboy shot",
+      "ending": "sitting under the tree of knowledge holding an apple, two lovers in the distance, angel wings, gentle smile, sunset",
+      "gameover": "fallen on the grass, broken bow, wings drooping, tears, upper body",
+      "intro": {
+        "en": "One arrow and you'll fall for me. Promise!",
+        "ja": "矢が一本当たれば、あなたはもう私に夢中。約束するよ！",
+        "zh": "只要一箭，你就会迷上我。我保证！"
+      },
+      "winq": {
+        "en": "See? You couldn't resist me.",
+        "ja": "ほらね？　私には逆らえないでしょ。",
+        "zh": "看吧？你根本抗拒不了我。"
+      },
+      "ending_story": [
+        {
+          "en": "Eden tied the gathered cards together with a red thread.",
+          "ja": "エデンは集めたカードを、赤い糸で一枚ずつ結び合わせた。",
+          "zh": "伊甸用红线把集齐的牌一张张系在一起。"
+        },
+        {
+          "en": "\"Fate is just two hearts choosing each other.\" Somewhere, two people met for the first time.",
+          "ja": "「運命って、ふたつの心が選び合うことだよ」　どこかで、ふたりが初めて出会った。",
+          "zh": "“命运就是两颗心彼此选择。”在某处，两个人初次相遇了。"
+        }
+      ]
+    },
+    "hermit": {
+      "prompt": "1boy, solo, adult, old man, long white beard, grey hooded cloak, holding a lantern with a six-pointed star inside, wooden staff, eyes closed",
+      "private": "1boy, solo, adult, old man, long white beard, casual clothes, knitted sweater, reading by a fireplace in a mountain hut, peaceful, upper body",
+      "win": "standing alone on a snowy summit at night, raising a glowing lantern, staff in hand, starry sky, cowboy shot",
+      "ending": "walking down a snowy mountain path at dawn, lantern still glowing, footprints behind him, serene",
+      "gameover": "sitting in the snow, lantern extinguished, staff fallen, cold darkness, upper body",
+      "intro": {
+        "en": "I sought the truth alone. You are merely in the way.",
+        "ja": "わしは独りで真理を探してきた。お主は、ただの通りすがりよ。",
+        "zh": "我一直独自追寻真理。你不过是个过客。"
+      },
+      "winq": {
+        "en": "Look within. The light was always yours.",
+        "ja": "己の内を見よ。灯はずっとお主の中にあった。",
+        "zh": "看看你的内心。那盏灯一直在你心中。"
+      },
+      "ending_story": [
+        {
+          "en": "Ordo placed the gathered cards inside his lantern.",
+          "ja": "オルドは集めたカードを、ランタンの中にしまった。",
+          "zh": "奥尔多把集齐的牌放进了提灯里。"
+        },
+        {
+          "en": "The light grew no brighter. \"The answer was the walking itself.\" He set off once more.",
+          "ja": "灯はひとつも明るくならなかった。「答えは、歩くことそのものだったか」　彼はまた歩き出す。",
+          "zh": "灯光丝毫没有变亮。“答案原来就是行走本身啊。”他再次启程。"
+        }
+      ]
+    },
+    "wheel": {
+      "prompt": "1girl, solo, adult, blue twintails, golden bodice, blue skirt with alchemical symbols, giant golden wheel behind her, holding a small spinning wheel, confident grin",
+      "private": "1girl, solo, adult, blue twintails, casual clothes, hoodie, playing with dice at a cafe table, laughing, upper body",
+      "win": "standing before a giant spinning golden wheel in the sky, clouds, coins and cards flying, victory pose, wink, cowboy shot",
+      "ending": "sitting on top of the giant wheel among clouds, four winged creatures reading books around her, carefree smile",
+      "gameover": "slumped against a stopped wheel, dice showing ones, dejected, upper body",
+      "intro": {
+        "en": "Heads or tails? Either way, I win. ...Probably!",
+        "ja": "表か裏か。どっちでも私の勝ち……たぶんね！",
+        "zh": "正面还是反面？不管哪个都是我赢……大概吧！"
+      },
+      "winq": {
+        "en": "Lucky me! Better luck next spin.",
+        "ja": "ツイてる！　次の回転に期待してね。",
+        "zh": "运气真好！期待你下一轮吧。"
+      },
+      "ending_story": [
+        {
+          "en": "Fortuna shuffled all the gathered cards and threw them into the wheel.",
+          "ja": "フォルトゥナは集めたカードを全部まぜて、輪の中へ放り込んだ。",
+          "zh": "福尔图娜把集齐的牌全部洗乱，扔进了轮中。"
+        },
+        {
+          "en": "The wheel kept turning, never stopping on one card. \"Not knowing is the fun part.\"",
+          "ja": "輪は回り続け、一枚のカードに止まることはなかった。「わからないから、面白いんだよ」",
+          "zh": "轮子不停转动，从未停在任何一张牌上。“正因为不知道，才有趣嘛。”"
+        }
+      ]
+    },
+    "justice": {
+      "prompt": "1girl, solo, adult, long dark red hair, square-jeweled golden crown, red robe, green cloak, upright sword in right hand, golden scales in left hand, stern",
+      "private": "1girl, solo, adult, long dark red hair, casual clothes, white shirt, reading a law book in a library, small smile, upper body",
+      "win": "seated between two pillars before a purple curtain, sword raised upright, scales balanced, stern gaze, cowboy shot",
+      "ending": "standing on courthouse steps at dawn, scales perfectly balanced, sword lowered, crowd below, calm smile",
+      "gameover": "kneeling with a broken sword, scales tipped and fallen, crown askew, upper body",
+      "intro": {
+        "en": "Your deeds will be weighed. Prepare yourself.",
+        "ja": "汝の行いを量る。覚悟せよ。",
+        "zh": "你的所作所为将被衡量。做好觉悟吧。"
+      },
+      "winq": {
+        "en": "The scales have spoken. The verdict is final.",
+        "ja": "天秤は答えを出した。判決は覆らない。",
+        "zh": "天秤已作出裁决。判决不可更改。"
+      },
+      "ending_story": [
+        {
+          "en": "Astraea placed every gathered card upon her scales.",
+          "ja": "アストレアは集めたカードを、一枚残らず天秤に載せた。",
+          "zh": "阿斯特莱雅把集齐的牌一张不剩地放上了天秤。"
+        },
+        {
+          "en": "The scales balanced perfectly. \"Fate should be fair to all.\" Her sword was sheathed at last.",
+          "ja": "天秤はぴたりと釣り合った。「運命は、誰にとっても公平であるべきだ」　剣はようやく鞘に収まった。",
+          "zh": "天秤完美平衡。“命运应当对所有人公平。”她的剑终于收入鞘中。"
+        }
+      ]
+    },
+    "hanged": {
+      "prompt": "1boy, solo, adult, young man, golden shoulder-length hair, glowing halo, blue tunic with gold buttons, red tights, yellow shoes, rope over shoulder, serene eyes closed",
+      "private": "1boy, solo, adult, young man, golden hair, casual clothes, hanging upside down from a tree branch in a park, laughing, upper body",
+      "win": "hanging upside down by one foot from a living tree, halo glowing, arms behind back, peaceful smile, cowboy shot",
+      "ending": "sitting on a branch of the living tree at dawn, halo shining, rope coiled beside him, calm enlightened smile",
+      "gameover": "tangled in his own rope on the ground, halo flickering, dizzy, upper body",
+      "intro": {
+        "en": "Turn the world upside down and you'll see it clearly.",
+        "ja": "世界を逆さにしてみると、よく見えるんだ。",
+        "zh": "把世界倒过来看，就看得很清楚了。"
+      },
+      "winq": {
+        "en": "Now you see it from my side too.",
+        "ja": "ほら、君にもこっち側が見えただろう？",
+        "zh": "你看，现在你也能看到这边了吧？"
+      },
+      "ending_story": [
+        {
+          "en": "Odin hung the gathered cards upside down from the living tree.",
+          "ja": "オーディンは集めたカードを、生命の木に逆さに吊るした。",
+          "zh": "奥丁把集齐的牌倒挂在了生命之树上。"
+        },
+        {
+          "en": "Reversed, every card showed its hidden meaning. \"Sacrifice was the key to seeing.\"",
+          "ja": "逆さになったカードは、みな隠された意味を見せた。「見るためには、手放すことが必要だった」",
+          "zh": "倒转过来的牌都显现出了隐藏的含义。“想要看见，就必须舍弃。”"
+        }
+      ]
+    },
+    "temperance": {
+      "prompt": "1girl, solo, adult, angel, red wings, auburn hair, golden circle on forehead, white robe, orange triangle in a square on the chest, pouring water between two golden cups, eyes closed, serene",
+      "private": "1girl, solo, adult, auburn hair, casual clothes, apron, mixing drinks behind a cafe counter, gentle smile, upper body",
+      "win": "standing with one foot in a pool, pouring glowing water between two cups, red wings spread, irises, mountain path with a crown of light behind, cowboy shot",
+      "ending": "sitting by a calm pool at dawn, two cups resting beside her, water perfectly still, red wings folded, peaceful smile",
+      "gameover": "kneeling by a muddy pool, spilled cups, wings drooping, upper body",
+      "intro": {
+        "en": "Too much of anything breaks it. Let me balance you.",
+        "ja": "何事も、過ぎれば壊れるもの。あなたを整えてあげる。",
+        "zh": "凡事过度就会崩坏。让我来调和你吧。"
+      },
+      "winq": {
+        "en": "There. Neither too much nor too little.",
+        "ja": "これでいい。多すぎず、少なすぎず。",
+        "zh": "这样就好。不多也不少。"
+      },
+      "ending_story": [
+        {
+          "en": "Iris poured the gathered cards from one cup into the other.",
+          "ja": "イリスは集めたカードを、ひとつの杯からもうひとつの杯へ注いだ。",
+          "zh": "伊莉丝把集齐的牌从一个杯子倒进了另一个杯子。"
+        },
+        {
+          "en": "Fortune and misfortune mixed into one. \"Fate tastes best when it is balanced.\"",
+          "ja": "幸運と不運がひとつに混ざり合う。「運命は、釣り合っているのがいちばん美味しいの」",
+          "zh": "幸运与不幸融为一体。“命运要平衡才最美味。”"
+        }
+      ]
+    },
+    "star": {
+      "prompt": "1girl, solo, adult, long silver-blue hair, eight-pointed star tiara, light blue sheer short dress, holding two water jugs, kneeling by a spring, starry night, gentle smile",
+      "private": "1girl, solo, adult, long silver-blue hair, casual clothes, oversized sweater, looking through a telescope on a balcony at night, upper body",
+      "win": "standing on the edge of a spring under a giant eight-pointed star, pouring water from two jugs, stars falling, hopeful smile, cowboy shot",
+      "ending": "lying on the grass under a sky full of stars, one jug at her side, a shooting star overhead, making a wish",
+      "gameover": "sitting alone in the dark, starless sky, empty jugs, tears, upper body",
+      "intro": {
+        "en": "Make a wish. I'll grant it... after I win.",
+        "ja": "願いごとをどうぞ。叶えてあげる……私が勝ったらね。",
+        "zh": "许个愿吧。我会帮你实现……等我赢了以后。"
+      },
+      "winq": {
+        "en": "Don't lose hope. The stars are still shining.",
+        "ja": "希望を捨てないで。星はまだ輝いてるから。",
+        "zh": "别放弃希望。星星还在闪耀。"
+      },
+      "ending_story": [
+        {
+          "en": "Stella scattered the gathered cards across the night sky.",
+          "ja": "ステラは集めたカードを、夜空いっぱいに撒いた。",
+          "zh": "斯黛拉把集齐的牌撒满了夜空。"
+        },
+        {
+          "en": "Each one became a new star. \"Now everyone can make a wish.\"",
+          "ja": "一枚一枚が新しい星になった。「これで、誰でも願いごとができるね」",
+          "zh": "每一张都化作了新的星星。“这样，谁都能许愿了。”"
+        }
+      ]
+    },
+    "sun": {
+      "prompt": "1boy, solo, young man, short golden hair, sunflower crown, red feather, white tunic with a sun emblem, golden sash, holding a red banner, bright grin, sunlight",
+      "private": "1boy, solo, young man, short golden hair, casual clothes, t-shirt, eating watermelon on a porch in summer, big grin, upper body",
+      "win": "riding a white horse in front of a brick wall with sunflowers, waving a red banner, giant smiling sun behind, cowboy shot",
+      "ending": "lying in a field of sunflowers at noon, red banner planted beside him, white horse grazing, laughing",
+      "gameover": "sitting under a grey cloudy sky, wilted sunflowers, torn banner, sulking, upper body",
+      "intro": {
+        "en": "Ha! What a great day for a fight!",
+        "ja": "はは!　戦うにはもってこいの天気だな!",
+        "zh": "哈!今天真是打架的好天气!"
+      },
+      "winq": {
+        "en": "Cheer up! The sun will rise again tomorrow!",
+        "ja": "元気出せよ!　明日もまた日は昇るからさ!",
+        "zh": "打起精神!明天太阳照样升起!"
+      },
+      "ending_story": [
+        {
+          "en": "Helio held the gathered cards up to the sun.",
+          "ja": "ヘリオは集めたカードを、太陽にかざした。",
+          "zh": "赫利欧把集齐的牌举向了太阳。"
+        },
+        {
+          "en": "Every shadow on them disappeared. \"See? Fate was bright all along!\"",
+          "ja": "カードの影はひとつ残らず消えた。「ほらな、運命はずっと明るかったんだ!」",
+          "zh": "牌上的阴影全都消失了。“看吧,命运一直都很明亮!”"
+        }
+      ]
+    },
+    "judgement": {
+      "prompt": "1girl, solo, adult, angel, large white and blue wings, golden wavy hair, thin golden circlet, white and blue robe, golden breastplate with a red cross, holding a golden trumpet with a white banner bearing a red cross",
+      "private": "1girl, solo, adult, golden wavy hair, casual clothes, choir robe, practicing the trumpet in an empty music room, upper body",
+      "win": "hovering among clouds, blowing a golden trumpet, rays of light, people rising from coffins below, wings spread wide, cowboy shot",
+      "ending": "standing on a cloud at dawn, trumpet lowered, crowds below looking up in awe, gentle smile",
+      "gameover": "fallen on a cloud, dented trumpet, torn banner, wings folded, upper body",
+      "intro": {
+        "en": "The trumpet sounds. Rise, and be judged.",
+        "ja": "ラッパは鳴った。目覚めよ、そして裁きを受けよ。",
+        "zh": "号角已经吹响。醒来吧,接受审判。"
+      },
+      "winq": {
+        "en": "You have been called. Now go and live anew.",
+        "ja": "あなたは呼ばれたのです。新しく生き直しなさい。",
+        "zh": "你已被召唤。去重新活一次吧。"
+      },
+      "ending_story": [
+        {
+          "en": "Seraphina blew her trumpet over the gathered cards.",
+          "ja": "セラフィナは集めたカードの上で、ラッパを吹き鳴らした。",
+          "zh": "塞拉菲娜在集齐的牌上吹响了号角。"
+        },
+        {
+          "en": "Every sealed card woke up at once. \"No fate is ever over. It can always begin again.\"",
+          "ja": "封じられていたカードが一斉に目を覚ます。「終わった運命なんてない。いつでも、始め直せる」",
+          "zh": "被封印的牌一齐苏醒。“没有哪种命运是终结。随时都能重新开始。”"
+        }
+      ]
+    },
+    "world": {
+      "prompt": "1girl, solo, adult, long black hair, laurel crown, dancer, purple sash spiraling around her body, pale lavender short dress, holding a white baton in each hand, dancing inside a laurel wreath, joyful",
+      "private": "1girl, solo, adult, long black hair, casual clothes, backpack, standing in front of a world map at an airport, excited smile, upper body",
+      "win": "dancing inside a giant laurel wreath in the cosmos, two batons raised, purple sash flowing, four creatures in the corners, cowboy shot",
+      "ending": "standing on top of a globe among the stars, arms open wide, laurel wreath around her, completed journey, radiant smile",
+      "gameover": "curled up inside a broken wreath, batons dropped, sash tangled, upper body",
+      "intro": {
+        "en": "The journey ends here. The last card is mine.",
+        "ja": "旅はここで終わり。最後の一枚は、私のもの。",
+        "zh": "旅程到此为止。最后一张牌是我的。"
+      },
+      "winq": {
+        "en": "Every ending is a new beginning. Dance with me again sometime.",
+        "ja": "終わりは始まり。またいつか一緒に踊りましょう。",
+        "zh": "结束即是开始。改天再一起跳舞吧。"
+      },
+      "ending_story": [
+        {
+          "en": "Anima laid all twenty-two cards in a circle and danced at its center.",
+          "ja": "アニマは22枚のカードを輪に並べ、その真ん中で踊った。",
+          "zh": "阿尼玛把二十二张牌排成一圈,在中央起舞。"
+        },
+        {
+          "en": "The circle closed, and the world was complete. \"Now, shall we begin again from The Fool?\"",
+          "ja": "輪が閉じ、世界は完成した。「さあ、また愚者から始めましょうか」",
+          "zh": "圆环闭合,世界圆满。“那么,再从愚者开始吧?”"
+        }
+      ]
+    }
+  },
+  "reversed": {
+    "intro": {
+      "en": "I am you, turned upside down. Every fear, every doubt - mine.",
+      "ja": "私は逆さまのお前。お前の恐れも迷いも、すべて私のもの。",
+      "zh": "我是倒转的你。你所有的恐惧与迷惘，都属于我。"
+    },
+    "name": {
+      "en": "REVERSED",
+      "ja": "逆位置の",
+      "zh": "逆位的"
+    }
+  },
+  "story": {
+    "opening": [
+      {
+        "en": "When the 22 Major Arcana are gathered, the one who holds them may rewrite fate itself.",
+        "ja": "22枚の大アルカナがそろうとき、その持ち主は運命そのものを書き換えられるという。",
+        "zh": "传说集齐22张大阿卡纳之人，能够改写命运本身。"
+      },
+      {
+        "en": "The cards have chosen their champions. The tournament of fate begins.",
+        "ja": "カードはそれぞれの闘士を選んだ。運命の勝ち抜き戦が、いま始まる。",
+        "zh": "每张牌都选择了自己的斗士。命运的淘汰赛就此开始。"
+      }
+    ]
+  }
+}

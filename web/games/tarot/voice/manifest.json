@@ -1,0 +1,163 @@
+{
+ "credits": [
+  "Piper Plus CSS10 Japanese (CSS10, public domain)"
+ ],
+ "chars": {
+  "fool": {
+   "attack": [
+    "fool/attack_0.ogg",
+    "fool/attack_1.ogg",
+    "fool/attack_2.ogg"
+   ],
+   "heavy": [
+    "fool/heavy_0.ogg",
+    "fool/heavy_1.ogg"
+   ],
+   "hurt": [
+    "fool/hurt_0.ogg",
+    "fool/hurt_1.ogg",
+    "fool/hurt_2.ogg"
+   ],
+   "ko": [
+    "fool/ko_0.ogg"
+   ],
+   "finish": [
+    "fool/finish_0.ogg"
+   ],
+   "specials": {
+    "bundle": "fool/sp_bundle.ogg",
+    "dog": "fool/sp_dog.ogg",
+    "leap": "fool/sp_leap.ogg"
+   },
+   "intro": "fool/intro.ogg",
+   "winq": "fool/winq.ogg",
+   "rev_intro": "fool/rev_intro.ogg"
+  },
+  "magician": {
+   "attack": [
+    "magician/attack_0.ogg",
+    "magician/attack_1.ogg",
+    "magician/attack_2.ogg"
+   ],
+   "heavy": [
+    "magician/heavy_0.ogg",
+    "magician/heavy_1.ogg"
+   ],
+   "hurt": [
+    "magician/hurt_0.ogg",
+    "magician/hurt_1.ogg",
+    "magician/hurt_2.ogg"
+   ],
+   "ko": [
+    "magician/ko_0.ogg"
+   ],
+   "finish": [
+    "magician/finish_0.ogg"
+   ],
+   "specials": {
+    "element": "magician/sp_element.ogg",
+    "pentacle": "magician/sp_pentacle.ogg",
+    "flash": "magician/sp_flash.ogg"
+   },
+   "intro": "magician/intro.ogg",
+   "winq": "magician/winq.ogg",
+   "rev_intro": "magician/rev_intro.ogg"
+  },
+  "strength": {
+   "attack": [
+    "strength/attack_0.ogg",
+    "strength/attack_1.ogg",
+    "strength/attack_2.ogg"
+   ],
+   "heavy": [
+    "strength/heavy_0.ogg",
+    "strength/heavy_1.ogg"
+   ],
+   "hurt": [
+    "strength/hurt_0.ogg",
+    "strength/hurt_1.ogg",
+    "strength/hurt_2.ogg"
+   ],
+   "ko": [
+    "strength/ko_0.ogg"
+   ],
+   "finish": [
+    "strength/finish_0.ogg"
+   ],
+   "specials": {
+    "lion": "strength/sp_lion.ogg",
+    "grab": "strength/sp_grab.ogg",
+    "roar": "strength/sp_roar.ogg"
+   },
+   "intro": "strength/intro.ogg",
+   "winq": "strength/winq.ogg",
+   "rev_intro": "strength/rev_intro.ogg"
+  },
+  "death": {
+   "attack": [
+    "death/attack_0.ogg",
+    "death/attack_1.ogg",
+    "death/attack_2.ogg"
+   ],
+   "heavy": [
+    "death/heavy_0.ogg",
+    "death/heavy_1.ogg"
+   ],
+   "hurt": [
+    "death/hurt_0.ogg",
+    "death/hurt_1.ogg"
+   ],
+   "ko": [
+    "death/ko_0.ogg"
+   ],
+   "finish": [
+    "death/finish_0.ogg"
+   ],
+   "specials": {
+    "scythe": "death/sp_scythe.ogg",
+    "reap": "death/sp_reap.ogg",
+    "drain": "death/sp_drain.ogg"
+   },
+   "intro": "death/intro.ogg",
+   "winq": "death/winq.ogg",
+   "rev_intro": "death/rev_intro.ogg"
+  },
+  "tower": {
+   "attack": [
+    "tower/attack_0.ogg",
+    "tower/attack_1.ogg",
+    "tower/attack_2.ogg"
+   ],
+   "heavy": [
+    "tower/heavy_0.ogg",
+    "tower/heavy_1.ogg"
+   ],
+   "hurt": [
+    "tower/hurt_0.ogg",
+    "tower/hurt_1.ogg",
+    "tower/hurt_2.ogg"
+   ],
+   "ko": [
+    "tower/ko_0.ogg"
+   ],
+   "finish": [
+    "tower/finish_0.ogg"
+   ],
+   "specials": {
+    "bolt": "tower/sp_bolt.ogg",
+    "rock": "tower/sp_rock.ogg",
+    "quake": "tower/sp_quake.ogg"
+   },
+   "intro": "tower/intro.ogg",
+   "winq": "tower/winq.ogg",
+   "rev_intro": "tower/rev_intro.ogg"
+  }
+ },
+ "models": {
+  "fool": "css10",
+  "magician": "css10",
+  "strength": "css10",
+  "death": "css10",
+  "tower": "css10"
+ }
+}

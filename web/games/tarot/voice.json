@@ -1,0 +1,917 @@
+{
+  "_comment": "TAROT HEART の声。gen = 音声ファイルの作り方(tools/tarot_voice_gen.py)、fx = ゲーム内で鳴らすときの響き・歪み(voices.js)、tts = 音声ファイルが無いときのブラウザ音声合成の声。文は日本語。セリフ(intro / winq)は stages.json から読む。 声はすべて CSS10(パブリックドメイン)のモデルから作る(女性キャラは高さ・声道を女性寄りに加工)。",
+  "models": {
+    "css10": {
+      "file": "css10/css10-ja-6lang-fp16.onnx",
+      "config": "css10/config.json",
+      "credit": "Piper Plus CSS10 Japanese (CSS10, public domain)",
+      "gender": "m"
+    }
+  },
+  "reversed": {
+    "line": "私は逆さまのお前。お前の恐れも迷いも、すべて私のもの。",
+    "fx": {
+      "rate": 0.9,
+      "reverb": 0.55,
+      "room": 2.6,
+      "phaser": 0.6
+    }
+  },
+  "chars": {
+    "fool": {
+      "tts": {
+        "gender": "m",
+        "pitch": 1.35,
+        "rate": 1.25,
+        "prefer": [
+          "keita",
+          "ichiro"
+        ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 4,
+        "formant": 1.1,
+        "length": 1.01
+      },
+      "fx": {
+        "reverb": 0.12,
+        "room": 0.8
+      },
+      "attack": [
+        "ホッ!",
+        "ヨッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "トリャッ!",
+        "ソレッ!"
+      ],
+      "hurt": [
+        "イテッ!",
+        "ウワッ!",
+        "アウッ!"
+      ],
+      "ko": [
+        "ウワアアーッ!"
+      ],
+      "finish": [
+        "じゃあね!"
+      ],
+      "specials": {
+        "bundle": "ソーレッ!",
+        "dog": "行けっ、ワン公!",
+        "leap": "ヒャッホーウ!"
+      }
+    },
+    "magician": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.15,
+        "rate": 1.05,
+        "prefer": [
+          "nanami",
+          "haruka"
+        ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 11,
+        "formant": 1.22,
+        "length": 1.13
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.6,
+        "echo": 0.18
+      },
+      "attack": [
+        "ハッ!",
+        "フッ!",
+        "セイッ!"
+      ],
+      "heavy": [
+        "ハアッ!",
+        "ヤアッ!"
+      ],
+      "hurt": [
+        "キャッ!",
+        "ウッ!",
+        "アッ!"
+      ],
+      "ko": [
+        "キャアアアッ!"
+      ],
+      "finish": [
+        "元素に還りなさい"
+      ],
+      "specials": {
+        "element": "エレメント!",
+        "pentacle": "封印!",
+        "flash": "光よ!"
+      }
+    },
+    "strength": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.0,
+        "rate": 1.2,
+        "prefer": [
+          "aoi",
+          "ayumi"
+        ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 9,
+        "formant": 1.18,
+        "length": 1.06
+      },
+      "fx": {
+        "reverb": 0.12,
+        "room": 0.9,
+        "drive": 0.15
+      },
+      "attack": [
+        "ハッ!",
+        "ヤッ!",
+        "オリャッ!"
+      ],
+      "heavy": [
+        "セイヤッ!",
+        "ウオリャアッ!"
+      ],
+      "hurt": [
+        "ウッ!",
+        "グッ!",
+        "アウッ!"
+      ],
+      "ko": [
+        "ウアアアッ!"
+      ],
+      "finish": [
+        "行くよ、レオ!"
+      ],
+      "specials": {
+        "lion": "行けっ、レオ!",
+        "grab": "捕まえた!",
+        "roar": "ガアアッ!"
+      }
+    },
+    "death": {
+      "tts": {
+        "gender": "f",
+        "pitch": 0.7,
+        "rate": 0.9,
+        "prefer": [
+          "shiori",
+          "sayaka"
+        ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 7,
+        "formant": 1.14,
+        "length": 1.26
+      },
+      "fx": {
+        "reverb": 0.45,
+        "room": 2.2,
+        "whisper": 0.35,
+        "lowpass": 5200
+      },
+      "attack": [
+        "フッ!",
+        "シッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "消えろ。",
+        "ハアッ!"
+      ],
+      "hurt": [
+        "クッ!",
+        "ウッ!"
+      ],
+      "ko": [
+        "アアァ……"
+      ],
+      "finish": [
+        "刈り取る。"
+      ],
+      "specials": {
+        "scythe": "刈り取れ。",
+        "reap": "終わりだ。",
+        "drain": "魂を寄越せ。"
+      }
+    },
+    "tower": {
+      "tts": {
+        "gender": "m",
+        "pitch": 0.5,
+        "rate": 0.85,
+        "prefer": [
+          "daichi",
+          "naoki",
+          "ichiro"
+        ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": -4,
+        "formant": 0.85,
+        "length": 1.29
+      },
+      "fx": {
+        "reverb": 0.35,
+        "room": 2.0,
+        "drive": 0.3,
+        "lowshelf": 5
+      },
+      "attack": [
+        "フンッ!",
+        "ムンッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "ヌウウンッ!",
+        "ドリャアッ!"
+      ],
+      "hurt": [
+        "グッ!",
+        "ヌウッ!",
+        "ガッ!"
+      ],
+      "ko": [
+        "グアアアアッ!"
+      ],
+      "finish": [
+        "崩れ落ちろ!"
+      ],
+      "specials": {
+        "bolt": "雷よ!",
+        "rock": "潰れろ!",
+        "quake": "ヌウウン!"
+      }
+    },
+    "priestess": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.05,
+        "rate": 0.95,
+        "prefer": [
+          "shiori",
+          "haruka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.4,
+        "room": 2.0,
+        "echo": 0.15
+      },
+      "attack": [
+        "ハッ!",
+        "フッ!"
+      ],
+      "heavy": [
+        "ハアッ!",
+        "封じます。"
+      ],
+      "hurt": [
+        "ウッ!",
+        "アッ!"
+      ],
+      "ko": [
+        "アアァッ!"
+      ],
+      "finish": [
+        "ヴェールの向こうへ。"
+      ],
+      "specials": {
+        "moonorb": "水鏡よ。",
+        "scroll": "封印!",
+        "ward": "見えています。"
+      }
+    },
+    "empress": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.1,
+        "rate": 1.0,
+        "prefer": [
+          "mayu",
+          "ayumi"
+        ]
+      },
+      "fx": {
+        "reverb": 0.2,
+        "room": 1.2
+      },
+      "attack": [
+        "ハッ!",
+        "エイッ!"
+      ],
+      "heavy": [
+        "ヤアッ!",
+        "それっ!"
+      ],
+      "hurt": [
+        "キャッ!",
+        "アッ!"
+      ],
+      "ko": [
+        "キャアアッ!"
+      ],
+      "finish": [
+        "大地へお還りなさい。"
+      ],
+      "specials": {
+        "petal": "舞いなさい!",
+        "thorns": "捕まえた!",
+        "bloom": "実りなさい。"
+      }
+    },
+    "emperor": {
+      "tts": {
+        "gender": "m",
+        "pitch": 0.6,
+        "rate": 0.9,
+        "prefer": [
+          "daichi",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.8,
+        "lowshelf": 4
+      },
+      "attack": [
+        "フンッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "ぬうん!",
+        "ひれ伏せ!"
+      ],
+      "hurt": [
+        "グッ!",
+        "ヌウッ!"
+      ],
+      "ko": [
+        "グオオオッ!"
+      ],
+      "finish": [
+        "裁きを下す!"
+      ],
+      "specials": {
+        "ankh": "王命である!",
+        "charge": "道を開けよ!",
+        "ram": "ぬうおおっ!"
+      }
+    },
+    "chariot": {
+      "tts": {
+        "gender": "m",
+        "pitch": 1.1,
+        "rate": 1.2,
+        "prefer": [
+          "keita",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.12,
+        "room": 0.9
+      },
+      "attack": [
+        "ハッ!",
+        "ヤッ!",
+        "セイッ!"
+      ],
+      "heavy": [
+        "オラアッ!",
+        "いくぜ!"
+      ],
+      "hurt": [
+        "グッ!",
+        "ウワッ!"
+      ],
+      "ko": [
+        "ウワアアアッ!"
+      ],
+      "finish": [
+        "凱旋だ!"
+      ],
+      "specials": {
+        "sphinx": "行けっ!",
+        "triumph": "突撃!",
+        "dive": "トウッ!"
+      }
+    },
+    "devil": {
+      "tts": {
+        "gender": "m",
+        "pitch": 0.55,
+        "rate": 0.95,
+        "prefer": [
+          "naoki",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.35,
+        "room": 1.8,
+        "drive": 0.2,
+        "phaser": 0.3
+      },
+      "attack": [
+        "フッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "クハハッ!",
+        "消えな!"
+      ],
+      "hurt": [
+        "グッ!",
+        "ガッ!"
+      ],
+      "ko": [
+        "グアアアッ!"
+      ],
+      "finish": [
+        "契約成立だ。"
+      ],
+      "specials": {
+        "hellfire": "燃えろ!",
+        "chain": "こっちへ来い!",
+        "shadow": "後ろだ。"
+      }
+    },
+    "moon": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.25,
+        "rate": 1.1,
+        "prefer": [
+          "aoi",
+          "sayaka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.6,
+        "echo": 0.2
+      },
+      "attack": [
+        "ハッ!",
+        "フフッ!"
+      ],
+      "heavy": [
+        "ヤアッ!",
+        "ガウッ!"
+      ],
+      "hurt": [
+        "キャンッ!",
+        "ウッ!"
+      ],
+      "ko": [
+        "キャアアアン!"
+      ],
+      "finish": [
+        "おやすみなさい。"
+      ],
+      "specials": {
+        "clone": "どっちが本物?",
+        "dew": "月の雫よ。",
+        "claw": "ガウッ!"
+      }
+    },
+    "hierophant": {
+      "tts": {
+        "gender": "m",
+        "pitch": 0.75,
+        "rate": 0.85,
+        "prefer": [
+          "daichi",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.5,
+        "room": 2.4
+      },
+      "attack": [
+        "フンッ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "悔い改めよ!",
+        "ぬうん!"
+      ],
+      "hurt": [
+        "グッ!",
+        "ムウッ!"
+      ],
+      "ko": [
+        "ぐおおっ…!"
+      ],
+      "finish": [
+        "汝を破門する!"
+      ],
+      "specials": {
+        "keys": "天の鍵よ!",
+        "holy": "聖なる光を!",
+        "excommunicate": "破門だ!"
+      }
+    },
+    "lovers": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.35,
+        "rate": 1.15,
+        "prefer": [
+          "mayu",
+          "haruka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.2,
+        "room": 1.2,
+        "echo": 0.12
+      },
+      "attack": [
+        "えいっ!",
+        "ハッ!"
+      ],
+      "heavy": [
+        "ヤアッ!",
+        "それっ!"
+      ],
+      "hurt": [
+        "キャッ!",
+        "いたっ!"
+      ],
+      "ko": [
+        "キャアアアッ!"
+      ],
+      "finish": [
+        "ずっと一緒だよ!"
+      ],
+      "specials": {
+        "arrow": "ハートを射抜け!",
+        "apple": "はい、あーん!",
+        "flutter": "ひらりっ!"
+      }
+    },
+    "hermit": {
+      "tts": {
+        "gender": "m",
+        "pitch": 0.65,
+        "rate": 0.8,
+        "prefer": [
+          "naoki",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.4,
+        "room": 2.2,
+        "lowpass": 5000
+      },
+      "attack": [
+        "フッ!",
+        "ほっ!"
+      ],
+      "heavy": [
+        "喝!",
+        "ぬんっ!"
+      ],
+      "hurt": [
+        "ぐっ!",
+        "ううっ!"
+      ],
+      "ko": [
+        "ぐはぁ…"
+      ],
+      "finish": [
+        "闇に還れ。"
+      ],
+      "specials": {
+        "lantern": "灯よ、導け。",
+        "poke": "そこじゃ!",
+        "recluse": "消えるとしよう。"
+      }
+    },
+    "wheel": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.2,
+        "rate": 1.2,
+        "prefer": [
+          "aoi",
+          "ayumi"
+        ]
+      },
+      "fx": {
+        "reverb": 0.15,
+        "room": 1.0
+      },
+      "attack": [
+        "ハッ!",
+        "よっ!"
+      ],
+      "heavy": [
+        "そーれっ!",
+        "ヤアッ!"
+      ],
+      "hurt": [
+        "きゃっ!",
+        "うっ!"
+      ],
+      "ko": [
+        "きゃあああっ!"
+      ],
+      "finish": [
+        "運の尽きだね!"
+      ],
+      "specials": {
+        "wheelroll": "回れ回れ!",
+        "roulette": "さあ、運試し!",
+        "spin": "くるくるっ!"
+      }
+    },
+    "justice": {
+      "tts": {
+        "gender": "f",
+        "pitch": 0.9,
+        "rate": 0.95,
+        "prefer": [
+          "shiori",
+          "sayaka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.35,
+        "room": 1.8
+      },
+      "attack": [
+        "ハッ!",
+        "セイッ!"
+      ],
+      "heavy": [
+        "裁く!",
+        "ハアッ!"
+      ],
+      "hurt": [
+        "くっ!",
+        "うっ!"
+      ],
+      "ko": [
+        "あああっ!"
+      ],
+      "finish": [
+        "判決を下す。"
+      ],
+      "specials": {
+        "scales": "量らせてもらう。",
+        "verdict": "正義の剣!",
+        "condemn": "断罪!"
+      }
+    },
+    "hanged": {
+      "tts": {
+        "gender": "m",
+        "pitch": 1.0,
+        "rate": 0.95,
+        "prefer": [
+          "keita",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.6,
+        "echo": 0.15
+      },
+      "attack": [
+        "ハッ!",
+        "フッ!"
+      ],
+      "heavy": [
+        "セイッ!",
+        "トウッ!"
+      ],
+      "hurt": [
+        "うっ!",
+        "おっと!"
+      ],
+      "ko": [
+        "うわあああっ!"
+      ],
+      "finish": [
+        "逆さに見てごらん。"
+      ],
+      "specials": {
+        "halo": "光よ!",
+        "swing": "それっ!",
+        "reversal": "逆転だ!"
+      }
+    },
+    "temperance": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.05,
+        "rate": 0.9,
+        "prefer": [
+          "nanami",
+          "haruka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.35,
+        "room": 1.8,
+        "echo": 0.1
+      },
+      "attack": [
+        "ハッ!",
+        "えいっ!"
+      ],
+      "heavy": [
+        "はあっ!",
+        "せいっ!"
+      ],
+      "hurt": [
+        "あっ!",
+        "くっ!"
+      ],
+      "ko": [
+        "ああああっ!"
+      ],
+      "finish": [
+        "釣り合いましょう。"
+      ],
+      "specials": {
+        "flow": "流れよ!",
+        "rainbow": "虹よ!",
+        "absorb": "調和を!"
+      }
+    },
+    "star": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.3,
+        "rate": 1.1,
+        "prefer": [
+          "ayumi",
+          "haruka"
+        ]
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.6,
+        "echo": 0.15
+      },
+      "attack": [
+        "やっ!",
+        "えいっ!"
+      ],
+      "heavy": [
+        "やあっ!",
+        "とおっ!"
+      ],
+      "hurt": [
+        "きゃっ!",
+        "うっ!"
+      ],
+      "ko": [
+        "きゃああああっ!"
+      ],
+      "finish": [
+        "願いは、叶った?"
+      ],
+      "specials": {
+        "starfall": "流れ星!",
+        "seven": "七つの星!",
+        "meteor": "流星蹴り!"
+      }
+    },
+    "sun": {
+      "tts": {
+        "gender": "m",
+        "pitch": 1.25,
+        "rate": 1.2,
+        "prefer": [
+          "keita",
+          "ichiro"
+        ]
+      },
+      "fx": {
+        "reverb": 0.1,
+        "room": 0.8
+      },
+      "attack": [
+        "おりゃ!",
+        "それっ!"
+      ],
+      "heavy": [
+        "どりゃあ!",
+        "うおりゃ!"
+      ],
+      "hurt": [
+        "いてっ!",
+        "うわっ!"
+      ],
+      "ko": [
+        "うわあああっ!"
+      ],
+      "finish": [
+        "お日さまの下で、さよならだ!"
+      ],
+      "specials": {
+        "sunbeam": "太陽光線!",
+        "horse": "いけっ!",
+        "flare": "フレアー!"
+      }
+    },
+    "judgement": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.0,
+        "rate": 0.95,
+        "prefer": [
+          "sayaka",
+          "shiori"
+        ]
+      },
+      "fx": {
+        "reverb": 0.45,
+        "room": 2.4,
+        "echo": 0.2
+      },
+      "attack": [
+        "ハッ!",
+        "セイッ!"
+      ],
+      "heavy": [
+        "はあっ!",
+        "やあっ!"
+      ],
+      "hurt": [
+        "うっ!",
+        "くうっ!"
+      ],
+      "ko": [
+        "ああああっ!"
+      ],
+      "finish": [
+        "審判の時です。"
+      ],
+      "specials": {
+        "trumpet": "鳴り響け!",
+        "rise": "目覚めよ!",
+        "summon": "召されなさい!"
+      }
+    },
+    "world": {
+      "tts": {
+        "gender": "f",
+        "pitch": 1.1,
+        "rate": 1.05,
+        "prefer": [
+          "nanami",
+          "ayumi"
+        ]
+      },
+      "fx": {
+        "reverb": 0.3,
+        "room": 1.6,
+        "phaser": 0.15
+      },
+      "attack": [
+        "ハッ!",
+        "ふっ!"
+      ],
+      "heavy": [
+        "やあっ!",
+        "はあっ!"
+      ],
+      "hurt": [
+        "あうっ!",
+        "うっ!"
+      ],
+      "ko": [
+        "ああああっ!"
+      ],
+      "finish": [
+        "これで、世界は完成よ。"
+      ],
+      "specials": {
+        "wreath": "月桂の環!",
+        "dance": "舞いなさい!",
+        "beasts": "聖獣たちよ!"
+      }
+    }
+  }
+}
