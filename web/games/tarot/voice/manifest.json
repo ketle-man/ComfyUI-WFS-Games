@@ -151,6 +151,483 @@
    "intro": "tower/intro.ogg",
    "winq": "tower/winq.ogg",
    "rev_intro": "tower/rev_intro.ogg"
+  },
+  "priestess": {
+   "attack": [
+    "priestess/attack_0.ogg",
+    "priestess/attack_1.ogg"
+   ],
+   "heavy": [
+    "priestess/heavy_0.ogg",
+    "priestess/heavy_1.ogg"
+   ],
+   "hurt": [
+    "priestess/hurt_0.ogg",
+    "priestess/hurt_1.ogg"
+   ],
+   "ko": [
+    "priestess/ko_0.ogg"
+   ],
+   "finish": [
+    "priestess/finish_0.ogg"
+   ],
+   "specials": {
+    "moonorb": "priestess/sp_moonorb.ogg",
+    "scroll": "priestess/sp_scroll.ogg",
+    "ward": "priestess/sp_ward.ogg"
+   },
+   "intro": "priestess/intro.ogg",
+   "winq": "priestess/winq.ogg",
+   "rev_intro": "priestess/rev_intro.ogg"
+  },
+  "empress": {
+   "attack": [
+    "empress/attack_0.ogg",
+    "empress/attack_1.ogg"
+   ],
+   "heavy": [
+    "empress/heavy_0.ogg",
+    "empress/heavy_1.ogg"
+   ],
+   "hurt": [
+    "empress/hurt_0.ogg",
+    "empress/hurt_1.ogg"
+   ],
+   "ko": [
+    "empress/ko_0.ogg"
+   ],
+   "finish": [
+    "empress/finish_0.ogg"
+   ],
+   "specials": {
+    "petal": "empress/sp_petal.ogg",
+    "thorns": "empress/sp_thorns.ogg",
+    "bloom": "empress/sp_bloom.ogg"
+   },
+   "intro": "empress/intro.ogg",
+   "winq": "empress/winq.ogg",
+   "rev_intro": "empress/rev_intro.ogg"
+  },
+  "emperor": {
+   "attack": [
+    "emperor/attack_0.ogg",
+    "emperor/attack_1.ogg"
+   ],
+   "heavy": [
+    "emperor/heavy_0.ogg",
+    "emperor/heavy_1.ogg"
+   ],
+   "hurt": [
+    "emperor/hurt_0.ogg",
+    "emperor/hurt_1.ogg"
+   ],
+   "ko": [
+    "emperor/ko_0.ogg"
+   ],
+   "finish": [
+    "emperor/finish_0.ogg"
+   ],
+   "specials": {
+    "ankh": "emperor/sp_ankh.ogg",
+    "charge": "emperor/sp_charge.ogg",
+    "ram": "emperor/sp_ram.ogg"
+   },
+   "intro": "emperor/intro.ogg",
+   "winq": "emperor/winq.ogg",
+   "rev_intro": "emperor/rev_intro.ogg"
+  },
+  "chariot": {
+   "attack": [
+    "chariot/attack_0.ogg",
+    "chariot/attack_1.ogg",
+    "chariot/attack_2.ogg"
+   ],
+   "heavy": [
+    "chariot/heavy_0.ogg",
+    "chariot/heavy_1.ogg"
+   ],
+   "hurt": [
+    "chariot/hurt_0.ogg",
+    "chariot/hurt_1.ogg"
+   ],
+   "ko": [
+    "chariot/ko_0.ogg"
+   ],
+   "finish": [
+    "chariot/finish_0.ogg"
+   ],
+   "specials": {
+    "sphinx": "chariot/sp_sphinx.ogg",
+    "triumph": "chariot/sp_triumph.ogg",
+    "dive": "chariot/sp_dive.ogg"
+   },
+   "intro": "chariot/intro.ogg",
+   "winq": "chariot/winq.ogg",
+   "rev_intro": "chariot/rev_intro.ogg"
+  },
+  "devil": {
+   "attack": [
+    "devil/attack_0.ogg",
+    "devil/attack_1.ogg"
+   ],
+   "heavy": [
+    "devil/heavy_0.ogg",
+    "devil/heavy_1.ogg"
+   ],
+   "hurt": [
+    "devil/hurt_0.ogg",
+    "devil/hurt_1.ogg"
+   ],
+   "ko": [
+    "devil/ko_0.ogg"
+   ],
+   "finish": [
+    "devil/finish_0.ogg"
+   ],
+   "specials": {
+    "hellfire": "devil/sp_hellfire.ogg",
+    "chain": "devil/sp_chain.ogg",
+    "shadow": "devil/sp_shadow.ogg"
+   },
+   "intro": "devil/intro.ogg",
+   "winq": "devil/winq.ogg",
+   "rev_intro": "devil/rev_intro.ogg"
+  },
+  "moon": {
+   "attack": [
+    "moon/attack_0.ogg",
+    "moon/attack_1.ogg"
+   ],
+   "heavy": [
+    "moon/heavy_0.ogg",
+    "moon/heavy_1.ogg"
+   ],
+   "hurt": [
+    "moon/hurt_0.ogg",
+    "moon/hurt_1.ogg"
+   ],
+   "ko": [
+    "moon/ko_0.ogg"
+   ],
+   "finish": [
+    "moon/finish_0.ogg"
+   ],
+   "specials": {
+    "clone": "moon/sp_clone.ogg",
+    "dew": "moon/sp_dew.ogg",
+    "claw": "moon/sp_claw.ogg"
+   },
+   "intro": "moon/intro.ogg",
+   "winq": "moon/winq.ogg",
+   "rev_intro": "moon/rev_intro.ogg"
+  },
+  "hierophant": {
+   "attack": [
+    "hierophant/attack_0.ogg",
+    "hierophant/attack_1.ogg"
+   ],
+   "heavy": [
+    "hierophant/heavy_0.ogg",
+    "hierophant/heavy_1.ogg"
+   ],
+   "hurt": [
+    "hierophant/hurt_0.ogg",
+    "hierophant/hurt_1.ogg"
+   ],
+   "ko": [
+    "hierophant/ko_0.ogg"
+   ],
+   "finish": [
+    "hierophant/finish_0.ogg"
+   ],
+   "specials": {
+    "keys": "hierophant/sp_keys.ogg",
+    "holy": "hierophant/sp_holy.ogg",
+    "excommunicate": "hierophant/sp_excommunicate.ogg"
+   },
+   "intro": "hierophant/intro.ogg",
+   "winq": "hierophant/winq.ogg",
+   "rev_intro": "hierophant/rev_intro.ogg"
+  },
+  "lovers": {
+   "attack": [
+    "lovers/attack_0.ogg",
+    "lovers/attack_1.ogg"
+   ],
+   "heavy": [
+    "lovers/heavy_0.ogg",
+    "lovers/heavy_1.ogg"
+   ],
+   "hurt": [
+    "lovers/hurt_0.ogg",
+    "lovers/hurt_1.ogg"
+   ],
+   "ko": [
+    "lovers/ko_0.ogg"
+   ],
+   "finish": [
+    "lovers/finish_0.ogg"
+   ],
+   "specials": {
+    "arrow": "lovers/sp_arrow.ogg",
+    "apple": "lovers/sp_apple.ogg",
+    "flutter": "lovers/sp_flutter.ogg"
+   },
+   "intro": "lovers/intro.ogg",
+   "winq": "lovers/winq.ogg",
+   "rev_intro": "lovers/rev_intro.ogg"
+  },
+  "hermit": {
+   "attack": [
+    "hermit/attack_0.ogg",
+    "hermit/attack_1.ogg"
+   ],
+   "heavy": [
+    "hermit/heavy_0.ogg",
+    "hermit/heavy_1.ogg"
+   ],
+   "hurt": [
+    "hermit/hurt_0.ogg",
+    "hermit/hurt_1.ogg"
+   ],
+   "ko": [
+    "hermit/ko_0.ogg"
+   ],
+   "finish": [
+    "hermit/finish_0.ogg"
+   ],
+   "specials": {
+    "lantern": "hermit/sp_lantern.ogg",
+    "poke": "hermit/sp_poke.ogg",
+    "recluse": "hermit/sp_recluse.ogg"
+   },
+   "intro": "hermit/intro.ogg",
+   "winq": "hermit/winq.ogg",
+   "rev_intro": "hermit/rev_intro.ogg"
+  },
+  "wheel": {
+   "attack": [
+    "wheel/attack_0.ogg",
+    "wheel/attack_1.ogg"
+   ],
+   "heavy": [
+    "wheel/heavy_0.ogg",
+    "wheel/heavy_1.ogg"
+   ],
+   "hurt": [
+    "wheel/hurt_0.ogg",
+    "wheel/hurt_1.ogg"
+   ],
+   "ko": [
+    "wheel/ko_0.ogg"
+   ],
+   "finish": [
+    "wheel/finish_0.ogg"
+   ],
+   "specials": {
+    "wheelroll": "wheel/sp_wheelroll.ogg",
+    "roulette": "wheel/sp_roulette.ogg",
+    "spin": "wheel/sp_spin.ogg"
+   },
+   "intro": "wheel/intro.ogg",
+   "winq": "wheel/winq.ogg",
+   "rev_intro": "wheel/rev_intro.ogg"
+  },
+  "justice": {
+   "attack": [
+    "justice/attack_0.ogg",
+    "justice/attack_1.ogg"
+   ],
+   "heavy": [
+    "justice/heavy_0.ogg",
+    "justice/heavy_1.ogg"
+   ],
+   "hurt": [
+    "justice/hurt_0.ogg",
+    "justice/hurt_1.ogg"
+   ],
+   "ko": [
+    "justice/ko_0.ogg"
+   ],
+   "finish": [
+    "justice/finish_0.ogg"
+   ],
+   "specials": {
+    "scales": "justice/sp_scales.ogg",
+    "verdict": "justice/sp_verdict.ogg",
+    "condemn": "justice/sp_condemn.ogg"
+   },
+   "intro": "justice/intro.ogg",
+   "winq": "justice/winq.ogg",
+   "rev_intro": "justice/rev_intro.ogg"
+  },
+  "hanged": {
+   "attack": [
+    "hanged/attack_0.ogg",
+    "hanged/attack_1.ogg"
+   ],
+   "heavy": [
+    "hanged/heavy_0.ogg",
+    "hanged/heavy_1.ogg"
+   ],
+   "hurt": [
+    "hanged/hurt_0.ogg",
+    "hanged/hurt_1.ogg"
+   ],
+   "ko": [
+    "hanged/ko_0.ogg"
+   ],
+   "finish": [
+    "hanged/finish_0.ogg"
+   ],
+   "specials": {
+    "halo": "hanged/sp_halo.ogg",
+    "swing": "hanged/sp_swing.ogg",
+    "reversal": "hanged/sp_reversal.ogg"
+   },
+   "intro": "hanged/intro.ogg",
+   "winq": "hanged/winq.ogg",
+   "rev_intro": "hanged/rev_intro.ogg"
+  },
+  "temperance": {
+   "attack": [
+    "temperance/attack_0.ogg",
+    "temperance/attack_1.ogg"
+   ],
+   "heavy": [
+    "temperance/heavy_0.ogg",
+    "temperance/heavy_1.ogg"
+   ],
+   "hurt": [
+    "temperance/hurt_0.ogg",
+    "temperance/hurt_1.ogg"
+   ],
+   "ko": [
+    "temperance/ko_0.ogg"
+   ],
+   "finish": [
+    "temperance/finish_0.ogg"
+   ],
+   "specials": {
+    "flow": "temperance/sp_flow.ogg",
+    "rainbow": "temperance/sp_rainbow.ogg",
+    "absorb": "temperance/sp_absorb.ogg"
+   },
+   "intro": "temperance/intro.ogg",
+   "winq": "temperance/winq.ogg",
+   "rev_intro": "temperance/rev_intro.ogg"
+  },
+  "star": {
+   "attack": [
+    "star/attack_0.ogg",
+    "star/attack_1.ogg"
+   ],
+   "heavy": [
+    "star/heavy_0.ogg",
+    "star/heavy_1.ogg"
+   ],
+   "hurt": [
+    "star/hurt_0.ogg",
+    "star/hurt_1.ogg"
+   ],
+   "ko": [
+    "star/ko_0.ogg"
+   ],
+   "finish": [
+    "star/finish_0.ogg"
+   ],
+   "specials": {
+    "starfall": "star/sp_starfall.ogg",
+    "seven": "star/sp_seven.ogg",
+    "meteor": "star/sp_meteor.ogg"
+   },
+   "intro": "star/intro.ogg",
+   "winq": "star/winq.ogg",
+   "rev_intro": "star/rev_intro.ogg"
+  },
+  "sun": {
+   "attack": [
+    "sun/attack_0.ogg",
+    "sun/attack_1.ogg"
+   ],
+   "heavy": [
+    "sun/heavy_0.ogg",
+    "sun/heavy_1.ogg"
+   ],
+   "hurt": [
+    "sun/hurt_0.ogg",
+    "sun/hurt_1.ogg"
+   ],
+   "ko": [
+    "sun/ko_0.ogg"
+   ],
+   "finish": [
+    "sun/finish_0.ogg"
+   ],
+   "specials": {
+    "sunbeam": "sun/sp_sunbeam.ogg",
+    "horse": "sun/sp_horse.ogg",
+    "flare": "sun/sp_flare.ogg"
+   },
+   "intro": "sun/intro.ogg",
+   "winq": "sun/winq.ogg",
+   "rev_intro": "sun/rev_intro.ogg"
+  },
+  "judgement": {
+   "attack": [
+    "judgement/attack_0.ogg",
+    "judgement/attack_1.ogg"
+   ],
+   "heavy": [
+    "judgement/heavy_0.ogg",
+    "judgement/heavy_1.ogg"
+   ],
+   "hurt": [
+    "judgement/hurt_0.ogg",
+    "judgement/hurt_1.ogg"
+   ],
+   "ko": [
+    "judgement/ko_0.ogg"
+   ],
+   "finish": [
+    "judgement/finish_0.ogg"
+   ],
+   "specials": {
+    "trumpet": "judgement/sp_trumpet.ogg",
+    "rise": "judgement/sp_rise.ogg",
+    "summon": "judgement/sp_summon.ogg"
+   },
+   "intro": "judgement/intro.ogg",
+   "winq": "judgement/winq.ogg",
+   "rev_intro": "judgement/rev_intro.ogg"
+  },
+  "world": {
+   "attack": [
+    "world/attack_0.ogg",
+    "world/attack_1.ogg"
+   ],
+   "heavy": [
+    "world/heavy_0.ogg",
+    "world/heavy_1.ogg"
+   ],
+   "hurt": [
+    "world/hurt_0.ogg",
+    "world/hurt_1.ogg"
+   ],
+   "ko": [
+    "world/ko_0.ogg"
+   ],
+   "finish": [
+    "world/finish_0.ogg"
+   ],
+   "specials": {
+    "wreath": "world/sp_wreath.ogg",
+    "dance": "world/sp_dance.ogg",
+    "beasts": "world/sp_beasts.ogg"
+   },
+   "intro": "world/intro.ogg",
+   "winq": "world/winq.ogg",
+   "rev_intro": "world/rev_intro.ogg"
   }
  },
  "models": {
@@ -158,6 +635,23 @@
   "magician": "css10",
   "strength": "css10",
   "death": "css10",
-  "tower": "css10"
+  "tower": "css10",
+  "priestess": "css10",
+  "empress": "css10",
+  "emperor": "css10",
+  "chariot": "css10",
+  "devil": "css10",
+  "moon": "css10",
+  "hierophant": "css10",
+  "lovers": "css10",
+  "hermit": "css10",
+  "wheel": "css10",
+  "justice": "css10",
+  "hanged": "css10",
+  "temperance": "css10",
+  "star": "css10",
+  "sun": "css10",
+  "judgement": "css10",
+  "world": "css10"
  }
 }

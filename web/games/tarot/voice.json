@@ -264,6 +264,12 @@
           "haruka"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 8,
+        "formant": 1.16,
+        "length": 1.18
+      },
       "fx": {
         "reverb": 0.4,
         "room": 2.0,
@@ -303,6 +309,12 @@
           "ayumi"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 7,
+        "formant": 1.15,
+        "length": 1.12
+      },
       "fx": {
         "reverb": 0.2,
         "room": 1.2
@@ -340,6 +352,12 @@
           "daichi",
           "ichiro"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": -2.5,
+        "formant": 0.88,
+        "length": 1.15
       },
       "fx": {
         "reverb": 0.3,
@@ -380,6 +398,12 @@
           "ichiro"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 1.5,
+        "formant": 1.02,
+        "length": 1.0
+      },
       "fx": {
         "reverb": 0.12,
         "room": 0.9
@@ -418,6 +442,12 @@
           "naoki",
           "ichiro"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 0,
+        "formant": 0.94,
+        "length": 1.12
       },
       "fx": {
         "reverb": 0.35,
@@ -459,6 +489,12 @@
           "sayaka"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 10,
+        "formant": 1.2,
+        "length": 1.1
+      },
       "fx": {
         "reverb": 0.3,
         "room": 1.6,
@@ -498,6 +534,12 @@
           "ichiro"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": -1.5,
+        "formant": 0.9,
+        "length": 1.25
+      },
       "fx": {
         "reverb": 0.5,
         "room": 2.4
@@ -535,6 +577,12 @@
           "mayu",
           "haruka"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 12,
+        "formant": 1.25,
+        "length": 1.0
       },
       "fx": {
         "reverb": 0.2,
@@ -575,6 +623,12 @@
           "ichiro"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": -3,
+        "formant": 0.93,
+        "length": 1.32
+      },
       "fx": {
         "reverb": 0.4,
         "room": 2.2,
@@ -614,6 +668,12 @@
           "ayumi"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 10,
+        "formant": 1.21,
+        "length": 0.98
+      },
       "fx": {
         "reverb": 0.15,
         "room": 1.0
@@ -652,6 +712,12 @@
           "sayaka"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 6,
+        "formant": 1.12,
+        "length": 1.12
+      },
       "fx": {
         "reverb": 0.35,
         "room": 1.8
@@ -689,6 +755,12 @@
           "keita",
           "ichiro"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 2,
+        "formant": 1.04,
+        "length": 1.16
       },
       "fx": {
         "reverb": 0.3,
@@ -729,6 +801,12 @@
           "haruka"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 9,
+        "formant": 1.13,
+        "length": 1.26
+      },
       "fx": {
         "reverb": 0.35,
         "room": 1.8,
@@ -767,6 +845,12 @@
           "ayumi",
           "haruka"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 11,
+        "formant": 1.23,
+        "length": 1.06
       },
       "fx": {
         "reverb": 0.3,
@@ -807,6 +891,12 @@
           "ichiro"
         ]
       },
+      "gen": {
+        "model": "css10",
+        "semitones": 7.5,
+        "formant": 1.07,
+        "length": 0.92
+      },
       "fx": {
         "reverb": 0.1,
         "room": 0.8
@@ -844,6 +934,12 @@
           "sayaka",
           "shiori"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 7.5,
+        "formant": 1.14,
+        "length": 1.16
       },
       "fx": {
         "reverb": 0.45,
@@ -883,6 +979,12 @@
           "nanami",
           "ayumi"
         ]
+      },
+      "gen": {
+        "model": "css10",
+        "semitones": 9,
+        "formant": 1.19,
+        "length": 1.1
       },
       "fx": {
         "reverb": 0.3,
