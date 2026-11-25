@@ -58,5 +58,6 @@
   "thigh": 0.55,
   "shin": 0.55
  },
+ "weapon": true,
  "note": "ComfyUI img2img pixel-art (chibi) from the puppet poses, reduced to 185px with a shared 40-colour palette"
 }
