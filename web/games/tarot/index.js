@@ -17,7 +17,7 @@ import { loadFont, FONT_NAME } from "../../common/retro.js";
 import { SONGS } from "./songs.js";
 import { makeSfx } from "./sfx.js";
 import { createVoice } from "./voices.js";
-import { drawPuppet, POSES, lerpPose, reverseColor, along, mix, shade } from "./puppet.js";
+import { drawPuppet, drawHeld, POSES, lerpPose, reverseColor, along, mix, shade, joints } from "./puppet.js";
 import { buildFighter, ROSTER, NAMES } from "./fighters.js";
 import { makeStage, stageThumb, STAGE_OF, W, H, FLOOR, SCALE } from "./bg.js";
 
@@ -48,7 +48,9 @@ const DIFFICULTY = {
 const TEXT = {
     en: {
         title: "TAROT HEART", sub: "THE 22 ARCANA TOURNAMENT",
-        menu: ["ARCADE (LADDER)", "VERSUS  1P vs CPU", "VERSUS  1P vs 2P", "PRACTICE", "ROUNDS TO WIN", "VOICE", "MOVE LIST"],
+        menu: ["ARCADE (LADDER)", "VERSUS  1P vs CPU", "VERSUS  1P vs 2P", "PRACTICE", "ROUNDS TO WIN", "VOICE", "GRAPHICS", "MOVE LIST"],
+        gfx: { hires: "HI-RES", pixel: "PIXEL ART", pxreal: "PIXEL SPRITES (TEST)", pxchibi: "PIXEL CHIBI (TEST)", hand: "HAND-DRAWN (TEST)" },
+        voiceNoSound: "Voices are silent while Sound Effects are OFF in the WFS Games settings",
         practice: "PRACTICE", practiceHelp: "R: RESET POSITION   ESC: MOVE LIST / PAUSE   Q (IN PAUSE): TITLE", comboInfo: (n, d) => `LAST COMBO  ${n} HIT  /  ${d} DAMAGE`,
         rounds: (n) => `${n}`, pushStart: "↑ ↓ SELECT   ← → CHANGE   SPACE / Z OK",
         select: "CHOOSE YOUR ARCANA", selectCpu: "CHOOSE YOUR OPPONENT", p1: "1P", p2: "2P", cpu: "CPU",
@@ -65,7 +67,9 @@ const TEXT = {
     },
     ja: {
         title: "TAROT HEART", sub: "大アルカナ 運命の勝ち抜き戦",
-        menu: ["勝ち抜き戦", "対戦  1P vs CPU", "対戦  1P vs 2P", "練習モード", "勝利ラウンド数", "ボイス", "技表"],
+        menu: ["勝ち抜き戦", "対戦  1P vs CPU", "対戦  1P vs 2P", "練習モード", "勝利ラウンド数", "ボイス", "グラフィック", "技表"],
+        gfx: { hires: "高精細", pixel: "ドット絵", pxreal: "ドット絵・等身(試作)", pxchibi: "ドット絵・ちび(試作)", hand: "手描き(試作)" },
+        voiceNoSound: "WFS Games の設定で効果音がオフのため、声は鳴りません",
         practice: "練習", practiceHelp: "R: 位置リセット   ESC: 技表・一時停止   (一時停止中に Q でタイトルへ)", comboInfo: (n, d) => `直前のコンボ  ${n}ヒット / ${d}ダメージ`,
         rounds: (n) => `${n}本先取`, pushStart: "↑ ↓ 選択   ← → 変更   SPACE / Z 決定",
         select: "アルカナを選べ", selectCpu: "対戦相手を選べ", p1: "1P", p2: "2P", cpu: "CPU",
@@ -82,7 +86,9 @@ const TEXT = {
     },
     zh: {
         title: "TAROT HEART", sub: "大阿卡纳 命运淘汰赛",
-        menu: ["淘汰赛", "对战  1P vs 电脑", "对战  1P vs 2P", "练习模式", "获胜回合数", "语音", "出招表"],
+        menu: ["淘汰赛", "对战  1P vs 电脑", "对战  1P vs 2P", "练习模式", "获胜回合数", "语音", "画面", "出招表"],
+        gfx: { hires: "高清", pixel: "像素画", pxreal: "像素画·正常比例(试作)", pxchibi: "像素画·Q版(试作)", hand: "手绘(试作)" },
+        voiceNoSound: "WFS Games 设置中音效已关闭，语音不会播放",
         practice: "练习", practiceHelp: "R: 重置位置   ESC: 出招表・暂停   (暂停中按 Q 返回标题)", comboInfo: (n, d) => `上次连段  ${n}击 / ${d}伤害`,
         rounds: (n) => `先取${n}回合`, pushStart: "↑ ↓ 选择   ← → 更改   SPACE / Z 确定",
         select: "选择你的阿卡纳", selectCpu: "选择对手", p1: "1P", p2: "2P", cpu: "CPU",
@@ -219,6 +225,7 @@ export async function mount(container, host = {}) {
         finished: false, externalPause: false, paused: false,
         rounds: clamp(saved.rounds || 2, 1, 3),
         voiceOn: saved.voice !== false,
+        gfx: ["hires", "pixel", "pxreal", "pxchibi", "hand"].includes(saved.gfx) ? saved.gfx : "hires", // 描き方: 高精細 / ドット絵 / ドット絵の絵(等身・ちび、試作) / 手描き(試作)
         scene: null,           // { name, ... }
         keys: new Set(), pressed: new Set(),
         padPrev: [{}, {}],
@@ -252,7 +259,13 @@ export async function mount(container, host = {}) {
     root.appendChild(canvas);
     const out = canvas.getContext("2d");
     // ゲームの座標(384x216)のまま、画面のキャンバスに S 倍の変換で直接描く(高解像度)
-    const g = out;
+    let g = out; // ワールド(背景・キャラ・エフェクト)を描く先。ドット絵モードでは低解像度のキャンバスに差し替える
+    // ドット絵モード: ワールドを 384x216 で描いて拡大する
+    // PK = 1 ゲーム単位あたりのドット数。ドット絵(等身)は 1.5(絵を細かく)、それ以外は 1
+    let PK = 1;
+    const lowCanvas = document.createElement("canvas");
+    lowCanvas.width = W * PK; lowCanvas.height = H * PK;
+    const lowCtx = lowCanvas.getContext("2d");
     // 人形はいったん高解像度の作業キャンバスに描く(被弾の白光り・色づけをまとめてかけるため)
     const buf = document.createElement("canvas");
     buf.width = BUF * S; buf.height = BUF * S;
@@ -262,6 +275,38 @@ export async function mount(container, host = {}) {
     const bufLo = document.createElement("canvas");
     bufLo.width = BUF * SL; bufLo.height = BUF * SL;
     const bgLo = bufLo.getContext("2d");
+    // ドット絵用(1 ゲーム単位 = 1 ドット)
+    const bufPx = document.createElement("canvas");
+    bufPx.width = BUF * PK; bufPx.height = BUF * PK;
+    const bgPx = bufPx.getContext("2d", { willReadFrequently: true });
+    function setPixelScale(k) {
+        if (k === PK) return;
+        PK = k;
+        lowCanvas.width = Math.round(W * PK); lowCanvas.height = Math.round(H * PK);
+        bufPx.width = bufPx.height = Math.round(BUF * PK);
+    }
+    /** ドット化: 半透明を切り捨て、色数を減らし、外側に 1 ドットの縁取りを付ける */
+    function pixelize(c2, cv) {
+        const w = cv.width, h = cv.height;
+        const img = c2.getImageData(0, 0, w, h), d = img.data;
+        const op = new Uint8Array(w * h);
+        const STEP = 24;
+        for (let i = 0, j = 0; i < w * h; i++, j += 4) {
+            if (d[j + 3] < 110) { d[j + 3] = 0; continue; }
+            op[i] = 1; d[j + 3] = 255;
+            d[j] = Math.min(255, Math.round(d[j] / STEP) * STEP);
+            d[j + 1] = Math.min(255, Math.round(d[j + 1] / STEP) * STEP);
+            d[j + 2] = Math.min(255, Math.round(d[j + 2] / STEP) * STEP);
+        }
+        for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+                const i = y * w + x;
+                if (op[i] || !(op[i - 1] || op[i + 1] || op[i - w] || op[i + w])) continue;
+                const j = i * 4; d[j] = 30; d[j + 1] = 16; d[j + 2] = 14; d[j + 3] = 255;
+            }
+        }
+        c2.putImageData(img, 0, 0);
+    }
 
     // ---- 入力 ----
     const onKey = (e) => {
@@ -1933,11 +1978,15 @@ export async function mount(container, host = {}) {
             if (ctx.voiceOn) { const id = pick(ROSTER); voice.warm(); voice.preload([id]).then(() => voice.shout(id, "heavy", { speaker: "menu" })); }
         };
         if (sc.sel === 5 && (m.left || m.right)) toggleVoice();
+        const GFX = ["hires", "pixel", "pxreal", "pxchibi", "hand"];
+        const cycleGfx = (d) => { ctx.gfx = GFX[(GFX.indexOf(ctx.gfx) + d + GFX.length) % GFX.length]; saveSettings({ ...loadSettings(), gfx: ctx.gfx }); sfx("cursor"); };
+        if (sc.sel === 6 && (m.left || m.right)) cycleGfx(m.right ? 1 : -1);
         if (m.ok) {
             sfx("decide");
             if (sc.sel === 4) { ctx.rounds = ctx.rounds % 3 + 1; saveSettings({ ...loadSettings(), rounds: ctx.rounds }); return; }
             if (sc.sel === 5) { toggleVoice(); return; }
-            if (sc.sel === 6) { sc.moves = true; sc.moveIdx = 0; return; }
+            if (sc.sel === 6) { cycleGfx(1); return; }
+            if (sc.sel === 7) { sc.moves = true; sc.moveIdx = 0; return; }
             const mode = ["ladder", "cpu", "2p", "practice"][sc.sel];
             if (mode !== "practice") runStartHost(); // 練習は画像を生成しない
             goSelect(mode);
@@ -2138,14 +2187,14 @@ export async function mount(container, host = {}) {
 
     /** 人形を高解像度の作業キャンバスに描き(被弾の白光り・色づけもここで)、画面へ置く。戻り値は関節 J と fit のずれ dy */
     /** 人形を高解像度の作業キャンバスに描く(被弾の白光り・色づけもここで)。戻り値は関節 J と fit のずれ dy */
-    function renderToBuf(f, pose, { flash = 0, tint = null, grounded = true, lo = false } = {}) {
-        const c2 = lo ? bgLo : bg2, cv = lo ? bufLo : buf, k = lo ? SL : S;
+    function renderToBuf(f, pose, { flash = 0, tint = null, grounded = true, lo = false, px = false } = {}) {
+        const c2 = px ? bgPx : lo ? bgLo : bg2, cv = px ? bufPx : lo ? bufLo : buf, k = px ? PK : lo ? SL : S;
         c2.setTransform(1, 0, 0, 1, 0, 0);
         c2.clearRect(0, 0, cv.width, cv.height);
         c2.setTransform(k, 0, 0, k, 0, 0);
         c2.translate(BUF / 2, BUF - 10);
         c2.scale(Z, Z);
-        const res = drawPuppet(c2, f.ch, pose, f.col, { fit: grounded, outline: f.reversed ? "#2a0a3c" : "#24140e" });
+        const res = drawPuppet(c2, f.ch, pose, f.col, { fit: grounded, outline: f.reversed ? "#2a0a3c" : "#24140e", ...(px ? { ow: 0.45, hatch: false } : {}) });
         if (flash > 0 || tint) {
             c2.setTransform(1, 0, 0, 1, 0, 0);
             c2.globalCompositeOperation = "source-atop";
@@ -2153,14 +2202,191 @@ export async function mount(container, host = {}) {
             c2.fillRect(0, 0, cv.width, cv.height);
             c2.globalCompositeOperation = "source-over";
         }
+        if (px) pixelize(c2, cv);
         return res;
     }
     /** 人形を描いて画面へ置く */
+    // ---- 手描き(試作): ComfyUI で描き直したポーズの絵(hand/<キャラ>/)。無いキャラは人形で描く ----
+    // 絵のセット: 描き方ごとのフォルダ。ドット絵のセットは拡大時にぼかさない
+    const SPRITE_SETS = { hand: { dir: "hand", ext: "webp" }, pxreal: { dir: "px_real", ext: "png", px: true }, pxchibi: { dir: "px_chibi", ext: "png", px: true } };
+    const handSprites = {};
+    const HAND_KEYS = ["hx", "hy", "t", "h", "fs", "fe", "bs", "be", "fh", "fk", "bh", "bk", "w"];
+    const handCanvas = document.createElement("canvas");
+    handCanvas.width = handCanvas.height = 640;
+    const handCtx = handCanvas.getContext("2d");
+    // 武器を別に描くセット(index.json の weapon: true)用。絵と同じドットの細かさで武器を描いてドット化する
+    const weapCanvas = document.createElement("canvas");
+    const weapCtx = weapCanvas.getContext("2d", { willReadFrequently: true });
+    const weapBackCanvas = document.createElement("canvas"); // 体より奥の持ち物(絵の後ろに重ねる)
+    const weapBackCtx = weapBackCanvas.getContext("2d", { willReadFrequently: true });
+    /** 絵のポーズに合わせて、武器と握る手を weapCanvas、体より奥の持ち物を weapBackCanvas(どちらも絵と同じ大きさ)に描く。奥の物があれば true */
+    function drawSpriteWeapon(f, name, pose, hs, cw) {
+        const info = hs.info;
+        const body = { ...f.ch.body };
+        if (info.chibi) for (const [k, v] of Object.entries(info.chibi)) body[k] *= v;
+        // 絵と同じ姿勢(いちばん近いポーズ・回さない)で関節を求める。書き出しと同じく足を床に合わせる
+        const sp = { ...POSES[name], noW: pose.noW, tm: pose.tm };
+        const J0 = joints(body, sp);
+        const low = Math.max(J0.fFoot[1] + 1.2, J0.bFoot[1] + 1.2, J0.fKnee[1] + 2.5, J0.bKnee[1] + 2.5);
+        const dy0 = Math.abs(low) > 0.3 ? -low : 0;
+        const [cx, cy, cs] = info.crop;
+        const k = Z * (info.zoom || 1);
+        const ch = { ...f.ch, body };
+        const layer = (cv, wc, behind) => {
+            if (cv.width !== cw) cv.width = cv.height = cw;
+            wc.setTransform(1, 0, 0, 1, 0, 0);
+            wc.clearRect(0, 0, cw, cw);
+            wc.scale(cw / cs, cw / cs);
+            wc.translate(BUF / 2 - cx, BUF - 10 - cy);
+            wc.scale(k, k);
+            wc.translate(0, dy0);
+            drawHeld(wc, ch, sp, f.col, J0, { outline: f.reversed ? "#2a0a3c" : "#24140e", behind });
+            wc.setTransform(1, 0, 0, 1, 0, 0);
+            pixelize(wc, cv);
+        };
+        layer(weapCanvas, weapCtx, false);
+        if (!ch.drawWeaponBehind) return false;
+        layer(weapBackCanvas, weapBackCtx, true);
+        return true;
+    }
+    // 手描きの絵があるキャラの一覧(hand/index.json)。載っていないキャラは問い合わせない
+    const handLists = {};
+    for (const [mode, set] of Object.entries(SPRITE_SETS)) {
+        fetch(new URL(`./${set.dir}/index.json`, import.meta.url)).then((r) => (r.ok ? r.json() : { chars: [] })).then((j) => { handLists[mode] = new Set(j.chars || []); }).catch(() => { handLists[mode] = new Set(); });
+    }
+    function handSprite(id, mode) {
+        const set = SPRITE_SETS[mode], key = `${mode}/${id}`;
+        if (handSprites[key] !== undefined) return handSprites[key];
+        const list = handLists[mode];
+        if (!list) return null; // 一覧の読み込み待ち
+        handSprites[key] = null;
+        if (!list.has(id)) return null;
+        fetch(new URL(`./${set.dir}/${id}/index.json`, import.meta.url)).then((r) => (r.ok ? r.json() : null)).then((info) => {
+            if (!info) return;
+            const hs = { info, imgs: {}, keys: [], ready: false };
+            let left = info.poses.length;
+            info.poses.forEach((name) => {
+                const im = new Image();
+                // 展開済みの ImageBitmap にしておく(img のままだと描くたびに展開し直して重い)
+                im.onload = () => {
+                    const done = (bmp) => { hs.imgs[name] = bmp; hs.keys.push(name); if (--left === 0) hs.ready = true; };
+                    if (window.createImageBitmap) createImageBitmap(im).then(done, () => done(im)); else done(im);
+                };
+                im.onerror = () => { if (--left === 0) hs.ready = hs.keys.length > 0; };
+                im.src = new URL(`./${set.dir}/${id}/${name}.${set.ext}`, import.meta.url).href;
+            });
+            handSprites[key] = hs;
+        }).catch(() => {});
+        return null;
+    }
+    /** いまの姿勢にいちばん近い(関節の角度が近い)絵のポーズ名 */
+    function nearestHandPose(pose, keys) {
+        let best = keys[0], bd = Infinity;
+        for (const name of keys) {
+            const P = POSES[name];
+            let d = 0;
+            for (const k of HAND_KEYS) { const w = k === "hx" || k === "hy" ? 3 : 1; const v = ((pose[k] || 0) - (P[k] || 0)) * w; d += v * v; }
+            if (d < bd) { bd = d; best = name; }
+        }
+        return best;
+    }
+    function drawHandSprite(f, pose, x, yUp, { scale, flash, tint, alpha, face, grounded }) {
+        const hs = handSprite(f.id, ctx.gfx);
+        if (!hs?.ready) return null;
+        const set = SPRITE_SETS[ctx.gfx], px = set.px;
+        if ((pose.rot || pose.ly) && !hs.info.rotates) return null; // 回転に対応していない絵は人形で描く
+        const name = nearestHandPose(pose, hs.keys), img = hs.imgs[name];
+        const weap = !!hs.info.weapon; // 武器は絵に描かず、ゲーム側で重ねる(投げている間は drawHeld が描かない)
+        // 関節(武器の軌跡に使う)と、足を床に合わせたずれ(書き出し時と同じ計算)
+        const J = joints(f.ch.body, pose);
+        let dy = 0;
+        if (grounded && !pose.rot && !pose.ly) { const low = Math.max(J.fFoot[1] + 1.2, J.bFoot[1] + 1.2, J.fKnee[1] + 2.5, J.bKnee[1] + 2.5); if (Math.abs(low) > 0.3) dy = -low; }
+        // 回転・寝転びのポーズ: 絵は回さない姿勢で描いてあるので、腰を合わせてから腰中心に回す(人形と同じ)
+        const spin = (gg) => {
+            if (!pose.rot && !pose.ly) return;
+            // 絵の体型(ちびは頭が大きく手足が短い)と表示倍率で腰の位置を求める
+            const info = hs.info, body = info.chibi ? { ...f.ch.body } : f.ch.body;
+            if (info.chibi) for (const [k, v] of Object.entries(info.chibi)) body[k] *= v;
+            const Jr = joints(body, pose), J0 = joints(body, { ...pose, rot: 0, ly: 0 });
+            const low = Math.max(J0.fFoot[1] + 1.2, J0.bFoot[1] + 1.2, J0.fKnee[1] + 2.5, J0.bKnee[1] + 2.5);
+            const dy0 = Math.abs(low) > 0.3 ? -low : 0;
+            const k = Z * (info.zoom || 1);
+            const rad = ((pose.rot || 0) * Math.PI) / 180, cr = Math.cos(rad), sr = Math.sin(rad);
+            let lift = 0;
+            if (pose.ly) {
+                // 寝転び: 回したあとのいちばん低い点(頭の下側・手足)が床に来るように持ち上げる
+                const yOf = (p) => Jr.hip[1] + sr * (p[0] - J0.hip[0]) + cr * (p[1] - J0.hip[1]);
+                let low = yOf(J0.head) + J0.headR;
+                for (const p of [J0.fFoot, J0.bFoot, J0.fKnee, J0.bKnee, J0.fHand, J0.bHand]) low = Math.max(low, yOf(p) + 1);
+                lift = -low * pose.ly;
+            }
+            // 足元基準の座標(作業キャンバス単位 = 人形の座標 × Z × 表示倍率)で、腰を J0 → Jr に移して回す
+            gg.scale(k, k);
+            gg.translate(Jr.hip[0], Jr.hip[1] + lift); gg.rotate(rad);
+            gg.translate(-J0.hip[0], -J0.hip[1] - dy0);
+            gg.scale(1 / k, 1 / k);
+        };
+        const [cx, cy, cs] = hs.info.crop; // 書き出した絵の範囲(作業キャンバスの座標)
+        const plain = !(flash > 0) && !tint && !f.reversed && !weap;
+        if (plain) {
+            // 加工なしはそのまま描く(作業キャンバスを通さない)
+            g.save(); g.globalAlpha = alpha;
+            if (px) { g.imageSmoothingEnabled = false; g.translate(Math.round(x * PK) / PK, Math.round((FLOOR - yUp) * PK) / PK); } else g.translate(x, FLOOR - yUp);
+            g.scale(face * scale, scale);
+            spin(g);
+            g.drawImage(img, -BUF / 2 + cx, -(BUF - 10) + cy, cs, cs);
+            g.restore();
+            return { J, dy };
+        }
+        const cw = img.width;
+        if (handCanvas.width !== cw) handCanvas.width = handCanvas.height = cw;
+        const hc = handCtx;
+        hc.setTransform(1, 0, 0, 1, 0, 0);
+        hc.clearRect(0, 0, cw, cw);
+        hc.filter = f.reversed ? "invert(0.9) hue-rotate(180deg)" : "none";
+        hc.drawImage(img, 0, 0, cw, cw);
+        hc.filter = "none";
+        if (weap) {
+            // 武器は人形の色(逆位置ならすでに反転済みの f.col)で描くので、絵の反転フィルタはかけない
+            const back = drawSpriteWeapon(f, name, pose, hs, cw);
+            hc.drawImage(weapCanvas, 0, 0);
+            if (back) { hc.globalCompositeOperation = "destination-over"; hc.drawImage(weapBackCanvas, 0, 0); hc.globalCompositeOperation = "source-over"; }
+        }
+        if (flash > 0 || tint) {
+            hc.globalCompositeOperation = "source-atop";
+            hc.fillStyle = flash > 0 ? `rgba(255,255,255,${0.55 * flash})` : `rgba(${tint[0]},${tint[1]},${tint[2]},${tint[3]})`;
+            hc.fillRect(0, 0, cw, cw);
+            hc.globalCompositeOperation = "source-over";
+        }
+        g.save();
+        g.globalAlpha = alpha;
+        if (px) { g.imageSmoothingEnabled = false; g.translate(Math.round(x * PK) / PK, Math.round((FLOOR - yUp) * PK) / PK); } else g.translate(x, FLOOR - yUp);
+        g.scale(face * scale, scale);
+        spin(g);
+        g.drawImage(handCanvas, -BUF / 2 + cx, -(BUF - 10) + cy, cs, cs);
+        g.restore();
+        return { J, dy };
+    }
     // カードの絵など、小さく動きの少ない人形は描いた絵を取っておき、毎秒 15 回だけ描き直す(キーごとに時刻をずらす)
     const snapCache = {};
     function drawFighterAt(f, pose, x, yUp, { scale = 1, flash = 0, tint = null, alpha = 1, face = f.face, snap = null } = {}) {
         const lo = scale < 0.6; // 小さく描くときは低解像度で十分(カードの絵など)
         let img = lo ? bufLo : buf, res = null;
+        if (SPRITE_SETS[ctx.gfx]) {
+            const r = drawHandSprite(f, pose, x, yUp, { scale, flash, tint, alpha, face, grounded: yUp <= 0.01 });
+            if (r) return r;
+        }
+        if (ctx.gfx === "pixel" || SPRITE_SETS[ctx.gfx]?.px) {
+            res = renderToBuf(f, pose, { flash, tint, grounded: yUp <= 0.01 && !pose.rot && !pose.ly, px: true });
+            g.save();
+            g.imageSmoothingEnabled = false;
+            g.globalAlpha = alpha;
+            g.translate(Math.round(x * PK) / PK, Math.round((FLOOR - yUp) * PK) / PK);
+            g.scale(face * scale, scale);
+            g.drawImage(bufPx, -BUF / 2, -(BUF - 10), BUF, BUF);
+            g.restore();
+            return res;
+        }
         if (snap && lo) {
             const now = performance.now();
             let e = snapCache[snap];
@@ -3548,6 +3774,13 @@ export async function mount(container, host = {}) {
         out.setTransform(S, 0, 0, S, 0, 0);
         out.imageSmoothingEnabled = true;
         out.imageSmoothingQuality = "high";
+        const pixel = ctx.gfx === "pixel" || !!SPRITE_SETS[ctx.gfx]?.px;
+        setPixelScale(ctx.gfx === "pxreal" ? 1.5 : 1);
+        if (pixel) {
+            g = lowCtx;
+            g.setTransform(PK, 0, 0, PK, 0, 0);
+            g.imageSmoothingEnabled = true;
+        }
         g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
         const name = sc?.name;
         if (name === "fight") drawStage(sc);
@@ -3556,6 +3789,13 @@ export async function mount(container, host = {}) {
         else if (name === "ladder") drawLadderLow(sc);
         else if (name === "vs") drawVsLow(sc);
         else if (name === "result" || name === "continue" || name === "gameover" || name === "ending") drawPanelLow(sc);
+        if (pixel) {
+            g = out;
+            out.setTransform(1, 0, 0, 1, 0, 0);
+            out.imageSmoothingEnabled = false;
+            out.drawImage(lowCanvas, 0, 0, canvas.width, canvas.height);
+            out.imageSmoothingEnabled = true;
+        }
         out.setTransform(S, 0, 0, S, 0, 0);
         if (sc) drawTarotOverlay();
         if (name === "fight") drawHudText(sc);
@@ -3592,11 +3832,13 @@ export async function mount(container, host = {}) {
         banner(tr("title"), 10, 30, "#ffcc48", 1);
         text(tr("sub"), W / 2, 44, 8, "#f0e0c0", "center", { serif: true, outline: "#2a1408" });
         tx.menu.forEach((m, i) => {
-            const y = 55 + i * 9.6;
-            const label = i === 4 ? `${m}  < ${tr("rounds", ctx.rounds)} >` : i === 5 ? `${m}  < ${ctx.voiceOn && settings.sound !== false ? "ON" : "OFF"} >` : m;
+            const y = 54 + i * 8.6;
+            const label = i === 4 ? `${m}  < ${tr("rounds", ctx.rounds)} >` : i === 5 ? `${m}  < ${ctx.voiceOn ? "ON" : "OFF"} >` : i === 6 ? `${m}  < ${tx.gfx[ctx.gfx]} >` : m;
             text(label, W / 2, y, 8.4, sc.sel === i ? "#ffe070" : "#d8c8b0", "center", { serif: true, outline: "#1a0c04" });
             if (sc.sel === i) text("▶", W / 2 - 80, y, 8, "#f8f048");
         });
+        // 声は効果音の設定に連動する。オフのときは切り替えても鳴らない理由を出す
+        if (sc.sel === 5 && settings.sound === false) text(tr("voiceNoSound"), W / 2, 54 + tx.menu.length * 8.6 + 1, 5, "#ff9a70", "center", { outline: "#000" });
         const cr = voice.credits();
         text(tr("pushStart"), W / 2, H - (cr.length ? 19 : 12), 6, "#9898a8");
         // 音声のクレジット(音声合成モデルの利用規約で表記が必要)

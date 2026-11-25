@@ -253,7 +253,12 @@ export const LOOKS = {
             glove: "#f6d2b0", accent: "#d83c3c", wood: "#8a5a30", flower: "#fbfbfb", feather: "#4cb84a", eye: "#2c8c8a", belt: "#7a4a28",
         },
         drawBack(ctx, J, c, pose) {
-            // 杖の後ろ側(肩越し)と、その先に下げた旅の包み — 体より奥
+            this.drawWeaponBehind?.(ctx, J, c, pose);
+            lock(ctx, headPt(J, -4, 1), -28, 9, 4, c.hair, J);
+            lock(ctx, headPt(J, -5, -2), -15, 7, 3, shade(c.hair, 0.92), J);
+        },
+        // 杖の後ろ側(肩越し)と、その先に下げた旅の包み — 体より奥(ドット絵では絵の後ろに重ねる)
+        drawWeaponBehind(ctx, J, c, pose) {
             if (!pose?.noW) {
                 const a = J.weaponA - 90;
                 const bot = along(J.fHand, a + 180, 15);
@@ -263,8 +268,6 @@ export const LOOKS = {
                 blob(ctx, [[knot[0] - 1, knot[1]], [knot[0] + 1.2, knot[1]], [knot[0] + 4 + sway, knot[1] + 4], [knot[0] + 2.4 + sway, knot[1] + 8.5], [knot[0] - 2.6 + sway, knot[1] + 8], [knot[0] - 3.4 + sway, knot[1] + 4]], "#a84830", { d: 1 });
                 detail(ctx, (g) => { g.fillStyle = "#f2cc4a"; [[0, 4], [1.6, 6.4], [-1.4, 6.6]].forEach(([dx, dy]) => { g.beginPath(); g.arc(knot[0] + dx + sway, knot[1] + dy, 0.45, 0, Math.PI * 2); g.fill(); }); });
             }
-            lock(ctx, headPt(J, -4, 1), -28, 9, 4, c.hair, J);
-            lock(ctx, headPt(J, -5, -2), -15, 7, 3, shade(c.hair, 0.92), J);
         },
         drawTorso(ctx, J, c, pose) {
             torsoForm(ctx, J, { sw: 4.6, chest: 0.6, ww: 3.6, hw: 4.6 }, c.cloth);
@@ -526,15 +529,16 @@ export const LOOKS = {
         drawWeaponBack(ctx, J, c, pose) {
             if (pose?.noW) return; // 鎌を投げている間
             const a = J.weaponA - 90;
-            const top = along(J.fHand, a, 26);
-            limb(ctx, along(J.fHand, a + 180, 16), top, 2.0, 1.8, c.shaft, 0.6);
-            ball(ctx, along(J.fHand, a + 180, 16), 1.4, c.accent, 0.4);
+            // 柄の下端を持つ(手から下は石突きだけ)
+            const top = along(J.fHand, a, 28);
+            limb(ctx, along(J.fHand, a + 180, 4), top, 2.0, 1.8, c.shaft, 0.6);
             // 三日月の刃
             const outer = [], inner = [];
             for (let i = 0; i <= 10; i++) {
                 const k = i / 10;
-                outer.push(along(top, a + 90 + k * 80, 2 + Math.sin(k * Math.PI) * 8 + k * 26));
-                inner.push(along(top, a + 90 + k * 80, Math.sin(k * Math.PI) * 14 + k * 26));
+                // 刃は柄の先から横へ張り出す(手元まで戻らない)
+                outer.push(along(top, a + 90 + k * 45, 2.5 + Math.sin(k * Math.PI) * 11 + k * 20));
+                inner.push(along(top, a + 90 + k * 45, Math.sin(k * Math.PI) * 4 + k * 20));
             }
             blob(ctx, [...outer, ...inner.reverse()], c.blade, { smooth: false, d: 1.2 });
             detail(ctx, (g) => {
@@ -689,7 +693,10 @@ export const LOOKS = {
             blob(ctx, [headPt(J, -6.6, 3), headPt(J, 1, 7.4), headPt(J, -2, -3), [r0[0] - 3 + sway * 0.5, r0[1] + 15], [r0[0] - 7 + sway, r0[1] + 22], [r0[0] - 11 + sway, r0[1] + 18], [r0[0] - 10, r0[1] + 6]], c.hair, { d: 1.4 });
             detail(ctx, (g) => { g.strokeStyle = shade(c.hair, 0.7); g.lineWidth = 0.35; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(r0[0] - 6 + sway * 0.6, r0[1] + 8 + i * 4.5, 2, 0.5, 3.6); g.stroke(); } });
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose);
+        },
+        drawWeaponBehind(ctx, J, c) {
             // ハートの盾(金星の印)
             const h = J.bHand;
             const k = 1;
@@ -753,7 +760,10 @@ export const LOOKS = {
         drawBack(ctx, J, c) {
             cape(ctx, J, { a: bodyPt(J, J.sh, -1.5, 0.5), len: 34, w: 11 }, c.cape);
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             // 宝珠
             const h = J.bHand;
             ball(ctx, [h[0], h[1] - 2], 2.6, c.gold, 0.8);
@@ -1164,7 +1174,10 @@ export const LOOKS = {
         drawBack(ctx, J, c) {
             cape(ctx, J, { a: bodyPt(J, J.sh, -1.5, 0.5), len: 38, w: 12, jag: 1.8 }, c.hood);
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             // 星のランタン
             const h = J.bHand;
             const top = [h[0], h[1] + 1];
@@ -1294,7 +1307,10 @@ export const LOOKS = {
             const sway = (J.cs ?? J.sw ?? 0) * 8 + Math.sin(J.tm * 2.2) * 1.2;
             blob(ctx, [headPt(J, -6.5, 3), headPt(J, 1, 7), headPt(J, -1, -4), [r0[0] - 5 + sway * 0.6, r0[1] + 18], [r0[0] - 8 + sway, r0[1] + 26], [r0[0] - 11 + sway, r0[1] + 22], [r0[0] - 10 + sway * 0.6, r0[1] + 11]], c.hair, { d: 1.3 });
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             // 天秤
             const h = J.bHand;
             const top = [h[0], h[1] - 1];
@@ -1406,7 +1422,10 @@ export const LOOKS = {
             const sway = (J.cs ?? J.sw ?? 0) * 8 + Math.sin(J.tm * 2.2) * 1.2;
             blob(ctx, [headPt(J, -6.6, 3), headPt(J, 1, 7.2), headPt(J, -1, -4), [r0[0] - 4 + sway * 0.6, r0[1] + 16], [r0[0] - 7 + sway, r0[1] + 22], [r0[0] - 10 + sway, r0[1] + 18], [r0[0] - 9.6 + sway * 0.5, r0[1] + 8]], c.hair, { d: 1.3 });
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             // 金の杯
             const h = J.bHand;
             blob(ctx, [[h[0] - 2.8, h[1] - 3], [h[0] + 2.8, h[1] - 3], [h[0] + 2, h[1] + 0.6], [h[0], h[1] + 1.4], [h[0] - 2, h[1] + 0.6]], c.gold, { d: 0.4 });
@@ -1439,7 +1458,10 @@ export const LOOKS = {
             const h = J.fHand;
             blob(ctx, [[h[0] - 2.8, h[1] - 3.4], [h[0] + 2.8, h[1] - 3.4], [h[0] + 2, h[1] + 0.4], [h[0], h[1] + 1.2], [h[0] - 2, h[1] + 0.4]], "#d8dce8", { d: 0.4 });
         },
-        drawFront(ctx, J, c) {
+        drawFront(ctx, J, c, pose) {
+            this.drawWeaponFx?.(ctx, J, c, pose);
+        },
+        drawWeaponFx(ctx, J, c) {
             // 杯から杯へ流れる水
             const a = [J.fHand[0], J.fHand[1] - 3], b = [J.bHand[0], J.bHand[1] - 3];
             const m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 6 + Math.sin(J.tm * 6) * 1.2];
@@ -1467,7 +1489,10 @@ export const LOOKS = {
             blob(ctx, [headPt(J, -6.6, 3), headPt(J, 1, 7.4), headPt(J, -1, -4), [r0[0] - 5 + sway * 0.6, r0[1] + 20], [r0[0] - 9 + sway, r0[1] + 30], [r0[0] - 13 + sway, r0[1] + 26], [r0[0] - 11 + sway * 0.6, r0[1] + 12]], c.hair, { d: 1.3 });
             lock(ctx, headPt(J, -5, 1), -30, 18, 3.4, shade(c.hair, 0.9), J, 1.2);
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             const h = J.bHand;
             blob(ctx, [[h[0] - 2.4, h[1] - 1], [h[0] + 2.4, h[1] - 1], [h[0] + 3, h[1] + 3], [h[0] + 2, h[1] + 6], [h[0] - 2, h[1] + 6], [h[0] - 3, h[1] + 3]], c.jug, { d: 0.5 });
         },
@@ -1660,7 +1685,10 @@ export const LOOKS = {
             const sw2 = (J.cs ?? J.sw ?? 0) * 12 + Math.sin(J.tm * 3) * 3;
             blob(ctx, [q, [q[0] - 6 + sw2 * 0.4, q[1] + 6], [q[0] - 12 + sw2, q[1] + 16], [q[0] - 9 + sw2, q[1] + 17], [q[0] - 3 + sw2 * 0.3, q[1] + 7]], c.sash, { d: 0.6 });
         },
-        drawBackHand(ctx, J, c) {
+        drawBackHand(ctx, J, c, pose) {
+            this.drawWeaponBehind?.(ctx, J, c, pose); // 手に持つ物(ドット絵では絵の後ろに重ねる)
+        },
+        drawWeaponBehind(ctx, J, c) {
             const a = J.bForeA ?? J.weaponA;
             const h = J.bHand;
             limb(ctx, along(h, a + 90, 6), along(h, a - 90, 6), 0.9, 0.9, "#fbf4e0", 0.3);

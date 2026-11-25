@@ -328,6 +328,27 @@ export function drawPuppet(ctx, ch, pose, col, { fit = false, ow = 0.7, outline 
     return { J, dy };
 }
 
+/**
+ * 武器と、それを握る手前の手だけを描く(ドット絵スプライトに武器を重ねる用。スプライトは武器なしで描いてある)。
+ * J は絵と同じ体型・姿勢の関節。後ろ側の武器(drawWeaponBack)は手の下に、drawWeapon は手の上に描く。
+ * behind: true なら体より奥の持ち物(drawWeaponBehind)だけを描く(絵の後ろに重ねる用)。
+ */
+export function drawHeld(ctx, ch, pose, col, J, { ow = 0.3, outline = "#24140e", hatch = false, behind = false } = {}) {
+    R.out = outline; R.ow = ow; R.hatch = hatch; R.back = false;
+    for (const pass of ["line", "fill"]) {
+        R.pass = pass;
+        // behind: 体より奥の持ち物(杖の後ろ側・盾など。noW の判定は各関数で)
+        if (behind) { ch.drawWeaponBehind?.(ctx, J, col, pose); continue; }
+        if (pose.noW) continue;
+        if (ch.drawWeaponBack) {
+            ch.drawWeaponBack(ctx, J, col, pose);
+            ball(ctx, J.fHand, ch.body.armW * 0.5, col.glove || col.skin);
+        }
+        ch.drawWeapon?.(ctx, J, col, pose);
+        ch.drawWeaponFx?.(ctx, J, col, pose);
+    }
+}
+
 function drawLimbs(ctx, ch, J, col, front) {
     const b = ch.body;
     const aw = b.armW, lw = b.legW;
