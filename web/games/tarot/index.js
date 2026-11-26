@@ -2224,6 +2224,15 @@ export async function mount(container, host = {}) {
     // 武器を別に描くセット(index.json の weapon: true)用。絵と同じドットの細かさで武器を描いてドット化する
     const weapCanvas = document.createElement("canvas");
     const weapCtx = weapCanvas.getContext("2d", { willReadFrequently: true });
+    // ちびの絵の武器の持ち位置(ポーズ名ごと)。x, y は頭の半径を単位に、頭の中心(y0: "hip" なら腰の高さ)から。
+    // a は武器の向き(0 = 真下、90 = 前、180 = 真上。回す前の姿勢で)。a が無ければ人形の向きのまま。
+    // hr は武器を頭の後ろに通す丸の大きさ(頭の半径の倍率)、b は後ろの手の位置(腰の高さから)
+    const WEAPON_REST = {
+        ...Object.fromEntries(["stand", "stand2", "dizzy1", "dizzy2", "walk1", "walk2", "walk3"].map((n) => [n, { x: 1.0, y: 0, y0: "hip", hr: 1.2 }])),
+        win: { x: 1.4, y: 1.1, a: 165, hr: 1.2, b: [0.7, -0.1] },
+        down: { x: -0.4, y: -1.35, a: 180 }, // 寝転ぶと頭の先の床に置いた形になる
+        lose: { x: 1.3, y: 1.7, a: 45, hr: 1.2 }, getup: { x: 1.3, y: 1.7, a: 45, hr: 1.2 },
+    };
     const weapBackCanvas = document.createElement("canvas"); // 体より奥の持ち物(絵の後ろに重ねる)
     const weapBackCtx = weapBackCanvas.getContext("2d", { willReadFrequently: true });
     /** 絵のポーズに合わせて、武器と握る手を weapCanvas、体より奥の持ち物を weapBackCanvas(どちらも絵と同じ大きさ)に描く。奥の物があれば true */
@@ -2236,6 +2245,15 @@ export async function mount(container, host = {}) {
         const J0 = joints(body, sp);
         const low = Math.max(J0.fFoot[1] + 1.2, J0.bFoot[1] + 1.2, J0.fKnee[1] + 2.5, J0.bKnee[1] + 2.5);
         const dy0 = Math.abs(low) > 0.3 ? -low : 0;
+        // ちびは頭が大きく腕が短いので、人形どおりの手の位置だと武器が顔に重なる。決めポーズ・倒れは持ち位置を顔の外へ移す
+        const rest = info.chibi && WEAPON_REST[name];
+        if (rest) {
+            const r = J0.headR, hd = J0.head;
+            J0.fHand = [hd[0] + rest.x * r, (rest.y0 === "hip" ? J0.hip[1] : hd[1]) + rest.y * r];
+            if (rest.b) J0.bHand = [hd[0] + rest.b[0] * r, J0.hip[1] + rest.b[1] * r]; // 後ろの手の持ち物(絵の後ろに重なる)も顔の前から外す
+            const a = f.ch.weaponRestA?.[name] ?? rest.a;
+            if (a != null) { J0.weaponA = f.ch.weaponAlong ? a : a + 90; J0.fForeA = a + 90; }
+        }
         const [cx, cy, cs] = info.crop;
         const k = Z * (info.zoom || 1);
         const ch = { ...f.ch, body };
@@ -2248,6 +2266,12 @@ export async function mount(container, host = {}) {
             wc.scale(k, k);
             wc.translate(0, dy0);
             drawHeld(wc, ch, sp, f.col, J0, { outline: f.reversed ? "#2a0a3c" : "#24140e", behind });
+            if (rest) {
+                // 杖の柄など手より後ろへ伸びる部分は、頭の後ろを通す(頭の丸に重なるところを消す)
+                wc.globalCompositeOperation = "destination-out";
+                wc.beginPath(); wc.arc(J0.head[0], J0.head[1], J0.headR * (rest.hr || 1), 0, Math.PI * 2); wc.fill();
+                wc.globalCompositeOperation = "source-over";
+            }
             wc.setTransform(1, 0, 0, 1, 0, 0);
             pixelize(wc, cv);
         };
@@ -4123,6 +4147,25 @@ export async function mount(container, host = {}) {
         debugFight(p1 = "fool", p2 = "death", opts = {}) { startMatch({ mode: opts.mode || "cpu", p1, p2, ...opts }); return true; },
         debugLadder(me = "fool", index = 0) { runStartHost(); startLadder(me); ctx.ladder.index = index; ctx.ladder.opening = false; return true; },
         debugScene() { return ctx.scene; },
+        /** 確認用: キャラ(行)×ポーズ(列)を並べた絵。絵の読み込み待ちのあいだは null(少し待って呼び直す) */
+        debugPoseSheet(ids, poses, cell = 170) {
+            const c = document.createElement("canvas");
+            c.width = poses.length * cell; c.height = ids.length * cell;
+            const old = g, cc = c.getContext("2d");
+            cc.fillStyle = "#8a9aa8"; cc.fillRect(0, 0, c.width, c.height);
+            let ready = true;
+            g = cc;
+            try {
+                ids.forEach((id, r) => poses.forEach((p, k) => {
+                    const f = makeFighter(id, 0);
+                    if (SPRITE_SETS[ctx.gfx] && !handSprite(id, ctx.gfx)?.ready) ready = false;
+                    cc.save(); cc.translate(k * cell + cell / 2, r * cell + cell - 12 - FLOOR);
+                    drawFighterAt(f, POSES[p], 0, 0);
+                    cc.restore();
+                }));
+            } finally { g = old; }
+            return ready ? c.toDataURL() : null;
+        },
         debugSpeed(n = 1) { ctx.speed = Math.max(1, n | 0); return ctx.speed; },
         debugSkipIntro() { const sc = ctx.scene; if (sc?.name !== "fight") return false; sc.phase = "fight"; sc.pt = 0; return true; },
         debugHp(side, hp) { const f = ctx.scene?.f?.[side]; if (!f) return false; f.hp = hp; f.shownHp = hp; return true; },

@@ -1161,6 +1161,7 @@ export const LOOKS = {
             });
         },
         weaponLen: 6,
+        weaponRestA: { win: 90 }, // 弓は向きと直角に張るので、勝利では弓を縦に
     },
 
     // IX 隠者: オルド。灰色のフードと外套、白く長いひげ、星のランタン、杖
@@ -1601,6 +1602,7 @@ export const LOOKS = {
             detail(ctx, (g) => { const q = back(pm, 4); g.fillStyle = c.gold; g.beginPath(); g.arc(q[0], q[1], 1.4, 0, Math.PI * 2); g.fill(); });
         },
         weaponLen: 26,
+        weaponAlong: true, // weaponA がそのまま竿の向き(ちびの絵の持ち位置合わせ用)
     },
 
     // XX 審判: セラフィナ。大きな青白い翼、金の髪、白と青の衣、十字の旗をつけた金のラッパ
@@ -1667,6 +1669,7 @@ export const LOOKS = {
             });
         },
         weaponLen: 14,
+        weaponAlong: true,
     },
 
     // XXI 世界: アニマ。黒髪、月桂の冠、紫の帯をらせんに巻いた踊り手、両手に二本の杖
