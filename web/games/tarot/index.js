@@ -12,11 +12,16 @@
  * 描画: 384x216 の低解像度に骨格人形(puppet.js)をドット絵化して描き、3倍に拡大。文字は拡大後のキャンバスに描く。
  * 処理は 1/60 秒の固定刻み。
  */
-import { createAudio } from "../../common/audio.js";
+import { createAudio } from "../../common/audio.js?v=0.7.1"; // loadMusic を使うので版を付けてキャッシュを避ける
 import { loadFont, FONT_NAME } from "../../common/retro.js";
 import { SONGS } from "./songs.js";
 import { makeSfx } from "./sfx.js";
 import { createVoice } from "./voices.js";
+// 録音した BGM(曲名: { loop, vol })。vol は曲ごとの音量合わせ
+const BGM_FILES = {
+    title: { vol: 0.7 }, select: { vol: 0.7 }, fight1: { vol: 0.6 }, fight2: { vol: 0.6 }, boss: { vol: 0.6 },
+    win: { loop: false, vol: 0.7 }, finish: { vol: 0.8 }, ending: { vol: 0.7 },
+};
 import { drawPuppet, drawHeld, POSES, lerpPose, reverseColor, along, mix, shade, joints } from "./puppet.js";
 import { buildFighter, ROSTER, NAMES } from "./fighters.js";
 import { makeStage, stageThumb, STAGE_OF, W, H, FLOOR, SCALE } from "./bg.js";
@@ -217,6 +222,8 @@ export async function mount(container, host = {}) {
     const [data] = await Promise.all([loadData(), loadFont()]);
     const audio = createAudio({ sound: settings.sound !== false, bgm: settings.bgm !== false, songs: SONGS });
     const sfx = makeSfx(audio);
+    // BGM は録音した曲(bgm/*.ogg、Stable Audio 3 で生成)。読めない曲は songs.js の音符の曲で鳴る
+    audio.loadMusic(Object.fromEntries(Object.entries(BGM_FILES).map(([n, o]) => [n, { ...o, url: new URL(`./bgm/${n}.ogg`, import.meta.url).href }])));
     const saved = loadSettings();
     // 声(掛け声・セリフ・アナウンス)。効果音がオフなら鳴らさない
     const voice = createVoice({ enabled: settings.sound !== false && saved.voice !== false, lang });

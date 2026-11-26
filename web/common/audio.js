@@ -58,6 +58,9 @@ export function createAudio({ sound = true, bgm = true, songs = {} } = {}) {
     // 録音した効果音(サンプル)。loadSamples() で読み込み、playSample() で鳴らす
     const samples = {};
     const loops = {};
+    // 録音した曲(BGM)。loadMusic() で読み込むと、同じ名前の playMusic() で音符の曲の代わりに鳴る
+    const musicBufs = {}; // name: { buf, loop, vol }
+    const musicLoading = {}; // 読み込み中の曲名: true(その間は音符の曲を鳴らさず、無音で待つ)
 
     // 再生中の曲
     let cur = null; // { song, transpose, bpm, stepDur, startTime, nextStep, gain, onEnd, name }
@@ -211,10 +214,10 @@ export function createAudio({ sound = true, bgm = true, songs = {} } = {}) {
 
     function stopMusic() {
         if (timer) { clearInterval(timer); timer = null; }
-        if (cur && ac) {
-            const g = cur.gain;
-            g.gain.setTargetAtTime(0, ac.currentTime, 0.02);
-            setTimeout(() => { try { g.disconnect(); } catch { /* ignore */ } }, 400);
+        if (cur && ac && cur.gain) {
+            const g = cur.gain, src = cur.src;
+            g.gain.setTargetAtTime(0, ac.currentTime, src ? 0.12 : 0.02); // 録音の曲は少しゆっくり消す
+            setTimeout(() => { try { src?.stop(); g.disconnect(); } catch { /* ignore */ } }, src ? 800 : 400);
         }
         cur = null;
     }
@@ -226,8 +229,24 @@ export function createAudio({ sound = true, bgm = true, songs = {} } = {}) {
         playMusic(name, { transpose = 0, bpm = null, onEnd = null } = {}) {
             if (!ensure()) return;
             if (!bgm) { stopMusic(); onEnd?.(); return; }
-            if (cur && cur.name === name && cur.transpose === transpose && cur.song.loop) return; // 同じ曲を鳴らし続ける
+            const file = musicBufs[name];
+            if (cur && cur.name === name && cur.transpose === transpose && (cur.pending || (file ? file.loop && cur.src : cur.song?.loop))) return; // 同じ曲を鳴らし続ける
             stopMusic();
+            if (!file && musicLoading[name]) { cur = { name, transpose, onEnd, pending: true }; return; } // 読み終わったら鳴らす
+            if (file) {
+                const gain = ac.createGain();
+                gain.gain.value = file.vol;
+                gain.connect(musicGain);
+                const src = ac.createBufferSource();
+                src.buffer = file.buf;
+                src.loop = file.loop;
+                src.connect(gain);
+                src.start(ac.currentTime + 0.03);
+                const me = { name, transpose, src, gain, onEnd };
+                if (!file.loop) src.onended = () => { if (cur === me) { cur = null; onEnd?.(); } };
+                cur = me;
+                return;
+            }
             const def = songs[name];
             if (!def) return;
             compiled[name] ||= compileSong(def);
@@ -378,6 +397,26 @@ export function createAudio({ sound = true, bgm = true, songs = {} } = {}) {
             }));
         },
         hasSample(name) { return !!samples[name]; },
+        /** 録音した曲を読み込む。map: { name: url | { url, loop = true, vol = 1 } }。
+         *  読めた曲は playMusic(name) で音符の曲の代わりに鳴る(読めなかった曲は音符の曲のまま)。
+         *  読み込み中に音符の曲で鳴っていた曲は、読み終わったら録音に切り替える */
+        async loadMusic(map) {
+            if (!ensure()) return;
+            await Promise.all(Object.entries(map).map(async ([name, v]) => {
+                const o = typeof v === "string" ? { url: v } : v;
+                musicLoading[name] = true;
+                try {
+                    const res = await fetch(o.url);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    musicBufs[name] = { buf: await ac.decodeAudioData(await res.arrayBuffer()), loop: o.loop !== false, vol: o.vol ?? 1 };
+                } catch (e) {
+                    console.warn(`[wfs-games] music "${name}" not loaded`, e);
+                }
+                delete musicLoading[name];
+                // 待っていた曲(読めなければ音符の曲)を鳴らす
+                if (cur && cur.name === name && cur.pending) { const { transpose, onEnd } = cur; cur = null; this.playMusic(name, { transpose, onEnd }); }
+            }));
+        },
         /** その場で作った波形を効果音として登録する。make(sampleRate) は Float32Array(モノラル) を返す */
         addSynthSample(name, make) {
             if (!ensure()) return;
