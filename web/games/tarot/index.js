@@ -53,8 +53,7 @@ const DIFFICULTY = {
 const TEXT = {
     en: {
         title: "TAROT HEART", sub: "THE 22 ARCANA TOURNAMENT",
-        menu: ["ARCADE (LADDER)", "VERSUS  1P vs CPU", "VERSUS  1P vs 2P", "PRACTICE", "ROUNDS TO WIN", "VOICE", "GRAPHICS", "MOVE LIST"],
-        gfx: { hires: "HI-RES", pixel: "PIXEL ART", pxreal: "PIXEL SPRITES (TEST)", pxchibi: "PIXEL CHIBI (TEST)", hand: "HAND-DRAWN (TEST)" },
+        menu: ["ARCADE (LADDER)", "VERSUS  1P vs CPU", "VERSUS  1P vs 2P", "PRACTICE", "ROUNDS TO WIN", "VOICE", "MOVE LIST"],
         voiceNoSound: "Voices are silent while Sound Effects are OFF in the WFS Games settings",
         practice: "PRACTICE", practiceHelp: "R: RESET POSITION   ESC: MOVE LIST / PAUSE   Q (IN PAUSE): TITLE", comboInfo: (n, d) => `LAST COMBO  ${n} HIT  /  ${d} DAMAGE`,
         rounds: (n) => `${n}`, pushStart: "↑ ↓ SELECT   ← → CHANGE   SPACE / Z OK",
@@ -72,8 +71,7 @@ const TEXT = {
     },
     ja: {
         title: "TAROT HEART", sub: "大アルカナ 運命の勝ち抜き戦",
-        menu: ["勝ち抜き戦", "対戦  1P vs CPU", "対戦  1P vs 2P", "練習モード", "勝利ラウンド数", "ボイス", "グラフィック", "技表"],
-        gfx: { hires: "高精細", pixel: "ドット絵", pxreal: "ドット絵・等身(試作)", pxchibi: "ドット絵・ちび(試作)", hand: "手描き(試作)" },
+        menu: ["勝ち抜き戦", "対戦  1P vs CPU", "対戦  1P vs 2P", "練習モード", "勝利ラウンド数", "ボイス", "技表"],
         voiceNoSound: "WFS Games の設定で効果音がオフのため、声は鳴りません",
         practice: "練習", practiceHelp: "R: 位置リセット   ESC: 技表・一時停止   (一時停止中に Q でタイトルへ)", comboInfo: (n, d) => `直前のコンボ  ${n}ヒット / ${d}ダメージ`,
         rounds: (n) => `${n}本先取`, pushStart: "↑ ↓ 選択   ← → 変更   SPACE / Z 決定",
@@ -91,8 +89,7 @@ const TEXT = {
     },
     zh: {
         title: "TAROT HEART", sub: "大阿卡纳 命运淘汰赛",
-        menu: ["淘汰赛", "对战  1P vs 电脑", "对战  1P vs 2P", "练习模式", "获胜回合数", "语音", "画面", "出招表"],
-        gfx: { hires: "高清", pixel: "像素画", pxreal: "像素画·正常比例(试作)", pxchibi: "像素画·Q版(试作)", hand: "手绘(试作)" },
+        menu: ["淘汰赛", "对战  1P vs 电脑", "对战  1P vs 2P", "练习模式", "获胜回合数", "语音", "出招表"],
         voiceNoSound: "WFS Games 设置中音效已关闭，语音不会播放",
         practice: "练习", practiceHelp: "R: 重置位置   ESC: 出招表・暂停   (暂停中按 Q 返回标题)", comboInfo: (n, d) => `上次连段  ${n}击 / ${d}伤害`,
         rounds: (n) => `先取${n}回合`, pushStart: "↑ ↓ 选择   ← → 更改   SPACE / Z 确定",
@@ -232,7 +229,9 @@ export async function mount(container, host = {}) {
         finished: false, externalPause: false, paused: false,
         rounds: clamp(saved.rounds || 2, 1, 3),
         voiceOn: saved.voice !== false,
-        gfx: ["hires", "pixel", "pxreal", "pxchibi", "hand"].includes(saved.gfx) ? saved.gfx : "hires", // 描き方: 高精細 / ドット絵 / ドット絵の絵(等身・ちび、試作) / 手描き(試作)
+        // 描き方はドット絵のちびキャラ(px_chibi)だけ。高精細・ドット絵(人形をドット化)・等身のドット絵・手描きの切り替えは外した(2026-12-01)。
+        // 人形(puppet.js)は、持ち物の描き足し・絵が読み込めるまでの代わりとして残っている
+        gfx: "pxchibi",
         scene: null,           // { name, ... }
         keys: new Set(), pressed: new Set(),
         padPrev: [{}, {}],
@@ -1985,15 +1984,11 @@ export async function mount(container, host = {}) {
             if (ctx.voiceOn) { const id = pick(ROSTER); voice.warm(); voice.preload([id]).then(() => voice.shout(id, "heavy", { speaker: "menu" })); }
         };
         if (sc.sel === 5 && (m.left || m.right)) toggleVoice();
-        const GFX = ["hires", "pixel", "pxreal", "pxchibi", "hand"];
-        const cycleGfx = (d) => { ctx.gfx = GFX[(GFX.indexOf(ctx.gfx) + d + GFX.length) % GFX.length]; saveSettings({ ...loadSettings(), gfx: ctx.gfx }); sfx("cursor"); };
-        if (sc.sel === 6 && (m.left || m.right)) cycleGfx(m.right ? 1 : -1);
         if (m.ok) {
             sfx("decide");
             if (sc.sel === 4) { ctx.rounds = ctx.rounds % 3 + 1; saveSettings({ ...loadSettings(), rounds: ctx.rounds }); return; }
             if (sc.sel === 5) { toggleVoice(); return; }
-            if (sc.sel === 6) { cycleGfx(1); return; }
-            if (sc.sel === 7) { sc.moves = true; sc.moveIdx = 0; return; }
+            if (sc.sel === 6) { sc.moves = true; sc.moveIdx = 0; return; }
             const mode = ["ladder", "cpu", "2p", "practice"][sc.sel];
             if (mode !== "practice") runStartHost(); // 練習は画像を生成しない
             goSelect(mode);
@@ -2213,9 +2208,9 @@ export async function mount(container, host = {}) {
         return res;
     }
     /** 人形を描いて画面へ置く */
-    // ---- 手描き(試作): ComfyUI で描き直したポーズの絵(hand/<キャラ>/)。無いキャラは人形で描く ----
-    // 絵のセット: 描き方ごとのフォルダ。ドット絵のセットは拡大時にぼかさない
-    const SPRITE_SETS = { hand: { dir: "hand", ext: "webp" }, pxreal: { dir: "px_real", ext: "png", px: true }, pxchibi: { dir: "px_chibi", ext: "png", px: true } };
+    // ---- ドット絵のちびキャラ(px_chibi/<キャラ>/、ComfyUI で描いてドット化した 41 ポーズ)。絵が無い・読み込み中は人形で描く ----
+    // 絵のセット(フォルダ)。ドット絵は拡大時にぼかさない
+    const SPRITE_SETS = { pxchibi: { dir: "px_chibi", ext: "png", px: true } };
     const handSprites = {};
     const HAND_KEYS = ["hx", "hy", "t", "h", "fs", "fe", "bs", "be", "fh", "fk", "bh", "bk", "w"];
     const handCanvas = document.createElement("canvas");
@@ -2280,7 +2275,7 @@ export async function mount(container, host = {}) {
         layer(weapBackCanvas, weapBackCtx, true);
         return true;
     }
-    // 手描きの絵があるキャラの一覧(hand/index.json)。載っていないキャラは問い合わせない
+    // 絵があるキャラの一覧(px_chibi/index.json)。載っていないキャラは問い合わせない
     const handLists = {};
     for (const [mode, set] of Object.entries(SPRITE_SETS)) {
         fetch(new URL(`./${set.dir}/index.json`, import.meta.url)).then((r) => (r.ok ? r.json() : { chars: [] })).then((j) => { handLists[mode] = new Set(j.chars || []); }).catch(() => { handLists[mode] = new Set(); });
@@ -3806,7 +3801,7 @@ export async function mount(container, host = {}) {
         out.imageSmoothingEnabled = true;
         out.imageSmoothingQuality = "high";
         const pixel = ctx.gfx === "pixel" || !!SPRITE_SETS[ctx.gfx]?.px;
-        setPixelScale(ctx.gfx === "pxreal" ? 1.5 : 1);
+        setPixelScale(1);
         if (pixel) {
             g = lowCtx;
             g.setTransform(PK, 0, 0, PK, 0, 0);
@@ -3864,7 +3859,7 @@ export async function mount(container, host = {}) {
         text(tr("sub"), W / 2, 44, 8, "#f0e0c0", "center", { serif: true, outline: "#2a1408" });
         tx.menu.forEach((m, i) => {
             const y = 54 + i * 8.6;
-            const label = i === 4 ? `${m}  < ${tr("rounds", ctx.rounds)} >` : i === 5 ? `${m}  < ${ctx.voiceOn ? "ON" : "OFF"} >` : i === 6 ? `${m}  < ${tx.gfx[ctx.gfx]} >` : m;
+            const label = i === 4 ? `${m}  < ${tr("rounds", ctx.rounds)} >` : i === 5 ? `${m}  < ${ctx.voiceOn ? "ON" : "OFF"} >` : m;
             text(label, W / 2, y, 8.4, sc.sel === i ? "#ffe070" : "#d8c8b0", "center", { serif: true, outline: "#1a0c04" });
             if (sc.sel === i) text("▶", W / 2 - 80, y, 8, "#f8f048");
         });

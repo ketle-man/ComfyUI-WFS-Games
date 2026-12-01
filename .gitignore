@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Tarot Heart の開発用(スプライトの書き出し・確認ページ。ローカルだけで使う)
+web/games/tarot/_*
