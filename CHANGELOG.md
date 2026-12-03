@@ -2,6 +2,17 @@
 
 The pack version (`pyproject.toml`) changes with every release. Each game also has its own `version` in its `game.json`, which changes only when that game changes. Games keep being improved after release; each entry below lists the games it touched with their new game versions.
 
+## v0.8.0 — Lucky Heart (game 11)
+
+- **Lucky Heart** (`slot`, game 0.1.5) — new: a casino slot machine with dealer Cecile.
+  - 3 reels, 5 paylines (BET 1-3). The result is drawn when the lever is pulled; reach slows the last reel. Lever and round stop buttons on the machine, auto play and cash out on keys.
+  - Every line-up of 3 symbols generates an image of Cecile themed on that symbol (7 symbols). Collecting all 7 gives the ending; cashing out a farewell; running out of coins a closing-time scene.
+  - Cecile is drawn with ComfyUI and animates: she breathes and blinks, dances while the reels spin and reacts to reach, wins and losses. Her expressions redraw only the eyes and mouth, so her face never changes size.
+  - Modern blue machine graphics: chrome frames, backlit reels, LED rings that follow the game state, 7-segment digits, glowing buttons, a double flash on every win. Only the reel symbols are pixel art.
+  - Generated BGM for each scene (title, play, jackpot fanfare, ending, closing time) and sound effects (lever, reel spin, stop, reach, coins and more).
+  - The generation workflows and scripts for Cecile's frames are in `tools/slot_cecile/`.
+- README: a screenshot of every game (`docs/images/`).
+
 ## v0.7.0 — Tarot Heart (game 10)
 
 - **Tarot Heart** (`tarot`, game 0.2.0) — new: a one-on-one fighting game with the 22 Major Arcana as fighters.

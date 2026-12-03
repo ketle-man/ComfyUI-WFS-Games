@@ -18,12 +18,12 @@
 import { createAudio } from "../../common/audio.js?v=0.7.1"; // loadMusic を使うので版を付けてキャッシュを避ける
 import { loadFont, FONT_NAME, COL, pad } from "../../common/retro.js";
 // 古いファイルがブラウザに残らないよう、このゲームのファイルには版を付けて読む(game.json の version と合わせる)
-import { SONGS } from "./songs.js?v=0.1.3";
-import { makeSprites } from "./sprites.js?v=0.1.3";
+import { SONGS } from "./songs.js?v=0.1.5";
+import { makeSprites } from "./sprites.js?v=0.1.5";
 
 const GAME_ID = "slot";
 // 画像・音・データの URL に付ける版。WFS が入口に付ける ?v=(game.json の version)をそのまま使う
-const ASSET_VER = new URL(import.meta.url).searchParams.get("v") || "0.1.3";
+const ASSET_VER = new URL(import.meta.url).searchParams.get("v") || "0.1.5";
 const asset = (path) => { const u = new URL(path, import.meta.url); u.search = `?v=${ASSET_VER}`; return u.href; };
 const W = 640;
 const H = 480;
@@ -391,6 +391,7 @@ export async function mount(container, host = {}) {
     function endRun(kind) {
         ctx.mode = "over";
         ctx.overKind = kind;
+        ctx.bannerT = 0; // 最後の当たりの表示が終了画面に重ならないように消す
         ctx.auto = false;
         saveHi();
         audio.playMusic(kind === "ending" ? "ending" : kind === "cashout" ? "title" : "closing");
@@ -1077,7 +1078,7 @@ export async function mount(container, host = {}) {
         segNumber(ctx.hiScore, 520, 346, 11, 6, "#7fb8ff");
         button(BUTTONS.bet, `${tr("bet")} ${ctx.bet}`, ctx.mode === "idle");
         text(tr("controls"), W / 2, 436, { size: 12, color: "#7f94bc", align: "center" });
-        if (ctx.mode === "settle" && ctx.wins.length) text(tr("generating"), 400, 346, { size: 11, color: "#9fb4dc", align: "center" });
+        if (ctx.mode === "settle" && ctx.wins.length) text(tr("generating"), W / 2, 453, { size: 11, color: "#9fb4dc", align: "center", glow: C.blue });
     }
 
     function drawBanner() {
