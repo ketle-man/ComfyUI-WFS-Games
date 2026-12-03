@@ -15,7 +15,7 @@
  *
  * 描画は Canvas 2D(論理サイズ W x H を枠に合わせて拡大)。
  */
-import { createAudio } from "../../common/audio.js";
+import { createAudio } from "../../common/audio.js?v=0.7.1"; // loadMusic を使うので版を付けてキャッシュを避ける
 import { loadFont, FONT_NAME, COL, pad } from "../../common/retro.js";
 import { SONGS } from "./songs.js";
 import { makeSprites } from "./sprites.js";
@@ -24,6 +24,8 @@ const GAME_ID = "slot";
 const W = 640;
 const H = 480;
 const HISCORE_KEY = "wfs_games_slot_hiscore";
+// BGM は録音した曲(bgm/*.ogg、Stable Audio 3 で生成)。読めないときは songs.js の音符の曲で鳴る
+const BGM_FILES = { casino: { vol: 0.6 } };
 // 画面の文字はふつうのフォント(ドットフォントはリールの BAR の絵柄だけ)
 const UI_FONT = `"Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", "Microsoft YaHei", sans-serif`;
 
@@ -254,6 +256,7 @@ export async function mount(container, host = {}) {
     const dealerName = loc(data.dealer?.name) || "CECILE";
     const sprites = makeSprites(FONT_NAME);
     const audio = createAudio({ sound: settings.sound !== false, bgm: settings.bgm !== false, songs: SONGS });
+    audio.loadMusic(Object.fromEntries(Object.entries(BGM_FILES).map(([n, o]) => [n, { ...o, url: new URL(`./bgm/${n}.ogg`, import.meta.url).href }])));
 
     const ctx = {
         mode: "title",       // title | idle | spin | settle | over
