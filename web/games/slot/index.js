@@ -25,7 +25,11 @@ const W = 640;
 const H = 480;
 const HISCORE_KEY = "wfs_games_slot_hiscore";
 // BGM は録音した曲(bgm/*.ogg、Stable Audio 3 で生成)。読めないときは songs.js の音符の曲で鳴る
-const BGM_FILES = { casino: { vol: 0.6 } };
+// title: タイトル・精算 / casino: プレイ中 / bigwin: 大当たりのジングル(1回) / ending: コンプリート / closing: コイン切れ(閉店)
+const BGM_FILES = {
+    title: { vol: 0.6 }, casino: { vol: 0.6 }, bigwin: { loop: false, vol: 0.75 },
+    ending: { vol: 0.65 }, closing: { vol: 0.7 },
+};
 // 画面の文字はふつうのフォント(ドットフォントはリールの BAR の絵柄だけ)
 const UI_FONT = `"Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", "Microsoft YaHei", sans-serif`;
 
@@ -364,12 +368,12 @@ export async function mount(container, host = {}) {
         ctx.overKind = kind;
         ctx.auto = false;
         saveHi();
-        audio.stopMusic();
+        audio.playMusic(kind === "ending" ? "ending" : kind === "cashout" ? "title" : "closing");
         const scene = kind === "ending" ? prompts.ending : kind === "cashout" ? prompts.cashout : prompts.gameover;
         const negative = [prompts.negative, kind === "gameover" ? prompts.gameover_negative : ""].filter(Boolean).join(", ");
         say(talk(kind === "ending" ? "complete" : kind), 99);
         setFace(kind === "gameover" ? "sad" : kind === "cashout" ? "wink" : "smile", 1e9);
-        audio.sfx(kind === "gameover" ? "playerDown" : "perfect");
+        if (kind === "gameover") audio.sfx("playerDown");
         finish({
             gameId: GAME_ID, kind: kind === "ending" ? "ending" : "gameover", cleared: kind === "ending",
             score: ctx.credits, stage: ctx.winCount, stagesTotal: symbols.length,
@@ -500,7 +504,10 @@ export async function mount(container, host = {}) {
         const isNew = !ctx.collected[best.id];
         ctx.collected[best.id] = (ctx.collected[best.id] || 0) + 1;
         const big = best.pay >= 30;
-        audio.sfx(big ? "perfect" : "item");
+        if (big) {
+            // 大当たりはジングル。鳴り終わったらプレイ中の曲に戻す(その間に終わっていたら戻さない)
+            audio.playMusic("bigwin", { onEnd: () => { if (ctx.mode !== "over" && ctx.mode !== "title") audio.playMusic("casino"); } });
+        } else audio.sfx("item");
         banner(big ? "BIG WIN!" : "WIN!", `${loc(best.name)} x3   +${pay}`, big ? COL.magenta : COL.yellow, 2.4);
         const left = symbols.length - collectedCount();
         say(isNew ? talk("newSymbol", loc(best.name), left) : talk(big ? "big" : "win"), 4);
@@ -964,7 +971,7 @@ export async function mount(container, host = {}) {
                 if (code === "Space" || code === "Enter") startRun();
                 break;
             case "over":
-                if (code === "Space" || code === "Enter") { ctx.mode = "title"; audio.sfx("text"); }
+                if (code === "Space" || code === "Enter") { ctx.mode = "title"; audio.sfx("text"); audio.playMusic("title"); }
                 break;
             case "idle":
                 if (code === "Space" || code === "Enter") lever();
@@ -1038,12 +1045,13 @@ export async function mount(container, host = {}) {
     function restart() {
         Object.assign(ctx, { mode: "title", finished: false, userPause: false, externalPause: false, auto: false });
         for (const r of reelState) Object.assign(r, { state: "stopped", pos: Math.round(r.pos) });
-        audio.stopMusic();
         audio.setPaused(false);
+        audio.playMusic("title");
         focusRoot();
     }
 
     setTimeout(focusRoot, 0);
+    audio.playMusic("title"); // ブラウザの自動再生の制限で、最初のキー入力かクリックまでは鳴らないことがある
 
     return {
         unmount() {
