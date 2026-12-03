@@ -18,12 +18,12 @@
 import { createAudio } from "../../common/audio.js?v=0.7.1"; // loadMusic を使うので版を付けてキャッシュを避ける
 import { loadFont, FONT_NAME, COL, pad } from "../../common/retro.js";
 // 古いファイルがブラウザに残らないよう、このゲームのファイルには版を付けて読む(game.json の version と合わせる)
-import { SONGS } from "./songs.js?v=0.1.1";
-import { makeSprites } from "./sprites.js?v=0.1.1";
+import { SONGS } from "./songs.js?v=0.1.3";
+import { makeSprites } from "./sprites.js?v=0.1.3";
 
 const GAME_ID = "slot";
 // 画像・音・データの URL に付ける版。WFS が入口に付ける ?v=(game.json の version)をそのまま使う
-const ASSET_VER = new URL(import.meta.url).searchParams.get("v") || "0.1.1";
+const ASSET_VER = new URL(import.meta.url).searchParams.get("v") || "0.1.3";
 const asset = (path) => { const u = new URL(path, import.meta.url); u.search = `?v=${ASSET_VER}`; return u.href; };
 const W = 640;
 const H = 480;
@@ -67,6 +67,10 @@ const LINES = [
 ];
 const BET_LINES = { 1: [0], 2: [0, 1, 2], 3: [0, 1, 2, 3, 4] };
 const MAX_BET = 3;
+// 当たりのフラッシュ: 光のピークの時刻(秒)と、ピークから消えるまでの秒数
+const WIN_FLASH_AT = [0.07, 0.31];
+const WIN_FLASH_HALF = 0.09;
+const WIN_FLASH_END = 0.42;
 
 const TEXT = {
     en: {
@@ -310,6 +314,8 @@ export async function mount(container, host = {}) {
         flashT: 0,
         pendingOver: "",      // 払い出し後に移る終了画面
         leverT: 0,            // レバーの引き具合 1=いっぱいに引いた → 0 に戻る
+        winFlash: -1,         // 当たりのフラッシュが始まってからの秒数(-1 = なし)
+        winFlashBig: false,
         face: "idle",         // セシルの表情(faceT 秒のあいだ)
         faceT: 0,
         blinkT: 3,            // 次のまばたきまで
@@ -487,7 +493,7 @@ export async function mount(container, host = {}) {
                 ctx.reach = true;
                 if (spinning[0].state === "spin") spinning[0].speed = REACH_SPEED;
                 se("reach");
-                banner(tr("reach"), "", COL.magenta, 1.2);
+                banner(tr("reach"), "", C.pink, 1.2);
                 say(talk("reach"), 2.5);
             }
         }
@@ -519,6 +525,8 @@ export async function mount(container, host = {}) {
             if (!best || (Number(s?.pay) || 0) > (Number(best.pay) || 0)) best = s;
         }
         ctx.win = pay;
+        ctx.winFlash = 0;
+        ctx.winFlashBig = (Number(best.pay) || 0) >= 30;
         ctx.payLeft = pay;
         ctx.payT = 0;
         ctx.settleT = 1.2;
@@ -529,7 +537,7 @@ export async function mount(container, host = {}) {
             // 大当たりはジングル。鳴り終わったらプレイ中の曲に戻す(その間に終わっていたら戻さない)
             audio.playMusic("bigwin", { onEnd: () => { if (ctx.mode !== "over" && ctx.mode !== "title") audio.playMusic("casino"); } });
         } else se("win");
-        banner(big ? "BIG WIN!" : "WIN!", `${loc(best.name)} x3   +${pay}`, big ? COL.magenta : COL.yellow, 2.4);
+        banner(big ? "BIG WIN!" : "WIN!", `${loc(best.name)} x3   +${pay}`, big ? C.gold : C.cyan, 2.4);
         const left = symbols.length - collectedCount();
         say(isNew ? talk("newSymbol", loc(best.name), left) : talk(big ? "big" : "win"), 4);
         setFace(big || Math.random() < 0.5 ? "smile" : "wink", 3);
@@ -569,6 +577,7 @@ export async function mount(container, host = {}) {
         ctx.flashT += dt;
         ctx.leverT = Math.max(0, ctx.leverT - dt * 1.6);
         ctx.faceT = Math.max(0, ctx.faceT - dt);
+        if (ctx.winFlash >= 0) { ctx.winFlash += dt; if (ctx.winFlash > WIN_FLASH_END) ctx.winFlash = -1; }
         ctx.blinkT -= dt;
         if (ctx.blinkT < -0.14) ctx.blinkT = 2.2 + Math.random() * 3.5;
         for (const r of reelState) r.pressT = Math.max(0, r.pressT - dt);
@@ -616,23 +625,22 @@ export async function mount(container, host = {}) {
     }
 
     // ---------------- draw ----------------
+    // ブルー基調の現代的な筐体: メタリックの枠、発光するリール・ボタン、7セグのデジタル数字
 
+    const C = {
+        navy: "#040a1c", deep: "#08163a", glass: "#020814", blue: "#2a6cff", cyan: "#3fd8ff", ice: "#c8f4ff",
+        gold: "#ffd24a", pink: "#ff4fd8", dim: "#13284f",
+    };
     const font = (size) => `600 ${size}px ${UI_FONT}`;
-    function text(str, x, y, { size = 16, color = COL.white, align = "left", shadow = null } = {}) {
+    function text(str, x, y, { size = 16, color = COL.white, align = "left", shadow = null, glow = null } = {}) {
         g.font = font(size);
         g.textAlign = align;
         g.textBaseline = "top";
         if (shadow) { g.fillStyle = shadow; g.fillText(str, x + 2, y + 2); }
+        if (glow) { g.save(); g.shadowColor = glow; g.shadowBlur = size * 0.6; }
         g.fillStyle = color;
         g.fillText(str, x, y);
-    }
-    function frame(x, y, w, h, outer = COL.white, inner = COL.cyan, fill = "#0a0614") {
-        g.fillStyle = fill;
-        g.fillRect(x, y, w, h);
-        g.strokeStyle = outer; g.lineWidth = 2;
-        g.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        g.strokeStyle = inner; g.lineWidth = 1;
-        g.strokeRect(x + 5.5, y + 5.5, w - 11, h - 11);
+        if (glow) g.restore();
     }
     function wrap(str, maxW, size) {
         g.font = font(size);
@@ -651,6 +659,71 @@ export async function mount(container, host = {}) {
         return out;
     }
 
+    /** メタリックの縦グラデーション(上が明るく、中ほどで暗く、下で少し返す) */
+    function chrome(y, h) {
+        const gr = g.createLinearGradient(0, y, 0, y + h);
+        gr.addColorStop(0, "#f2f7ff"); gr.addColorStop(0.18, "#a9b8d2"); gr.addColorStop(0.5, "#4c5a78");
+        gr.addColorStop(0.78, "#cfdbef"); gr.addColorStop(1, "#6d7b98");
+        return gr;
+    }
+    function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+    /** メタリックの枠 + 内側の発光ライン */
+    function frame(x, y, w, h, { glow = C.cyan, fill = C.glass, r = 8 } = {}) {
+        rrect(x, y, w, h, r);
+        g.fillStyle = chrome(y, h);
+        g.fill();
+        rrect(x + 3, y + 3, w - 6, h - 6, r - 2);
+        g.fillStyle = fill;
+        g.fill();
+        g.save();
+        g.shadowColor = glow; g.shadowBlur = 8;
+        g.strokeStyle = glow; g.globalAlpha = 0.85; g.lineWidth = 1.2;
+        rrect(x + 5.5, y + 5.5, w - 11, h - 11, r - 3);
+        g.stroke();
+        g.restore();
+    }
+
+    // 7セグメントの数字(消えているセグメントもうっすら見える)
+    const SEG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", "-": "g", " ": "" };
+    function segPath(x0, y0, len, t, vertical) {
+        const hlf = t / 2;
+        g.beginPath();
+        if (!vertical) {
+            g.moveTo(x0, y0); g.lineTo(x0 + hlf, y0 - hlf); g.lineTo(x0 + len - hlf, y0 - hlf);
+            g.lineTo(x0 + len, y0); g.lineTo(x0 + len - hlf, y0 + hlf); g.lineTo(x0 + hlf, y0 + hlf);
+        } else {
+            g.moveTo(x0, y0); g.lineTo(x0 + hlf, y0 + hlf); g.lineTo(x0 + hlf, y0 + len - hlf);
+            g.lineTo(x0, y0 + len); g.lineTo(x0 - hlf, y0 + len - hlf); g.lineTo(x0 - hlf, y0 + hlf);
+        }
+        g.closePath();
+    }
+    function segDigit(ch, x, y, h, color) {
+        const w = h * 0.52, t = h * 0.13, m = h / 2, gap = t * 0.28;
+        const lit = SEG[ch] ?? "";
+        const parts = {
+            a: [x + gap, y, w - gap * 2, false], g: [x + gap, y + m, w - gap * 2, false], d: [x + gap, y + h, w - gap * 2, false],
+            f: [x, y + gap, m - gap * 2, true], b: [x + w, y + gap, m - gap * 2, true],
+            e: [x, y + m + gap, m - gap * 2, true], c: [x + w, y + m + gap, m - gap * 2, true],
+        };
+        for (const [k, [px, py, len, v]] of Object.entries(parts)) {
+            segPath(px, py, len, t, v);
+            if (lit.includes(k)) {
+                g.save(); g.shadowColor = color; g.shadowBlur = h * 0.45; g.fillStyle = color; g.fill(); g.restore();
+            } else {
+                g.fillStyle = color; g.globalAlpha = 0.09; g.fill(); g.globalAlpha = 1;
+            }
+        }
+    }
+    /** 右寄せで digits 桁(足りない桁は消えた「8」)。少し右に傾ける */
+    function segNumber(value, right, y, h, digits, color) {
+        const s = String(Math.max(0, Math.floor(value))).slice(-digits).padStart(digits, " ");
+        const step = h * 0.52 + h * 0.3;
+        g.save();
+        g.translate(0, y + h / 2); g.transform(1, 0, -0.1, 1, 0, 0); g.translate(0, -(y + h / 2));
+        [...s].forEach((ch, i) => segDigit(ch, right - (digits - i) * step + h * 0.12, y, h, color));
+        g.restore();
+    }
+
     // レバー(右の筐体)・ストップボタン(各リールの下の丸ボタン)・BET ボタン
     const LEVER = { x: 530, y: 22, w: 98, h: 400, px: 579, py: 250, len: 150 };
     const STOP_R = 22;
@@ -659,35 +732,83 @@ export async function mount(container, host = {}) {
     const BUTTONS = {
         bet: { x: 210, y: 344, w: 96, h: 20 },
     };
-    function button(b, label, active, accent = COL.yellow) {
-        g.fillStyle = active ? "#302048" : "#141020";
-        g.fillRect(b.x, b.y, b.w, b.h);
-        g.strokeStyle = active ? accent : "#505070"; g.lineWidth = 2;
-        g.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-        text(label, b.x + b.w / 2, b.y + (b.h - 14) / 2, { size: 14, color: active ? accent : "#707090", align: "center" });
+    function button(b, label, active, accent = C.cyan) {
+        rrect(b.x, b.y, b.w, b.h, b.h / 2);
+        g.fillStyle = chrome(b.y, b.h);
+        g.fill();
+        rrect(b.x + 2, b.y + 2, b.w - 4, b.h - 4, b.h / 2 - 2);
+        g.fillStyle = active ? "#0c2c66" : "#0a1530";
+        g.fill();
+        text(label, b.x + b.w / 2, b.y + (b.h - 13) / 2, { size: 13, color: active ? C.ice : "#5a6c90", align: "center", glow: active ? accent : null });
+    }
+
+    /** 場面ごとの LED の色。i: LED の番号、n: 全体の数 */
+    function ledColor(t, i, n) {
+        const win = ctx.wins.length && (ctx.mode === "settle" || ctx.bannerT > 0);
+        if (ctx.mode === "over") {
+            if (ctx.overKind === "gameover") return (Math.floor(t * 1.5) + i) % 6 === 0 ? "#2c4a90" : C.dim;
+            return `hsl(${(i * 360 / n + t * 240) % 360}, 100%, 62%)`;
+        }
+        if (win) {
+            const big = ctx.win >= 30;
+            if (big) return `hsl(${(i * 360 / n + t * 500) % 360}, 100%, 62%)`;
+            return Math.floor(t * 8 + i * 0.5) % 2 ? C.gold : "#6a4a10";
+        }
+        if (ctx.reach && ctx.mode === "spin") return Math.sin(t * 14 + i * 0.6) > 0 ? C.pink : "#4a1040";
+        const speed = ctx.mode === "spin" ? 22 : 7;
+        const head = (t * speed) % n;
+        const d = Math.min(Math.abs(i - head), n - Math.abs(i - head));
+        return d < 1.5 ? C.ice : d < 4 ? C.cyan : d < 7 ? C.blue : C.dim;
+    }
+    function ledDot(x, y, r, color) {
+        g.save();
+        if (color !== C.dim && color !== "#13284f") { g.shadowColor = color; g.shadowBlur = r * 3; }
+        g.fillStyle = color;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+        g.restore();
     }
 
     function drawBackground(t) {
-        const grd = g.createRadialGradient(W / 2, H * 0.4, 40, W / 2, H * 0.4, W * 0.7);
-        grd.addColorStop(0, "#3a0c24");
-        grd.addColorStop(1, "#08030c");
+        const grd = g.createLinearGradient(0, 0, 0, H);
+        grd.addColorStop(0, "#071433"); grd.addColorStop(0.55, "#040a1e"); grd.addColorStop(1, "#02050e");
         g.fillStyle = grd;
         g.fillRect(0, 0, W, H);
-        // ネオンの電球
-        for (let i = 0; i < 32; i++) {
-            const on = (Math.floor(t * 6) + i) % 4 === 0;
-            for (const y of [9, H - 9]) {
-                const x = 11 + i * 19.6;
-                if (on) {
-                    const glow = g.createRadialGradient(x, y, 0, x, y, 8);
-                    glow.addColorStop(0, "rgba(255,240,120,0.55)"); glow.addColorStop(1, "rgba(255,240,120,0)");
-                    g.fillStyle = glow;
-                    g.beginPath(); g.arc(x, y, 8, 0, Math.PI * 2); g.fill();
-                }
-                g.fillStyle = on ? "#fff4a0" : "#5a4020";
-                g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill();
-            }
+        // リールの後ろの青い光
+        const glow = g.createRadialGradient(REEL_CX, REEL_Y + CELL * 1.5, 30, REEL_CX, REEL_Y + CELL * 1.5, 300);
+        glow.addColorStop(0, "rgba(40,110,255,0.32)"); glow.addColorStop(1, "rgba(40,110,255,0)");
+        g.fillStyle = glow;
+        g.fillRect(0, 0, W, H);
+        // 斜めの光の筋(ゆっくり流れる)
+        g.save();
+        g.globalAlpha = 0.05;
+        g.fillStyle = "#9fd8ff";
+        for (let k = 0; k < 4; k++) {
+            const x = ((t * 18 + k * 230) % (W + 300)) - 150;
+            g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 60, 0); g.lineTo(x - 140, H); g.lineTo(x - 200, H); g.fill();
         }
+        g.restore();
+        // 上下の LED のライン
+        const n = 64;
+        for (let i = 0; i < n; i++) {
+            const x = 8 + i * ((W - 16) / (n - 1));
+            const c = ledColor(t, i, n);
+            ledDot(x, 7, 1.8, c);
+            ledDot(W - x, H - 7, 1.8, c);
+        }
+    }
+
+    function drawLogo(t) {
+        const x = REEL_X - 16, w = REEL_W * 3 + REEL_GAP * 2 + 32, y = 8, h = 42;
+        frame(x, y, w, h, { glow: C.blue, fill: "#061433", r: 10 });
+        const gr = g.createLinearGradient(0, y + 8, 0, y + 36);
+        gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.45, C.ice); gr.addColorStop(0.55, "#5ab8ff"); gr.addColorStop(1, "#d8f2ff");
+        g.save();
+        g.font = `italic 800 26px ${UI_FONT}`;
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.shadowColor = C.cyan; g.shadowBlur = 12 + Math.sin(t * 3) * 4;
+        g.fillStyle = gr;
+        g.fillText("LUCKY HEART", REEL_CX, y + h / 2 + 1);
+        g.restore();
     }
 
     function drawReels(t) {
@@ -696,7 +817,8 @@ export async function mount(container, host = {}) {
         if (showWin) for (const w of ctx.wins) LINES[w.line].rows.forEach((row, i) => winCells.add(`${i},${row}`));
         const winX = REEL_X - 10;
         const winW = REEL_W * 3 + REEL_GAP * 2 + 20;
-        frame(winX, REEL_Y - 10, winW, CELL * ROWS + 20, COL.yellow, COL.magenta, "#1a0a18");
+        const winH = CELL * ROWS + 20;
+        frame(winX, REEL_Y - 10, winW, winH, { glow: C.cyan, fill: "#010612", r: 10 });
         for (let i = 0; i < 3; i++) {
             const x = REEL_X + i * (REEL_W + REEL_GAP);
             const strip = reels[i];
@@ -706,8 +828,10 @@ export async function mount(container, host = {}) {
             g.beginPath();
             g.rect(x, REEL_Y, REEL_W, CELL * ROWS);
             g.clip();
+            // 後ろから照らされたリール(中央ほど明るい)
             const rg = g.createLinearGradient(0, REEL_Y, 0, REEL_Y + CELL * ROWS);
-            rg.addColorStop(0, "#b8b0c0"); rg.addColorStop(0.5, "#f8f8f8"); rg.addColorStop(1, "#b8b0c0");
+            rg.addColorStop(0, "#7e9cc8"); rg.addColorStop(0.3, "#e4f2ff"); rg.addColorStop(0.5, "#ffffff");
+            rg.addColorStop(0.7, "#e4f2ff"); rg.addColorStop(1, "#7e9cc8");
             g.fillStyle = rg;
             g.fillRect(x, REEL_Y, REEL_W, CELL * ROWS);
             const bounceY = r.bounce > 0 ? Math.sin((r.bounce / 0.12) * Math.PI) * 5 : 0;
@@ -719,28 +843,51 @@ export async function mount(container, host = {}) {
                 const y = REEL_Y + (k - frac) * CELL + bounceY;
                 const sym = sprites.symbols[strip[idx]];
                 if (!sym) continue;
-                const row = k;
-                const lit = r.state === "stopped" && winCells.has(`${i},${row}`);
-                if (lit && Math.floor(t * 5) % 2 === 0) {
-                    g.fillStyle = "#f8f048";
-                    g.fillRect(x + 2, y + 2, REEL_W - 4, CELL - 4);
+                const lit = r.state === "stopped" && winCells.has(`${i},${k}`);
+                if (lit) {
+                    const pulse = 0.55 + Math.sin(t * 10) * 0.35;
+                    const lg = g.createRadialGradient(x + REEL_W / 2, y + CELL / 2, 4, x + REEL_W / 2, y + CELL / 2, CELL * 0.7);
+                    lg.addColorStop(0, `rgba(255,236,140,${pulse})`); lg.addColorStop(1, "rgba(255,236,140,0)");
+                    g.fillStyle = lg;
+                    g.fillRect(x, y, REEL_W, CELL);
                 }
                 g.globalAlpha = blur ? 0.55 : 1;
                 g.drawImage(sym.big, x + (REEL_W - 64) / 2, y + (CELL - 64) / 2);
                 if (blur) g.drawImage(sym.big, x + (REEL_W - 64) / 2, y + (CELL - 64) / 2 - 14);
                 g.globalAlpha = 1;
             }
-            // 上下の影
+            // 上下の影とガラスの映り込み
             const sh = g.createLinearGradient(0, REEL_Y, 0, REEL_Y + CELL * ROWS);
-            sh.addColorStop(0, "rgba(0,0,0,0.45)"); sh.addColorStop(0.18, "rgba(0,0,0,0)");
-            sh.addColorStop(0.82, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,0.45)");
+            sh.addColorStop(0, "rgba(2,8,30,0.6)"); sh.addColorStop(0.2, "rgba(2,8,30,0)");
+            sh.addColorStop(0.8, "rgba(2,8,30,0)"); sh.addColorStop(1, "rgba(2,8,30,0.6)");
             g.fillStyle = sh;
             g.fillRect(x, REEL_Y, REEL_W, CELL * ROWS);
+            const gl = g.createLinearGradient(x, REEL_Y, x + REEL_W, REEL_Y + CELL * ROWS);
+            gl.addColorStop(0, "rgba(255,255,255,0.18)"); gl.addColorStop(0.35, "rgba(255,255,255,0.03)"); gl.addColorStop(0.36, "rgba(255,255,255,0)");
+            g.fillStyle = gl;
+            g.fillRect(x, REEL_Y, REEL_W, CELL * ROWS);
             g.restore();
-            if (ctx.reach && r.state !== "stopped" && Math.floor(t * 8) % 2 === 0) {
-                g.strokeStyle = COL.magenta; g.lineWidth = 3;
-                g.strokeRect(x - 1, REEL_Y - 1, REEL_W + 2, CELL * ROWS + 2);
-            }
+            // リールの縁の発光(リーチ中の最後のリールはピンクで点滅)
+            const reachThis = ctx.reach && r.state !== "stopped";
+            g.save();
+            g.shadowColor = reachThis ? C.pink : C.cyan;
+            g.shadowBlur = reachThis ? 14 + Math.sin(t * 16) * 8 : 6;
+            g.strokeStyle = reachThis ? C.pink : "rgba(110,200,255,0.75)";
+            g.lineWidth = reachThis ? 3 : 1.5;
+            g.strokeRect(x - 0.5, REEL_Y - 0.5, REEL_W + 1, CELL * ROWS + 1);
+            g.restore();
+        }
+        // リール窓のまわりの LED
+        const per = 2 * (winW + winH);
+        const n = 72;
+        for (let i = 0; i < n; i++) {
+            let d = (i / n) * per;
+            let px, py;
+            if (d < winW) { px = winX + d; py = REEL_Y - 10; }
+            else if ((d -= winW) < winH) { px = winX + winW; py = REEL_Y - 10 + d; }
+            else if ((d -= winH) < winW) { px = winX + winW - d; py = REEL_Y - 10 + winH; }
+            else { d -= winW; px = winX; py = REEL_Y - 10 + winH - d; }
+            ledDot(px, py, 2, ledColor(t, i, n));
         }
         // ラインの番号ランプ(有効なものだけ点灯)
         const active = new Set(BET_LINES[ctx.bet]);
@@ -749,28 +896,33 @@ export async function mount(container, host = {}) {
             const yR = REEL_Y + ln.rows[2] * CELL + CELL / 2;
             const on = active.has(li);
             const lampY = li < 3 ? yL : (li === 3 ? REEL_Y + 12 : REEL_Y + CELL * 3 - 12);
-            g.fillStyle = on ? ln.color : "#302838";
-            g.fillRect(winX - 22, lampY - 8, 16, 16);
-            text(String(li + 1), winX - 14, lampY - 7, { size: 12, color: on ? "#101010" : "#605870", align: "center" });
-            // そろったライン
+            g.save();
+            if (on) { g.shadowColor = ln.color; g.shadowBlur = 10; }
+            rrect(winX - 24, lampY - 8, 18, 16, 8);
+            g.fillStyle = on ? ln.color : "#14223f";
+            g.fill();
+            g.restore();
+            text(String(li + 1), winX - 15, lampY - 7, { size: 11, color: on ? "#06122a" : "#3d5078", align: "center" });
+            // そろったライン(光る線)
             if (showWin && ctx.wins.some((w) => w.line === li)) {
-                g.strokeStyle = ln.color; g.lineWidth = 4;
+                g.save();
+                g.shadowColor = ln.color; g.shadowBlur = 14;
+                g.strokeStyle = ln.color; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
                 g.beginPath();
                 g.moveTo(REEL_X - 4, yL);
                 g.lineTo(REEL_X + REEL_W * 1.5 + REEL_GAP, REEL_Y + ln.rows[1] * CELL + CELL / 2);
                 g.lineTo(REEL_X + REEL_W * 3 + REEL_GAP * 2 + 4, yR);
                 g.stroke();
+                g.restore();
             }
         });
     }
 
-    function drawLed(label, value, x, y, w, color) {
-        g.fillStyle = "#000";
-        g.fillRect(x, y, w, 40);
-        g.strokeStyle = "#504060"; g.lineWidth = 2;
-        g.strokeRect(x + 1, y + 1, w - 2, 38);
-        text(label, x + 6, y + 3, { size: 11, color: COL.gray });
-        text(String(value), x + w - 8, y + 16, { size: 20, color, align: "right" });
+    /** デジタル表示の窓: 上に見出し、右寄せの 7 セグ数字 */
+    function drawLed(label, value, x, y, w, color, digits) {
+        frame(x, y, w, 40, { glow: "rgba(80,150,255,0.6)", fill: "#01040c", r: 6 });
+        text(label, x + 8, y + 5, { size: 10, color: "#7f9cc8" });
+        segNumber(value, x + w - 8, y + 14, 16, digits, color);
     }
 
     /** 今のセシルのコマ: 回転中はダンス(リーチ中はドキドキ)、場面の表情、ふだんはまばたき */
@@ -797,78 +949,92 @@ export async function mount(container, host = {}) {
     }
 
     function drawDealer(t) {
-        frame(12, 22, 170, 210, COL.white, COL.magenta, "#1c0c22");
+        frame(12, 22, 170, 210, { glow: C.cyan, fill: "#051230", r: 10 });
         g.save();
-        g.beginPath();
-        g.rect(15, 25, 164, 175);
+        rrect(16, 26, 162, 172, 6);
         g.clip();
-        const bg = g.createRadialGradient(97, 110, 10, 97, 110, 120);
-        bg.addColorStop(0, "#5a1838"); bg.addColorStop(1, "#1c0c22");
+        const bg = g.createRadialGradient(97, 100, 10, 97, 110, 130);
+        bg.addColorStop(0, "#1f56b8"); bg.addColorStop(0.6, "#0b2460"); bg.addColorStop(1, "#040d26");
         g.fillStyle = bg;
-        g.fillRect(15, 25, 164, 175);
+        g.fillRect(16, 26, 162, 172);
         drawCecile(t, 15, 30, 170);
         g.restore();
-        g.fillStyle = "#0a0614";
-        g.fillRect(12, 200, 170, 32);
-        g.strokeStyle = COL.white; g.lineWidth = 2;
-        g.strokeRect(13, 201, 168, 30);
-        text(dealerName, 97, 208, { size: 16, color: COL.yellow, align: "center" });
+        // 名札(メタリックのプレート)
+        rrect(26, 202, 142, 24, 12);
+        g.fillStyle = chrome(202, 24);
+        g.fill();
+        rrect(28, 204, 138, 20, 10);
+        g.fillStyle = "#0a2350";
+        g.fill();
+        text(dealerName, 97, 207, { size: 14, color: C.ice, align: "center", glow: C.cyan });
         // 吹き出し
-        frame(12, 240, 170, 182, COL.white, COL.cyan, "#000010");
+        frame(12, 240, 170, 182, { glow: C.blue, fill: "#030b20", r: 10 });
         if (ctx.speech) {
             const lines = wrap(ctx.speech, 146, 14);
-            lines.slice(0, 8).forEach((ln, i) => text(ln, 24, 254 + i * 19, { size: 14 }));
+            lines.slice(0, 8).forEach((ln, i) => text(ln, 24, 254 + i * 19, { size: 14, color: "#e8f2ff" }));
         }
     }
 
     function drawLever(t) {
         const L = LEVER;
-        // 筐体の側面
-        const cab = g.createLinearGradient(L.x, 0, L.x + L.w, 0);
-        cab.addColorStop(0, "#2a1020"); cab.addColorStop(0.5, "#4a1a34"); cab.addColorStop(1, "#200818");
-        g.fillStyle = cab;
-        g.fillRect(L.x, L.y, L.w, L.h);
-        g.strokeStyle = COL.yellow; g.lineWidth = 2;
-        g.strokeRect(L.x + 1, L.y + 1, L.w - 2, L.h - 2);
-                // leverT は 1→0。最初の1/4で倒れきり、残りでゆっくり戻る
+        // 筐体の側面(メタリックの青)
+        frame(L.x, L.y, L.w, L.h, { glow: C.blue, fill: "#061433", r: 12 });
+        const side = g.createLinearGradient(L.x, 0, L.x + L.w, 0);
+        side.addColorStop(0, "rgba(120,180,255,0.10)"); side.addColorStop(0.5, "rgba(120,180,255,0.02)"); side.addColorStop(1, "rgba(120,180,255,0.12)");
+        g.fillStyle = side;
+        rrect(L.x + 3, L.y + 3, L.w - 6, L.h - 6, 10);
+        g.fill();
+        // 側面の LED(縦に2列)
+        const n = 40;
+        for (let i = 0; i < n; i++) {
+            const y = L.y + 16 + i * ((L.h - 32) / (n - 1));
+            const c = ledColor(t, i, n);
+            ledDot(L.x + 10, y, 1.6, c);
+            ledDot(L.x + L.w - 10, y, 1.6, c);
+        }
+        // leverT は 1→0。最初の1/4で倒れきり、残りでゆっくり戻る
         const pull = ctx.leverT > 0.75 ? (1 - ctx.leverT) * 4 : ctx.leverT / 0.75;
         const ang = pull * Math.PI * 0.8;              // 0〜144度 手前へ倒れる
         const knobY = L.py - Math.cos(ang) * L.len;
         const near = 1 + Math.sin(ang) * 0.35;          // 手前に来るほど大きく見える
         // 溝
-        g.fillStyle = "#08030a";
-        g.beginPath();
-        g.roundRect(L.px - 7, L.py - L.len - 4, 14, L.len * 2 * 0.9 + 8, 7);
+        g.fillStyle = "#01040c";
+        rrect(L.px - 7, L.py - L.len - 4, 14, L.len * 2 * 0.9 + 8, 7);
         g.fill();
-        g.strokeStyle = "#704060"; g.lineWidth = 1;
+        g.save();
+        g.shadowColor = C.blue; g.shadowBlur = 6;
+        g.strokeStyle = "rgba(90,160,255,0.7)"; g.lineWidth = 1;
         g.stroke();
-        // 軸
+        g.restore();
+        // 軸(クロム)
         const shaftW = 8 * near;
         const sg = g.createLinearGradient(L.px - shaftW, 0, L.px + shaftW, 0);
-        sg.addColorStop(0, "#808898"); sg.addColorStop(0.45, "#f0f4f8"); sg.addColorStop(1, "#606878");
+        sg.addColorStop(0, "#5a6884"); sg.addColorStop(0.45, "#ffffff"); sg.addColorStop(1, "#46526c");
         g.fillStyle = sg;
         const top = Math.min(knobY, L.py), bot = Math.max(knobY, L.py);
         g.fillRect(L.px - shaftW / 2, top, shaftW, bot - top);
-        // 根元の金具
-        g.fillStyle = "#c8a030";
-        g.beginPath(); g.arc(L.px, L.py, 13, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#806010";
+        // 根元の金具(クロムのリング)
+        g.fillStyle = chrome(L.py - 14, 28);
+        g.beginPath(); g.arc(L.px, L.py, 14, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#0a1a3a";
         g.beginPath(); g.arc(L.px, L.py, 6, 0, Math.PI * 2); g.fill();
-        // 玉
+        // 玉(光る青いガラス)
         const kr = 18 * near;
-        const kg = g.createRadialGradient(L.px - kr * 0.35, knobY - kr * 0.35, kr * 0.1, L.px, knobY, kr);
-        kg.addColorStop(0, "#ffb0b0"); kg.addColorStop(0.35, "#f02838"); kg.addColorStop(1, "#600810");
+        const ready = ctx.mode === "idle" && ctx.credits > 0 && !paused();
+        g.save();
+        g.shadowColor = C.cyan; g.shadowBlur = ready ? 16 + Math.sin(t * 4) * 6 : 8;
+        const kg = g.createRadialGradient(L.px - kr * 0.35, knobY - kr * 0.4, kr * 0.1, L.px, knobY, kr);
+        kg.addColorStop(0, "#ffffff"); kg.addColorStop(0.25, "#9ae6ff"); kg.addColorStop(0.6, "#2a7cff"); kg.addColorStop(1, "#08245e");
         g.fillStyle = kg;
         g.beginPath(); g.arc(L.px, knobY, kr, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = "#300408"; g.lineWidth = 2; g.stroke();
+        g.restore();
         // 引ける合図
-        const ready = ctx.mode === "idle" && ctx.credits > 0 && !paused();
         if (ready && ctx.leverT === 0 && Math.floor(t * 2) % 2 === 0) {
-            text("▼", L.px, L.py + 26, { size: 16, color: COL.yellow, align: "center" });
-            text("PULL", L.px, L.py + 46, { size: 14, color: COL.yellow, align: "center" });
+            text("▼", L.px, L.py + 26, { size: 16, color: C.ice, align: "center", glow: C.cyan });
+            text("PULL", L.px, L.py + 46, { size: 14, color: C.ice, align: "center", glow: C.cyan });
         }
-        text(tr("got", collectedCount(), symbols.length), L.px, L.y + L.h - 22, { size: 12, color: COL.cyan, align: "center" });
-        if (ctx.auto) text("AUTO", L.px, L.y + 14, { size: 14, color: Math.floor(t * 3) % 2 ? COL.green : "#206020", align: "center" });
+        text(tr("got", collectedCount(), symbols.length), L.px, L.y + L.h - 24, { size: 12, color: C.ice, align: "center", glow: C.blue });
+        if (ctx.auto) text("AUTO", L.px, L.y + 14, { size: 14, color: Math.floor(t * 3) % 2 ? "#7dffb0" : "#1f6040", align: "center", glow: "#40ff90" });
     }
 
     function drawStopButtons(t) {
@@ -878,86 +1044,120 @@ export async function mount(container, host = {}) {
             const cx = stopCx(i);
             const lit = spin && r.state === "spin" && ctx.spinT >= MIN_SPIN;
             const press = r.pressT > 0 ? 3 : 0;
-            // 台座
-            g.fillStyle = "#100810";
-            g.beginPath(); g.arc(cx, STOP_Y + 4, STOP_R + 5, 0, Math.PI * 2); g.fill();
-            g.fillStyle = "#c0c0c8";
-            g.beginPath(); g.arc(cx, STOP_Y + 2, STOP_R + 3, 0, Math.PI * 2); g.fill();
+            // クロムの縁
+            g.fillStyle = "#01040c";
+            g.beginPath(); g.arc(cx, STOP_Y + 4, STOP_R + 6, 0, Math.PI * 2); g.fill();
+            g.fillStyle = chrome(STOP_Y - STOP_R - 4, (STOP_R + 4) * 2);
+            g.beginPath(); g.arc(cx, STOP_Y + 1, STOP_R + 4, 0, Math.PI * 2); g.fill();
             // 側面(押し込むと見えなくなる)
-            g.fillStyle = lit ? "#801018" : "#301018";
+            g.fillStyle = lit ? "#0a3a9a" : "#0a1530";
             g.beginPath(); g.arc(cx, STOP_Y + 4, STOP_R, 0, Math.PI * 2); g.fill();
-            // ボタンの面
+            // ボタンの面(押せるときは青く光る)
             const y = STOP_Y - 2 + press;
             const grad = g.createRadialGradient(cx - 7, y - 8, 2, cx, y, STOP_R);
-            if (lit) { grad.addColorStop(0, "#ffd0d0"); grad.addColorStop(0.4, "#ff3040"); grad.addColorStop(1, "#a01020"); }
-            else { grad.addColorStop(0, "#806068"); grad.addColorStop(0.5, "#502030"); grad.addColorStop(1, "#301018"); }
+            if (lit) { grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.3, "#8ee8ff"); grad.addColorStop(0.75, "#1f78ff"); grad.addColorStop(1, "#0a3a9a"); }
+            else { grad.addColorStop(0, "#4a5a7a"); grad.addColorStop(0.5, "#16264a"); grad.addColorStop(1, "#0a1530"); }
+            g.save();
+            if (lit) { g.shadowColor = C.cyan; g.shadowBlur = 18 + Math.sin(t * 8) * 6; }
             g.fillStyle = grad;
             g.beginPath(); g.arc(cx, y, STOP_R, 0, Math.PI * 2); g.fill();
-            if (lit && Math.floor(t * 4) % 2 === 0) {
-                g.strokeStyle = "rgba(255,120,120,0.8)"; g.lineWidth = 2;
-                g.beginPath(); g.arc(cx, y, STOP_R + 6, 0, Math.PI * 2); g.stroke();
-            }
-            text(key, cx, y - 8, { size: 16, color: lit ? "#fff0f0" : "#806070", align: "center" });
+            g.restore();
+            text(key, cx, y - 8, { size: 16, color: lit ? "#ffffff" : "#4a5c80", align: "center", glow: lit ? C.blue : null });
         });
     }
 
     function drawPanel() {
-        drawLed(tr("credit"), ctx.credits, 210, 300, 120, COL.yellow);
-        drawLed(tr("bet"), ctx.bet, 336, 300, 64, COL.cyan);
-        drawLed(tr("win"), ctx.win, 406, 300, 114, COL.green);
+        drawLed(tr("credit"), ctx.credits, 210, 300, 120, C.cyan, 5);
+        drawLed(tr("bet"), ctx.bet, 336, 300, 64, C.ice, 1);
+        drawLed(tr("win"), ctx.win, 406, 300, 114, C.gold, 4);
         // BET のランプ
-        for (let i = 1; i <= MAX_BET; i++) {
-            g.fillStyle = i <= ctx.bet ? COL.red : "#402028";
-            g.fillRect(314 + (i - 1) * 16, 348, 12, 8);
-        }
-        text(`${tr("hi")} ${pad(ctx.hiScore)}`, 520, 345, { size: 12, color: COL.gray, align: "right" });
-        button(BUTTONS.bet, `${tr("bet")} ${ctx.bet}`, ctx.mode === "idle", COL.cyan);
-        text(tr("controls"), W / 2, 436, { size: 12, color: "#9090b0", align: "center" });
-        if (ctx.mode === "settle" && ctx.wins.length) text(tr("generating"), 420, 346, { size: 11, color: COL.gray, align: "center" });
+        for (let i = 1; i <= MAX_BET; i++) ledDot(320 + (i - 1) * 16, 354, 4, i <= ctx.bet ? C.cyan : C.dim);
+        // ハイスコア(小さな 7 セグ)
+        text(tr("hi"), 452, 346, { size: 10, color: "#7f9cc8" });
+        segNumber(ctx.hiScore, 520, 346, 11, 6, "#7fb8ff");
+        button(BUTTONS.bet, `${tr("bet")} ${ctx.bet}`, ctx.mode === "idle");
+        text(tr("controls"), W / 2, 436, { size: 12, color: "#7f94bc", align: "center" });
+        if (ctx.mode === "settle" && ctx.wins.length) text(tr("generating"), 400, 346, { size: 11, color: "#9fb4dc", align: "center" });
     }
 
     function drawBanner() {
         if (ctx.bannerT <= 0 || !ctx.banner) return;
         const y = REEL_Y + CELL * 1.5 - 34;
-        g.fillStyle = "rgba(0,0,0,0.72)";
-        g.fillRect(REEL_X - 10, y, REEL_W * 3 + REEL_GAP * 2 + 20, ctx.bannerSub ? 68 : 44);
-        text(ctx.banner, REEL_CX, y + 6, { size: 28, color: ctx.bannerColor, align: "center", shadow: "#301030" });
-        if (ctx.bannerSub) text(ctx.bannerSub, REEL_CX, y + 42, { size: 16, color: COL.white, align: "center" });
+        const x = REEL_X - 10, w = REEL_W * 3 + REEL_GAP * 2 + 20, h = ctx.bannerSub ? 68 : 44;
+        const bg = g.createLinearGradient(0, y, 0, y + h);
+        bg.addColorStop(0, "rgba(4,16,48,0.88)"); bg.addColorStop(1, "rgba(2,8,26,0.92)");
+        g.fillStyle = bg;
+        g.fillRect(x, y, w, h);
+        g.save();
+        g.shadowColor = ctx.bannerColor; g.shadowBlur = 10;
+        g.strokeStyle = ctx.bannerColor; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(x, y + 0.5); g.lineTo(x + w, y + 0.5); g.moveTo(x, y + h - 0.5); g.lineTo(x + w, y + h - 0.5); g.stroke();
+        g.restore();
+        text(ctx.banner, REEL_CX, y + 6, { size: 28, color: "#ffffff", align: "center", glow: ctx.bannerColor });
+        if (ctx.bannerSub) text(ctx.bannerSub, REEL_CX, y + 42, { size: 16, color: C.ice, align: "center" });
     }
 
     function drawTitle(t) {
         drawBackground(t);
-        frame(40, 40, W - 80, H - 80, COL.white, COL.magenta, "rgba(10,4,16,0.9)");
-        text(tr("title"), W / 2, 66, { size: 44, color: COL.yellow, align: "center", shadow: COL.magenta });
-        text(tr("sub"), W / 2, 120, { size: 16, color: COL.white, align: "center" });
-        text(`- ${tr("difficulty")[settings.difficulty] || ""} -`, W / 2, 142, { size: 14, color: COL.gray, align: "center" });
+        frame(40, 40, W - 80, H - 80, { glow: C.cyan, fill: "rgba(3,10,30,0.92)", r: 16 });
+        const gr = g.createLinearGradient(0, 62, 0, 108);
+        gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.45, C.ice); gr.addColorStop(0.55, "#4aa8ff"); gr.addColorStop(1, "#d8f2ff");
+        g.save();
+        g.font = `italic 800 46px ${UI_FONT}`;
+        g.textAlign = "center"; g.textBaseline = "top";
+        g.shadowColor = C.cyan; g.shadowBlur = 16 + Math.sin(t * 3) * 5;
+        g.fillStyle = gr;
+        g.fillText(tr("title"), W / 2, 62);
+        g.restore();
+        text(tr("sub"), W / 2, 120, { size: 16, color: C.ice, align: "center" });
+        text(`- ${tr("difficulty")[settings.difficulty] || ""} -`, W / 2, 142, { size: 14, color: "#7f9cc8", align: "center" });
+        g.save();
+        const halo = g.createRadialGradient(150, 270, 10, 150, 270, 108);
+        halo.addColorStop(0, "rgba(40,110,255,0.45)"); halo.addColorStop(1, "rgba(40,110,255,0)");
+        g.fillStyle = halo;
+        g.fillRect(40, 160, 220, 220);
+        g.restore();
         drawCecile(t, 50, 168, 200);
-        text(dealerName, 150, 374, { size: 16, color: COL.yellow, align: "center" });
+        text(dealerName, 150, 374, { size: 16, color: C.ice, align: "center", glow: C.cyan });
         ["seven", "heart", "bar", "bell", "melon", "grape", "cherry"].forEach((id, i) => {
             const sp = sprites.symbols[id];
             if (sp) g.drawImage(sp.small, 268 + (i % 4) * 40, 180 + Math.floor(i / 4) * 40);
         });
-        tr("rules").forEach((ln, i) => wrap(ln, 330, 13).forEach((l, j) => text(l, 268, 270 + i * 34 + j * 16, { size: 13, color: COL.cyan })));
-        if (Math.floor(t * 2) % 2 === 0) text(tr("pushStart"), W / 2, 372, { size: 18, color: COL.yellow, align: "center" });
-        text(`${tr("hi")} ${pad(ctx.hiScore)}    START ${startCoins}`, W / 2, 400, { size: 13, color: COL.white, align: "center" });
+        tr("rules").forEach((ln, i) => wrap(ln, 330, 13).forEach((l, j) => text(l, 268, 270 + i * 34 + j * 16, { size: 13, color: C.ice })));
+        if (Math.floor(t * 2) % 2 === 0) text(tr("pushStart"), W / 2, 372, { size: 18, color: "#ffffff", align: "center", glow: C.cyan });
+        text(`${tr("hi")} ${pad(ctx.hiScore)}    START ${startCoins}`, W / 2, 400, { size: 13, color: "#9fb4dc", align: "center" });
     }
 
     function drawOver() {
-        g.fillStyle = "rgba(0,0,0,0.6)";
-        g.fillRect(REEL_X - 10, REEL_Y + 40, REEL_W * 3 + REEL_GAP * 2 + 20, 130);
+        const x = REEL_X - 10, w = REEL_W * 3 + REEL_GAP * 2 + 20;
+        g.fillStyle = "rgba(2,8,26,0.82)";
+        g.fillRect(x, REEL_Y + 40, w, 130);
         const k = ctx.overKind;
         const title = k === "ending" ? tr("complete") : k === "cashout" ? tr("thanks") : tr("gameOver");
-        const color = k === "gameover" ? COL.red : COL.yellow;
-        text(title, REEL_CX, REEL_Y + 54, { size: 30, color, align: "center", shadow: "#301030" });
-        text(`${tr("credit")} ${ctx.credits}   ${tr("got", collectedCount(), symbols.length)}`, REEL_CX, REEL_Y + 100, { size: 14, align: "center" });
-        text(tr("again"), REEL_CX, REEL_Y + 130, { size: 16, color: COL.yellow, align: "center" });
+        const color = k === "gameover" ? "#6aa0ff" : C.gold;
+        text(title, REEL_CX, REEL_Y + 54, { size: 30, color: "#ffffff", align: "center", glow: color });
+        text(`${tr("credit")} ${ctx.credits}   ${tr("got", collectedCount(), symbols.length)}`, REEL_CX, REEL_Y + 100, { size: 14, color: C.ice, align: "center" });
+        text(tr("again"), REEL_CX, REEL_Y + 130, { size: 16, color: "#ffffff", align: "center", glow: C.cyan });
+    }
+
+    /** 当たったときに画面全体を2回光らせる(大当たりは金色がかった光) */
+    function drawWinFlash() {
+        if (ctx.winFlash < 0) return;
+        const a = WIN_FLASH_AT.reduce((m, c) => Math.max(m, 1 - Math.abs(ctx.winFlash - c) / WIN_FLASH_HALF), 0);
+        if (a <= 0) return;
+        g.save();
+        g.globalCompositeOperation = "lighter";
+        g.globalAlpha = a * 0.75;
+        g.fillStyle = ctx.winFlashBig ? "#ffe6a0" : "#cfefff";
+        g.fillRect(0, 0, W, H);
+        g.restore();
     }
 
     function drawPause() {
-        g.fillStyle = "rgba(0,0,0,0.6)";
+        g.fillStyle = "rgba(2,6,20,0.7)";
         g.fillRect(0, 0, W, H);
-        text(tr("paused"), W / 2, H / 2 - 30, { size: 32, color: COL.yellow, align: "center" });
-        text(tr("resume"), W / 2, H / 2 + 14, { size: 14, color: COL.gray, align: "center" });
+        text(tr("paused"), W / 2, H / 2 - 30, { size: 32, color: "#ffffff", align: "center", glow: C.cyan });
+        text(tr("resume"), W / 2, H / 2 + 14, { size: 14, color: "#9fb4dc", align: "center" });
     }
 
     function render(t) {
@@ -966,6 +1166,7 @@ export async function mount(container, host = {}) {
         g.imageSmoothingEnabled = false; // リールの絵柄はドット絵のままくっきり
         if (ctx.mode === "title") { drawTitle(t); return; }
         drawBackground(t);
+        drawLogo(t);
         drawDealer(t);
         drawReels(t);
         drawLever(t);
@@ -973,6 +1174,7 @@ export async function mount(container, host = {}) {
         drawStopButtons(t);
         drawBanner();
         if (ctx.mode === "over") drawOver();
+        drawWinFlash();
         if (ctx.userPause) drawPause();
     }
 
