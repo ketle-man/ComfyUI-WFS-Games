@@ -26,6 +26,13 @@ const H = 480;
 const HISCORE_KEY = "wfs_games_slot_hiscore";
 // BGM は録音した曲(bgm/*.ogg、Stable Audio 3 で生成)。読めないときは songs.js の音符の曲で鳴る
 // title: タイトル・精算 / casino: プレイ中 / bigwin: 大当たりのジングル(1回) / ending: コンプリート / closing: コイン切れ(閉店)
+// 効果音(sfx/*.ogg、Stable Audio 3 で生成)。読めないときは共通の合成音(fallback)で鳴らす
+const SFX = {
+    lever: { vol: 0.9, fallback: "start" }, stop: { vol: 0.9, fallback: "hit" }, reach: { vol: 0.6, fallback: "warning" },
+    win: { vol: 0.8, fallback: "item" }, coin: { vol: 0.45, fallback: "pass" }, bet: { vol: 0.8, fallback: "countdown" },
+    click: { vol: 0.8, fallback: "text" }, cashout: { vol: 0.9, fallback: "perfect" }, start: { vol: 0.8, fallback: "start" },
+    spin: { vol: 0.55 }, // リール回転中のループ
+};
 const BGM_FILES = {
     title: { vol: 0.6 }, casino: { vol: 0.6 }, bigwin: { loop: false, vol: 0.75 },
     ending: { vol: 0.65 }, closing: { vol: 0.7 },
@@ -260,6 +267,14 @@ export async function mount(container, host = {}) {
     const dealerName = loc(data.dealer?.name) || "CECILE";
     const sprites = makeSprites(FONT_NAME);
     const audio = createAudio({ sound: settings.sound !== false, bgm: settings.bgm !== false, songs: SONGS });
+    audio.loadSamples(Object.fromEntries(Object.keys(SFX).map((n) => [n, new URL(`./sfx/${n}.ogg`, import.meta.url).href])));
+    /** 効果音を鳴らす。rateJitter: 音程を少し揺らして、同じ音の繰り返しに聞こえにくくする */
+    const se = (name, { rateJitter = 0, vol = 1 } = {}) => {
+        const d = SFX[name] || {};
+        if (audio.hasSample(name)) audio.playSample(name, { vol: (d.vol ?? 1) * vol, rate: 1 + (Math.random() * 2 - 1) * rateJitter });
+        else if (d.fallback) audio.sfx(d.fallback);
+    };
+    const spinLoop = (on) => { if (on) audio.startLoop("spin", SFX.spin.vol); else audio.stopLoop("spin"); };
     audio.loadMusic(Object.fromEntries(Object.entries(BGM_FILES).map(([n, o]) => [n, { ...o, url: new URL(`./bgm/${n}.ogg`, import.meta.url).href }])));
 
     const ctx = {
@@ -373,7 +388,8 @@ export async function mount(container, host = {}) {
         const negative = [prompts.negative, kind === "gameover" ? prompts.gameover_negative : ""].filter(Boolean).join(", ");
         say(talk(kind === "ending" ? "complete" : kind), 99);
         setFace(kind === "gameover" ? "sad" : kind === "cashout" ? "wink" : "smile", 1e9);
-        if (kind === "gameover") audio.sfx("playerDown");
+        spinLoop(false);
+        if (kind === "cashout") se("cashout");
         finish({
             gameId: GAME_ID, kind: kind === "ending" ? "ending" : "gameover", cleared: kind === "ending",
             score: ctx.credits, stage: ctx.winCount, stagesTotal: symbols.length,
@@ -390,7 +406,7 @@ export async function mount(container, host = {}) {
             winCount: 0, collected: {}, loseStreak: 0, auto: false, overKind: "", pendingOver: "", banner: "", bannerT: 0,
         });
         try { host.runStart?.(); } catch (e) { console.error("[slot] host.runStart failed", e); }
-        audio.sfx("start");
+        se("start");
         audio.playMusic("casino");
         say((TALK.greet[lang] || TALK.greet.en).join(lang === "en" ? " " : ""), 6);
         setFace("smile", 2.5);
@@ -429,7 +445,8 @@ export async function mount(container, host = {}) {
         for (const r of reelState) Object.assign(r, { state: "spin", speed: SPIN_SPEED, bounce: 0 });
         ctx.leverT = 1;
         ctx.faceT = 0;
-        audio.sfx("start");
+        se("lever");
+        spinLoop(true);
     }
 
     function stopReel(i) {
@@ -450,7 +467,7 @@ export async function mount(container, host = {}) {
     }
 
     function onReelStopped() {
-        audio.sfx("hit");
+        se("stop", { rateJitter: 0.04 });
         const spinning = reelState.filter((r) => r.state !== "stopped");
         // 2本止まって、残り1本でそろう可能性があればリーチ(残りのリールはゆっくり回す)
         if (spinning.length === 1 && !ctx.reach) {
@@ -465,12 +482,12 @@ export async function mount(container, host = {}) {
             if (reach) {
                 ctx.reach = true;
                 if (spinning[0].state === "spin") spinning[0].speed = REACH_SPEED;
-                audio.sfx("warning");
+                se("reach");
                 banner(tr("reach"), "", COL.magenta, 1.2);
                 say(talk("reach"), 2.5);
             }
         }
-        if (spinning.length === 0) settle();
+        if (spinning.length === 0) { spinLoop(false); settle(); }
     }
 
     function settle() {
@@ -507,7 +524,7 @@ export async function mount(container, host = {}) {
         if (big) {
             // 大当たりはジングル。鳴り終わったらプレイ中の曲に戻す(その間に終わっていたら戻さない)
             audio.playMusic("bigwin", { onEnd: () => { if (ctx.mode !== "over" && ctx.mode !== "title") audio.playMusic("casino"); } });
-        } else audio.sfx("item");
+        } else se("win");
         banner(big ? "BIG WIN!" : "WIN!", `${loc(best.name)} x3   +${pay}`, big ? COL.magenta : COL.yellow, 2.4);
         const left = symbols.length - collectedCount();
         say(isNew ? talk("newSymbol", loc(best.name), left) : talk(big ? "big" : "win"), 4);
@@ -528,7 +545,7 @@ export async function mount(container, host = {}) {
     function changeBet(d) {
         if (ctx.mode !== "idle") return;
         const n = clamp(ctx.bet + d, 1, Math.min(MAX_BET, Math.max(1, ctx.credits)));
-        if (n !== ctx.bet) { ctx.bet = n; audio.sfx("countdown"); }
+        if (n !== ctx.bet) { ctx.bet = n; se("bet", { rateJitter: 0.05 }); }
     }
 
     function cashOut() {
@@ -536,7 +553,7 @@ export async function mount(container, host = {}) {
         if (ctx.cashConfirmT > 0) { endRun("cashout"); return; }
         ctx.cashConfirmT = 2.5;
         banner(tr("cashConfirm"), "", COL.orange, 2.5);
-        audio.sfx("text");
+        se("click");
     }
 
     // ---------------- update ----------------
@@ -582,7 +599,7 @@ export async function mount(container, host = {}) {
                     ctx.payLeft -= step;
                     ctx.credits += step;
                     ctx.payT += 0.045;
-                    audio.sfx("pass");
+                    se("coin", { rateJitter: 0.08 });
                 }
             } else {
                 ctx.settleT -= dt;
@@ -971,13 +988,13 @@ export async function mount(container, host = {}) {
                 if (code === "Space" || code === "Enter") startRun();
                 break;
             case "over":
-                if (code === "Space" || code === "Enter") { ctx.mode = "title"; audio.sfx("text"); audio.playMusic("title"); }
+                if (code === "Space" || code === "Enter") { ctx.mode = "title"; se("click"); audio.playMusic("title"); }
                 break;
             case "idle":
                 if (code === "Space" || code === "Enter") lever();
                 else if (code === "ArrowUp" || code === "ArrowRight" || code === "KeyB") changeBet(code === "KeyB" && ctx.bet === MAX_BET ? -(MAX_BET - 1) : 1);
                 else if (code === "ArrowDown" || code === "ArrowLeft") changeBet(-1);
-                else if (code === "KeyA") { ctx.auto = !ctx.auto; ctx.autoT = 0.3; audio.sfx("text"); }
+                else if (code === "KeyA") { ctx.auto = !ctx.auto; ctx.autoT = 0.3; se("click"); }
                 else if (code === "KeyQ") cashOut();
                 break;
             case "spin":
@@ -985,10 +1002,10 @@ export async function mount(container, host = {}) {
                 else if (code === "KeyZ") stopReel(0);
                 else if (code === "KeyX") stopReel(1);
                 else if (code === "KeyC") stopReel(2);
-                else if (code === "KeyA") { ctx.auto = !ctx.auto; audio.sfx("text"); }
+                else if (code === "KeyA") { ctx.auto = !ctx.auto; se("click"); }
                 break;
             case "settle":
-                if (code === "KeyA") { ctx.auto = !ctx.auto; audio.sfx("text"); }
+                if (code === "KeyA") { ctx.auto = !ctx.auto; se("click"); }
                 break;
             default: break;
         }
@@ -1046,6 +1063,7 @@ export async function mount(container, host = {}) {
         Object.assign(ctx, { mode: "title", finished: false, userPause: false, externalPause: false, auto: false });
         for (const r of reelState) Object.assign(r, { state: "stopped", pos: Math.round(r.pos) });
         audio.setPaused(false);
+        spinLoop(false);
         audio.playMusic("title");
         focusRoot();
     }
