@@ -1,0 +1,80 @@
+{
+  "dealer": {
+    "id": "cecile",
+    "name": { "en": "CECILE", "ja": "セシル", "zh": "塞西尔" }
+  },
+  "start_coins": { "easy": 150, "normal": 100, "hard": 60 },
+  "chance": { "easy": 1.2, "normal": 1.0, "hard": 0.8 },
+  "prompts": {
+    "style": "anime style, illustration, cel shading, vivid colors, glossy, dramatic lighting",
+    "character": "1girl, solo, adult woman, casino dealer, long wavy wine red hair, side ponytail, emerald green eyes, white collared shirt, short puffy sleeves, black vest with gold trim, red bow tie, arm garter, black pencil skirt",
+    "negative": "3d, realistic, photorealistic, blurry, lowres, bad anatomy, extra fingers, text, watermark, nsfw, loli, child",
+    "ending": "grand casino hall, golden chandelier, standing at a roulette table, holding a large trophy, confetti, gold coins, big smile, looking at viewer, cowboy shot, celebration",
+    "gameover": "empty casino at closing time, dim lights, sitting at a card table, resting chin on hand, gentle sympathetic smile, a single coin on the table, looking at viewer, upper body",
+    "gameover_negative": "crying, tears",
+    "cashout": "casino entrance at night, neon lights, waving goodbye, wink, holding a small bag of coins, looking at viewer, cowboy shot"
+  },
+  "symbols": [
+    {
+      "id": "seven",
+      "name": { "en": "SEVEN", "ja": "セブン", "zh": "七" },
+      "pay": 100,
+      "chance": 0.0083,
+      "image": true,
+      "scene": "jackpot celebration, arms raised, big open smile, gold coins raining, confetti, giant red neon number 7 sign behind her, slot machines, sparkles, cowboy shot"
+    },
+    {
+      "id": "heart",
+      "name": { "en": "HEART", "ja": "ハート", "zh": "爱心" },
+      "pay": 50,
+      "chance": 0.011,
+      "image": true,
+      "scene": "making a heart shape with both hands, blushing, sweet smile, pink heart-shaped neon lights, floating hearts, heart-shaped casino chips, upper body, looking at viewer"
+    },
+    {
+      "id": "bar",
+      "name": { "en": "BAR", "ja": "バー", "zh": "BAR" },
+      "pay": 30,
+      "chance": 0.0167,
+      "image": true,
+      "scene": "casino bar lounge, sitting on a bar stool, holding a cocktail glass, elegant smile, dim amber lighting, liquor bottles on shelves, neon BAR sign, crossed legs"
+    },
+    {
+      "id": "bell",
+      "name": { "en": "BELL", "ja": "ベル", "zh": "铃铛" },
+      "pay": 12,
+      "chance": 0.0333,
+      "image": true,
+      "scene": "ringing a golden hand bell, wink, cheerful smile, golden light, casino floor, slot machines, bokeh, upper body"
+    },
+    {
+      "id": "melon",
+      "name": { "en": "WATERMELON", "ja": "スイカ", "zh": "西瓜" },
+      "pay": 8,
+      "chance": 0.05,
+      "image": true,
+      "scene": "casino poolside at night, holding a slice of watermelon, taking a bite, playful smile, summer, pool lights, palm trees, upper body"
+    },
+    {
+      "id": "grape",
+      "name": { "en": "GRAPE", "ja": "ブドウ", "zh": "葡萄" },
+      "pay": 6,
+      "chance": 0.05,
+      "image": true,
+      "scene": "holding a glass of red wine, bunch of grapes on the card table, elegant, purple lighting, VIP room, upper body, looking at viewer"
+    },
+    {
+      "id": "cherry",
+      "name": { "en": "CHERRY", "ja": "チェリー", "zh": "樱桃" },
+      "pay": 3,
+      "chance": 0.0625,
+      "image": true,
+      "scene": "holding a pair of cherries near her lips, playful smile, pink background, casino chips, upper body, looking at viewer"
+    }
+  ],
+  "reels": [
+    ["seven", "grape", "cherry", "bell", "melon", "bar", "grape", "heart", "cherry", "bell", "grape", "melon", "seven", "cherry", "bar", "grape", "bell", "heart", "melon", "cherry", "bar"],
+    ["cherry", "seven", "bell", "grape", "bar", "melon", "cherry", "heart", "grape", "bell", "cherry", "melon", "bar", "seven", "grape", "bell", "cherry", "heart", "melon", "grape", "bar"],
+    ["grape", "bar", "cherry", "seven", "melon", "bell", "grape", "cherry", "heart", "bar", "melon", "grape", "bell", "cherry", "seven", "bar", "heart", "grape", "melon", "bell", "cherry"]
+  ]
+}

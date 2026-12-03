@@ -1,0 +1,18 @@
+{
+  "name": {
+    "en": "Lucky Heart",
+    "ja": "ラッキーハート",
+    "zh": "幸运之心"
+  },
+  "description": {
+    "en": "A casino slot machine (3 reels, 5 paylines). Your dealer Cecile watches the reels. Every time 3 symbols line up - SEVEN, HEART, BAR, BELL, WATERMELON, GRAPE or CHERRY - an image of Cecile themed on that symbol is generated (a jackpot party for SEVEN, a cocktail lounge for BAR, a slice of watermelon at the poolside...). BET 1 plays the middle line, BET 2 the three rows, BET 3 all five lines including the diagonals. Collect all 7 symbols for the ending; running out of coins ends the night.\n[Paytable] Paid per winning line: SEVEN 100 / HEART 50 / BAR 30 / BELL 12 / WATERMELON 8 / GRAPE 6 / CHERRY 3. Each active line costs 1 coin (BET 1-3).\n[Controls] Space lever / stop the next reel, Z X C stop each reel, ↑ ↓ bet, A auto play, Q cash out (press twice), Esc / P pause. You can also click the lever, the round stop buttons and the reels.\n[Images] One image per line-up of 3 symbols, the ending when the album is complete, a farewell when you cash out, and a closing-time scene when you run out of coins.",
+    "ja": "カジノのスロットマシン(3リール・5ライン)。ディーラーのセシルが見守ります。セブン・ハート・バー・ベル・スイカ・ブドウ・チェリーのどれかが3つそろうたびに、その絵柄にちなんだセシルの画像を生成します(セブンは大当たりのお祝い、バーはカクテルラウンジ、スイカはプールサイドで……)。BET 1 は中段のみ、BET 2 は横3ライン、BET 3 は斜めを含む5ライン。7種類すべてそろえるとエンディング、コインが尽きると閉店です。\n【配当表】そろった1ラインごとに、セブン 100 / ハート 50 / バー 30 / ベル 12 / スイカ 8 / ブドウ 6 / チェリー 3 枚。BET 1〜3 で、BET 1枚ごとに有効ラインが増えます。\n【操作】SPACE レバー / 左のリールから順に停止、Z X C 各リールを停止、↑ ↓ BET、A オートプレイ、Q 精算(2回押し)、Esc / P 一時停止。レバー・丸いストップボタン・リールのクリックでも操作できます。\n【画像生成】絵柄が3つそろうたびに1枚、アルバムが全部そろうとエンディング、精算すると見送りの画像、コインが尽きると閉店の場面を生成します。",
+    "zh": "赌场老虎机(3个转轮、5条线)。荷官塞西尔在一旁观看。每当七、爱心、BAR、铃铛、西瓜、葡萄、樱桃中的任意一种三个连成一线，就会生成与该图案相关的塞西尔的图像(七是大奖庆祝，BAR 是鸡尾酒吧，西瓜是泳池边……)。押注 1 只有中间一条线，押注 2 为横向3条线，押注 3 为包括斜线在内的5条线。集齐全部7种图案即可看到结局，硬币用完则打烊。\n【赔率表】每条中奖线支付：七 100 / 爱心 50 / BAR 30 / 铃铛 12 / 西瓜 8 / 葡萄 6 / 樱桃 3 枚。押注 1〜3，押注越多有效线越多。\n【操作】SPACE 拉杆 / 从左依次停止转轮，Z X C 分别停止各转轮，↑ ↓ 押注，A 自动游戏，Q 结算(按两次)，Esc / P 暂停。也可以点击拉杆、圆形停止按钮和转轮操作。\n【图像生成】每次三个图案连成一线生成1张，相册集齐时生成结局，结算时生成送别的图像，硬币用完时生成打烊的场景。"
+  },
+  "version": "0.1.0",
+  "entry": "index.js",
+  "modes": [
+    "clear"
+  ],
+  "order": 110
+}

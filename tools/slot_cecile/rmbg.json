@@ -1,0 +1,6 @@
+{
+ "1": { "class_type": "LoadImage", "inputs": { "image": "wfs_cecile_idle.png" } },
+ "2": { "class_type": "BiRefNetRMBG", "inputs": { "image": ["1", 0], "model": "BiRefNet_toonout", "sensitivity": 1.0, "mask_blur": 0, "mask_offset": 0,
+   "invert_output": false, "refine_foreground": false, "unload_model": false, "background": "Alpha", "background_color": "#222222" } },
+ "3": { "class_type": "SaveImage", "inputs": { "images": ["2", 2], "filename_prefix": "wfs_slot/mask_idle" } }
+}
