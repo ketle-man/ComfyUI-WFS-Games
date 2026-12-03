@@ -17,10 +17,14 @@
  */
 import { createAudio } from "../../common/audio.js?v=0.7.1"; // loadMusic を使うので版を付けてキャッシュを避ける
 import { loadFont, FONT_NAME, COL, pad } from "../../common/retro.js";
-import { SONGS } from "./songs.js";
-import { makeSprites } from "./sprites.js";
+// 古いファイルがブラウザに残らないよう、このゲームのファイルには版を付けて読む(game.json の version と合わせる)
+import { SONGS } from "./songs.js?v=0.1.1";
+import { makeSprites } from "./sprites.js?v=0.1.1";
 
 const GAME_ID = "slot";
+// 画像・音・データの URL に付ける版。WFS が入口に付ける ?v=(game.json の version)をそのまま使う
+const ASSET_VER = new URL(import.meta.url).searchParams.get("v") || "0.1.1";
+const asset = (path) => { const u = new URL(path, import.meta.url); u.search = `?v=${ASSET_VER}`; return u.href; };
 const W = 640;
 const H = 480;
 const HISCORE_KEY = "wfs_games_slot_hiscore";
@@ -185,14 +189,14 @@ async function loadFaces() {
         const img = new Image();
         img.onload = () => resolve([n, img]);
         img.onerror = () => reject(new Error(`cecile/${n}.webp`));
-        img.src = new URL(`./cecile/${n}.webp`, import.meta.url).href;
+        img.src = asset(`./cecile/${n}.webp`);
     });
     try { return Object.fromEntries(await Promise.all(FACE_FRAMES.map(load))); }
     catch (e) { console.warn("[slot] dealer frames missing, using the pixel portrait", e); return null; }
 }
 
 async function loadData() {
-    const res = await fetch(new URL("./stages.json", import.meta.url));
+    const res = await fetch(asset("./stages.json"));
     if (!res.ok) throw new Error(`stages.json: HTTP ${res.status}`);
     const data = await res.json();
     if (!Array.isArray(data?.symbols) || !Array.isArray(data?.reels) || data.reels.length !== 3) throw new Error("stages.json: symbols / reels missing");
@@ -267,7 +271,7 @@ export async function mount(container, host = {}) {
     const dealerName = loc(data.dealer?.name) || "CECILE";
     const sprites = makeSprites(FONT_NAME);
     const audio = createAudio({ sound: settings.sound !== false, bgm: settings.bgm !== false, songs: SONGS });
-    audio.loadSamples(Object.fromEntries(Object.keys(SFX).map((n) => [n, new URL(`./sfx/${n}.ogg`, import.meta.url).href])));
+    audio.loadSamples(Object.fromEntries(Object.keys(SFX).map((n) => [n, asset(`./sfx/${n}.ogg`)])));
     /** 効果音を鳴らす。rateJitter: 音程を少し揺らして、同じ音の繰り返しに聞こえにくくする */
     const se = (name, { rateJitter = 0, vol = 1 } = {}) => {
         const d = SFX[name] || {};
@@ -275,7 +279,7 @@ export async function mount(container, host = {}) {
         else if (d.fallback) audio.sfx(d.fallback);
     };
     const spinLoop = (on) => { if (on) audio.startLoop("spin", SFX.spin.vol); else audio.stopLoop("spin"); };
-    audio.loadMusic(Object.fromEntries(Object.entries(BGM_FILES).map(([n, o]) => [n, { ...o, url: new URL(`./bgm/${n}.ogg`, import.meta.url).href }])));
+    audio.loadMusic(Object.fromEntries(Object.entries(BGM_FILES).map(([n, o]) => [n, { ...o, url: asset(`./bgm/${n}.ogg`) }])));
 
     const ctx = {
         mode: "title",       // title | idle | spin | settle | over
