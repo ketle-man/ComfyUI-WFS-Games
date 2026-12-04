@@ -1,0 +1,730 @@
+{
+  "heroine": {
+    "name": {
+      "en": "Kaede",
+      "ja": "カエデ",
+      "zh": "枫"
+    }
+  },
+  "people": {
+    "gen": {
+      "name": {
+        "en": "Gen",
+        "ja": "ゲン店長",
+        "zh": "阿源店长"
+      },
+      "look": "gen"
+    },
+    "takumi": {
+      "name": {
+        "en": "Takumi",
+        "ja": "タクミ",
+        "zh": "拓海"
+      },
+      "look": "takumi"
+    },
+    "ruri": {
+      "name": {
+        "en": "Ruri",
+        "ja": "ルリ",
+        "zh": "琉璃"
+      },
+      "look": "ruri"
+    },
+    "hakase": {
+      "name": {
+        "en": "Doc",
+        "ja": "ハカセ",
+        "zh": "博士"
+      },
+      "look": "hakase"
+    },
+    "gouda": {
+      "name": {
+        "en": "Gouda",
+        "ja": "ゴウダ部長",
+        "zh": "强田部长"
+      },
+      "look": "gouda"
+    },
+    "mikado": {
+      "name": {
+        "en": "Mikado",
+        "ja": "ミカド",
+        "zh": "御门"
+      },
+      "look": "mikado"
+    }
+  },
+  "cars": {
+    "wedge": {
+      "name": {
+        "en": "Wedge Blue",
+        "ja": "ウェッジ・ブルー",
+        "zh": "楔形蓝"
+      },
+      "slices": 13,
+      "m": 1.0,
+      "fric": 1.0,
+      "note": {
+        "en": "Balanced all-rounder.",
+        "ja": "バランス型。",
+        "zh": "均衡型。"
+      }
+    },
+    "gull": {
+      "name": {
+        "en": "Gull Pink",
+        "ja": "ガル・ピンク",
+        "zh": "鸥翼粉"
+      },
+      "slices": 13,
+      "m": 0.88,
+      "fric": 0.95,
+      "note": {
+        "en": "Light and quick. Easy to push off.",
+        "ja": "軽くてよく走る。押されると弱い。",
+        "zh": "轻快好跑，被撞容易出局。"
+      }
+    },
+    "wing": {
+      "name": {
+        "en": "Wing Yellow",
+        "ja": "ウイング・イエロー",
+        "zh": "尾翼黄"
+      },
+      "slices": 14,
+      "m": 1.0,
+      "fric": 1.15,
+      "note": {
+        "en": "Grippy: stops short of the edge.",
+        "ja": "よく止まる。ふちで踏ん張る。",
+        "zh": "抓地力强，能在边缘停住。"
+      }
+    },
+    "six": {
+      "name": {
+        "en": "Six Green",
+        "ja": "シックス・グリーン",
+        "zh": "六轮绿"
+      },
+      "slices": 12,
+      "m": 1.08,
+      "fric": 1.08,
+      "note": {
+        "en": "Six wheels, steady and a bit heavy.",
+        "ja": "6輪で安定、少し重い。",
+        "zh": "六轮稳定，稍重。"
+      }
+    },
+    "roadster": {
+      "name": {
+        "en": "Roadster White",
+        "ja": "ロードスター・ホワイト",
+        "zh": "敞篷白"
+      },
+      "slices": 11,
+      "m": 0.84,
+      "fric": 0.88,
+      "note": {
+        "en": "Slides far. Hard to control.",
+        "ja": "よく滑る。止めるのが難しい。",
+        "zh": "滑得远，难以控制。"
+      }
+    },
+    "tail": {
+      "name": {
+        "en": "Longtail Orange",
+        "ja": "ロングテール・オレンジ",
+        "zh": "长尾橙"
+      },
+      "slices": 13,
+      "m": 1.16,
+      "fric": 1.0,
+      "note": {
+        "en": "Long and heavy. Hits hard.",
+        "ja": "長くて重い。当たりが強い。",
+        "zh": "又长又重，撞击力强。"
+      }
+    },
+    "brick": {
+      "name": {
+        "en": "Emperor Violet",
+        "ja": "エンペラー・バイオレット",
+        "zh": "帝王紫"
+      },
+      "slices": 14,
+      "m": 1.45,
+      "fric": 1.1,
+      "note": {
+        "en": "The champion's heavy GT.",
+        "ja": "王者の重い GT。",
+        "zh": "王者的重型 GT。"
+      }
+    }
+  },
+  "playable": [
+    "wedge",
+    "gull",
+    "wing",
+    "six",
+    "roadster",
+    "tail"
+  ],
+  "prompts": {
+    "style": "retro artstyle, 1980s (style), anime screencap, cel shading, warm nostalgic colors, showa retro",
+    "character": "1girl, solo, adult, chestnut brown hair, short ponytail, amber eyes, red hair band, white t-shirt, blue denim overalls",
+    "character_private": "1girl, solo, adult, chestnut brown hair, hair down, amber eyes, relaxed smile",
+    "victory": "holding a small rubber eraser toy supercar between her fingers, winning smile, peace sign, looking at viewer",
+    "worn": "holding a small rubber eraser toy supercar, relieved smile, wiping sweat, ballpoint pen in other hand",
+    "gameover": "slumped over a desk, chin on desk, sulking, pouting, small rubber eraser toy car lying on its side next to her, ballpoint pen",
+    "ending": "holding up a small golden trophy and a rubber eraser toy supercar, confetti, tournament stage, spotlight, big smile",
+    "negative": "realistic, photorealistic, 3d, blurry, nude, nsfw, nipples, child, loli, text, watermark",
+    "private_negative": "overalls",
+    "gameover_negative": "smile"
+  },
+  "stages": [
+    {
+      "id": 1,
+      "theme": "dagashi",
+      "name": {
+        "en": "STAGE 1  Candy Shop Bench",
+        "ja": "STAGE 1  駄菓子屋の縁台",
+        "zh": "STAGE 1  粗点心店的长凳"
+      },
+      "bg": "old japanese candy shop storefront, dagashi, wooden bench, summer afternoon, cicadas, ramune bottles",
+      "private_prompt": "wearing a light summer yukata, sitting on a wooden bench in front of an old candy shop, eating a popsicle, summer evening",
+      "desk": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 500,
+          "h": 230
+        }
+      ],
+      "obstacles": [
+        {
+          "type": "circle",
+          "x": 250,
+          "y": 46,
+          "r": 10,
+          "kind": "bottle"
+        }
+      ],
+      "starts": [
+        [
+          150,
+          120,
+          -0.7
+        ],
+        [
+          350,
+          120,
+          2.4
+        ]
+      ],
+      "rivals": [
+        {
+          "who": "takumi",
+          "car": "wedge",
+          "aim": 11
+        }
+      ],
+      "story": [
+        {
+          "speaker": "gen",
+          "text": {
+            "en": "Welcome back, Kaede. The eraser car tournament is on again this summer!",
+            "ja": "おうカエデ、今年の夏はスーパーカー消しゴム大会をやるぞ！",
+            "zh": "哟，小枫。今年夏天又要办超跑橡皮擦大赛啦！"
+          }
+        },
+        {
+          "speaker": "gen",
+          "text": {
+            "en": "Flick your car with the back of a ballpoint pen. Knock every rival off the bench and you win.",
+            "ja": "ノック式ボールペンのお尻で弾いて、相手を全部台から落とせば勝ちだ。",
+            "zh": "用按压式圆珠笔的尾巴弹车，把对手全部弹下台就赢。"
+          }
+        },
+        {
+          "speaker": "takumi",
+          "text": {
+            "en": "I practiced on my office desk every lunch break. Don't go easy on me!",
+            "ja": "昼休みに会社の机で特訓してきたんだ。手加減なしで頼むよ！",
+            "zh": "我每天午休都在公司桌上特训，别手下留情！"
+          }
+        },
+        {
+          "speaker": "heroine",
+          "text": {
+            "en": "Heh. Careful you don't fly off by yourself.",
+            "ja": "ふふん。自分で飛び出さないようにね。",
+            "zh": "哼哼，小心别自己冲下去哦。"
+          }
+        }
+      ],
+      "clear": [
+        {
+          "speaker": "takumi",
+          "text": {
+            "en": "Off the edge in one hit... You're the real deal.",
+            "ja": "一発で落とされた……本物だ。",
+            "zh": "一下就被弹下去了……你是真高手。"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "cafe",
+      "name": {
+        "en": "STAGE 2  Retro Cafe Table",
+        "ja": "STAGE 2  純喫茶の丸テーブル",
+        "zh": "STAGE 2  复古咖啡馆的圆桌"
+      },
+      "bg": "retro japanese kissaten cafe interior, round wooden table, cream soda, warm lamp light, stained glass",
+      "private_prompt": "wearing a cute blouse and a long skirt, sitting at a retro cafe table, drinking a melon cream soda with a straw, warm lamp light",
+      "desk": [
+        {
+          "type": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 175
+        }
+      ],
+      "obstacles": [
+        {
+          "type": "circle",
+          "x": -46,
+          "y": -58,
+          "r": 15,
+          "kind": "sugar"
+        },
+        {
+          "type": "circle",
+          "x": 62,
+          "y": 54,
+          "r": 18,
+          "kind": "cup"
+        }
+      ],
+      "starts": [
+        [
+          -90,
+          -10,
+          1.0
+        ],
+        [
+          90,
+          -20,
+          3.9
+        ]
+      ],
+      "rivals": [
+        {
+          "who": "ruri",
+          "car": "gull",
+          "aim": 9
+        }
+      ],
+      "story": [
+        {
+          "speaker": "ruri",
+          "text": {
+            "en": "This table is my home ground. The edge is round, so it comes at you from every side.",
+            "ja": "このテーブルは私のホーム。ふちが丸いから、どっちからでも落ちるわよ。",
+            "zh": "这张桌子是我的主场。桌边是圆的，哪个方向都会掉下去哦。"
+          }
+        },
+        {
+          "speaker": "heroine",
+          "text": {
+            "en": "Mind the sugar pot and the coffee cup...",
+            "ja": "砂糖つぼとコーヒーカップに気をつけないと……",
+            "zh": "得小心糖罐和咖啡杯……"
+          }
+        }
+      ],
+      "clear": [
+        {
+          "speaker": "ruri",
+          "text": {
+            "en": "My home ground... One cream soda, on me.",
+            "ja": "ホームで負けるなんて……クリームソーダ、おごるわ。",
+            "zh": "居然在主场输了……这杯奶油苏打我请。"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "lecture",
+      "name": {
+        "en": "STAGE 3  Lecture Hall Desk",
+        "ja": "STAGE 3  講義室の長机",
+        "zh": "STAGE 3  阶梯教室的长桌"
+      },
+      "bg": "university lecture hall, long wooden desks, chalkboard, afternoon sunlight through windows",
+      "private_prompt": "wearing a cardigan and glasses, sitting in an empty university lecture hall, reading a book, afternoon sunlight",
+      "desk": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 560,
+          "h": 200
+        }
+      ],
+      "obstacles": [
+        {
+          "type": "rect",
+          "x": 200,
+          "y": 60,
+          "w": 96,
+          "h": 7,
+          "a": 0.35,
+          "kind": "pencil",
+          "color": "#e8b030",
+          "shape": "hex"
+        },
+        {
+          "type": "rect",
+          "x": 380,
+          "y": 140,
+          "w": 90,
+          "h": 7,
+          "a": -0.5,
+          "kind": "pencil",
+          "color": "#3a8ad8",
+          "shape": "round"
+        },
+        {
+          "type": "rect",
+          "x": 280,
+          "y": 168,
+          "w": 84,
+          "h": 26,
+          "a": 0,
+          "kind": "case",
+          "color": "#c84848"
+        }
+      ],
+      "starts": [
+        [
+          110,
+          100,
+          -0.8
+        ],
+        [
+          450,
+          60,
+          2.6
+        ],
+        [
+          450,
+          140,
+          3.6
+        ]
+      ],
+      "rivals": [
+        {
+          "who": "hakase",
+          "car": "six",
+          "aim": 7
+        },
+        {
+          "who": "takumi",
+          "car": "wedge",
+          "aim": 9
+        }
+      ],
+      "story": [
+        {
+          "speaker": "hakase",
+          "text": {
+            "en": "Friction, mass, impulse. I have calculated everything. Two of us against you.",
+            "ja": "摩擦、質量、力積。すべて計算済みだ。今回は2対1でいかせてもらう。",
+            "zh": "摩擦、质量、冲量，我全都算好了。这次我们二对一。"
+          }
+        },
+        {
+          "speaker": "takumi",
+          "text": {
+            "en": "Sorry Kaede, I'm teaming up with Doc!",
+            "ja": "悪いなカエデ、ハカセと組ませてもらうよ！",
+            "zh": "抱歉啦小枫，我和博士联手了！"
+          }
+        },
+        {
+          "speaker": "heroine",
+          "text": {
+            "en": "Pencils as bumpers... I can bounce shots off them!",
+            "ja": "鉛筆はクッションに使えそう……跳ね返して当てるのもアリね！",
+            "zh": "铅笔可以当缓冲……还能反弹撞人！"
+          }
+        }
+      ],
+      "clear": [
+        {
+          "speaker": "hakase",
+          "text": {
+            "en": "My calculations... did not include intuition.",
+            "ja": "計算に……勘が入っていなかった……",
+            "zh": "我的计算里……没有算进直觉……"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "theme": "office",
+      "name": {
+        "en": "STAGE 4  Corner Office Desk",
+        "ja": "STAGE 4  部長のL字デスク",
+        "zh": "STAGE 4  部长的L形办公桌"
+      },
+      "bg": "modern office at night, l-shaped desk, city lights through large windows, desk lamp",
+      "private_prompt": "wearing an office lady suit with the jacket off, rolled-up sleeves, stretching at a desk in an office at night, city lights through windows",
+      "desk": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 540,
+          "h": 170
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 170,
+          "w": 210,
+          "h": 160
+        }
+      ],
+      "obstacles": [
+        {
+          "type": "rect",
+          "x": 190,
+          "y": 36,
+          "w": 88,
+          "h": 7,
+          "a": 0.18,
+          "kind": "pencil",
+          "shape": "round",
+          "color": "#d04848"
+        },
+        {
+          "type": "rect",
+          "x": 330,
+          "y": 50,
+          "w": 120,
+          "h": 34,
+          "a": 0,
+          "kind": "keyboard",
+          "color": "#d8d8d0"
+        },
+        {
+          "type": "circle",
+          "x": 150,
+          "y": 250,
+          "r": 16,
+          "kind": "mug"
+        }
+      ],
+      "starts": [
+        [
+          90,
+          100,
+          1.3
+        ],
+        [
+          450,
+          120,
+          2.7
+        ],
+        [
+          90,
+          270,
+          -2.2
+        ]
+      ],
+      "rivals": [
+        {
+          "who": "gouda",
+          "car": "tail",
+          "aim": 6
+        },
+        {
+          "who": "ruri",
+          "car": "gull",
+          "aim": 8
+        }
+      ],
+      "story": [
+        {
+          "speaker": "gouda",
+          "text": {
+            "en": "I was the neighborhood champion in '77. My long tail does not lose on its home desk.",
+            "ja": "昭和52年の町内チャンピオンとは私のことだ。この机でロングテールは負けん。",
+            "zh": "我就是昭和52年的街区冠军。在这张桌上，长尾不会输。"
+          }
+        },
+        {
+          "speaker": "ruri",
+          "text": {
+            "en": "I came for a rematch. The corner is the danger zone, Kaede.",
+            "ja": "リベンジに来たわ。角のところが危ないわよ、カエデ。",
+            "zh": "我是来复仇的。小枫，转角那里很危险哦。"
+          }
+        }
+      ],
+      "clear": [
+        {
+          "speaker": "gouda",
+          "text": {
+            "en": "Ha! You remind me of myself back then. Take the final by storm.",
+            "ja": "はっはっは！ 昔の自分を見ているようだ。決勝も暴れてこい。",
+            "zh": "哈哈哈！好像看到了当年的自己。决赛也尽情大闹吧。"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "theme": "final",
+      "name": {
+        "en": "STAGE 5  Championship Final",
+        "ja": "STAGE 5  決勝の特設台",
+        "zh": "STAGE 5  决赛特设台"
+      },
+      "bg": "tournament stage, spotlights, crowd silhouettes, banners, green felt table",
+      "private_prompt": "wearing a stylish red dress, holding a small rubber eraser toy supercar, backstage of a tournament stage, soft spotlight, gentle smile",
+      "desk": [
+        {
+          "type": "rect",
+          "x": -130,
+          "y": -130,
+          "w": 260,
+          "h": 260
+        },
+        {
+          "type": "circle",
+          "x": -130,
+          "y": 0,
+          "r": 130
+        },
+        {
+          "type": "circle",
+          "x": 130,
+          "y": 0,
+          "r": 130
+        }
+      ],
+      "obstacles": [
+        {
+          "type": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 16,
+          "kind": "trophy"
+        }
+      ],
+      "starts": [
+        [
+          -165,
+          0,
+          0.9
+        ],
+        [
+          165,
+          0,
+          3.6
+        ],
+        [
+          0,
+          -72,
+          2.3
+        ],
+        [
+          0,
+          72,
+          -0.9
+        ]
+      ],
+      "rivals": [
+        {
+          "who": "mikado",
+          "car": "brick",
+          "aim": 4
+        },
+        {
+          "who": "hakase",
+          "car": "six",
+          "aim": 6
+        },
+        {
+          "who": "gouda",
+          "car": "tail",
+          "aim": 6
+        }
+      ],
+      "story": [
+        {
+          "speaker": "mikado",
+          "text": {
+            "en": "So you are the one. My Emperor has never left a table it did not want to leave.",
+            "ja": "君が噂の。私のエンペラーは、一度も台から落ちたことがない。",
+            "zh": "你就是传闻中的那位。我的帝王从未掉下过台。"
+          }
+        },
+        {
+          "speaker": "gen",
+          "text": {
+            "en": "Final round, everyone at once! Last car on the table takes the trophy!",
+            "ja": "決勝はバトルロイヤル！ 最後まで台に残った者が優勝だ！",
+            "zh": "决赛是大混战！最后留在台上的人就是冠军！"
+          }
+        },
+        {
+          "speaker": "heroine",
+          "text": {
+            "en": "Heavy cars don't fly far... but they still slide. Here I go!",
+            "ja": "重い車は飛ばない……でも、滑らないわけじゃない。いくよ！",
+            "zh": "重车不容易飞……但也不是不会滑。上吧！"
+          }
+        }
+      ],
+      "clear": [
+        {
+          "speaker": "mikado",
+          "text": {
+            "en": "The Emperor... fell. Splendid. You are the champion.",
+            "ja": "エンペラーが……落ちた。見事だ。君がチャンピオンだ。",
+            "zh": "帝王……掉下去了。漂亮，你就是冠军。"
+          }
+        }
+      ],
+      "royale": true
+    }
+  ],
+  "ending": [
+    {
+      "speaker": "gen",
+      "text": {
+        "en": "The winner of this summer's eraser car tournament... Kaede!",
+        "ja": "今年のスーパーカー消しゴム大会、優勝は……カエデ！",
+        "zh": "今年超跑橡皮擦大赛的冠军是……小枫！"
+      }
+    },
+    {
+      "speaker": "heroine",
+      "text": {
+        "en": "Thanks, everyone. Same desk, next summer!",
+        "ja": "みんな、ありがとう。来年の夏も、この机でね！",
+        "zh": "谢谢大家。明年夏天，还在这张桌上见！"
+      }
+    }
+  ]
+}
