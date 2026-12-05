@@ -9,7 +9,7 @@
  * ノック式ボールペンのお尻で弾いて、相手の車を机から落とす遊び。
  *   - 順番に1回ずつ弾く。相手を全部落とせば勝ち、自分が落ちたら予備の消しゴムを1つ失う
  *   - ← → でペンの向き、↑ ↓ で当てる位置(ずらすと回る)、SPACE / Z 長押しで力をため、離して弾く
- *   - ノーマル / スペシャルの2モード。スペシャルは机にアイテム(ワープ・2回打ち・おもり・落とし穴)が出る。
+ *   - クラシック / スペシャルの2モード。クラシックは単色ゴム、スペシャルはフルカラーの車で、机にアイテム(ワープ・2回打ち・おもり・落とし穴)が出る。
  *     車でふれると手に入り、車が止まってから使う。自分の番に自分で取ればすぐ、押されて取ったら自分の番の最初に使う
  *   - 予備を減らさずに(ノーミスで)勝つと、そのステージの画像がプライベート写真になる
  *   - ステージの合間に改造(ホッチキスの芯・おもり・ペンのバネ…)を1つ選ぶ
@@ -18,19 +18,21 @@
  *
  * 画面は 640×400 の論理解像度(キャンバスは2倍)。机は真上からの 2D を縦に SQ でつぶして描く。
  */
-import { loadStrip, makeStack, flipStack, drawRolled, SQ, turnOf } from "./stack.js";
-import * as PH from "./physics.js";
-import { makeSfx } from "./sfx.js";
-import { SONGS } from "./songs.js";
+import { loadStrip, makeStack, flipStack, drawRolled, SQ, turnOf } from "./stack.js?v=0.8.1"; // ?v= は ASSET_VER と同じ値に上げる(キャッシュ対策)
+import * as PH from "./physics.js?v=0.8.1";
+import { makeSfx } from "./sfx.js?v=0.8.1";
+import { SONGS } from "./songs.js?v=0.8.1";
 import { loadFont, FONT_NAME } from "../../common/retro.js";
-import { createAudio } from "../../common/audio.js";
+import { createAudio } from "../../common/audio.js?v=0.8.1"; // 共通ファイルもキャッシュを避けるため版を付ける
 
 const GAME_ID = "flick";
-const ASSET_VER = "0.4.0"; // 画像を差し替えたら上げる(ブラウザのキャッシュ対策)
+const ASSET_VER = "0.8.1"; // 画像を差し替えたら上げる(ブラウザのキャッシュ対策)
 const W = 640, H = 400;
 const TAU = Math.PI * 2;
 const DESK_T = 14; // 机の厚み(画面 px)
-const PANEL = { w: 150, h: 156 }; // 打つ人の顔のパネル(Lucky Heart 風)
+// 打つ人の顔のパネル(Lucky Heart 風)。150×156 で描いて PANEL_K 倍に縮めて置く(机の奥行きを広く取るため小さめ)
+const PANEL_K = 0.72;
+const PANEL = { w: Math.round(150 * PANEL_K), h: Math.round(156 * PANEL_K) };
 const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyW", "KeyA", "KeyS", "KeyD", "KeyZ", "KeyX", "Space", "Enter", "Escape", "KeyP", "KeyQ"]);
 const COL = { white: "#f8f8f8", yellow: "#f8f048", cyan: "#58e8f8", magenta: "#f858f8", green: "#58f858", gray: "#9898a8", red: "#f85858", orange: "#f89838", pink: "#ff78b8", dark: "#101018" };
 const RIVAL_COLS = ["#f86060", "#58c8f8", "#f8c040", "#b080f8"];
@@ -46,7 +48,7 @@ const TEXT = {
         yourTurn: "YOUR TURN", cpuTurn: (n) => `${n}'S TURN`, out: "OUT!", selfOut: "YOU FELL OFF!", win: "WIN!",
         lives: "SPARE", spin: "SPIN", power: "POWER", score: "SCORE",
         modeTitle: "CHOOSE A MODE", modeTag: "SPECIAL",
-        modes: { normal: ["NORMAL", "The classic knock-off battle. Only your skill counts.", ""], special: ["SPECIAL", "Items appear on the desk. Touch one with a car to get it.", "Got it on your own shot: used as soon as the cars stop. Pushed into it: used at the start of your turn."] },
+        modes: { normal: ["CLASSIC", "The classic knock-off battle with plain rubber erasers. Only your skill counts.", ""], special: ["SPECIAL", "Full-color painted cars, and items appear on the desk. Touch one with a car to get it.", "Got it on your own shot: used as soon as the cars stop. Pushed into it: used at the start of your turn."] },
         itemGot: (n) => `${n}!`, itemLater: (n) => `${n}: NEXT TURN`, itemUse: (who, n) => `${who}: ${n}`, you: "YOU",
         placeWarp: "WARP: CHOOSE WHERE TO MOVE", placeHole: "PITFALL: CHOOSE WHERE TO DIG", placeHint: "ARROWS / MOUSE: MOVE   SPACE / CLICK: DECIDE   X: SKIP", again: "ONE MORE SHOT!",
         tuneTitle: "TUNE-UP: PICK ONE", tuneHint: "← → CHOOSE   SPACE DECIDE",
@@ -65,7 +67,7 @@ const TEXT = {
         yourTurn: "あなたの番", cpuTurn: (n) => `${n}の番`, out: "アウト！", selfOut: "落ちちゃった！", win: "勝ち！",
         lives: "予備", spin: "回転", power: "力", score: "SCORE",
         modeTitle: "モードを選んでね", modeTag: "スペシャル",
-        modes: { normal: ["ノーマル", "いつもの落としっこ。腕だけが頼り。", ""], special: ["スペシャル", "机にアイテムが出る。車でふれると手に入る。", "自分の番に自分で取れば、車が止まってすぐ使う。押されて取ったら、次の自分の番の最初に使う。"] },
+        modes: { normal: ["クラシック", "単色ゴムの消しゴムで、いつもの落としっこ。腕だけが頼り。", ""], special: ["スペシャル", "車はフルカラーの塗装。机にアイテムが出る。車でふれると手に入る。", "自分の番に自分で取れば、車が止まってすぐ使う。押されて取ったら、次の自分の番の最初に使う。"] },
         itemGot: (n) => `${n} ゲット！`, itemLater: (n) => `${n}: 次の番で使う`, itemUse: (who, n) => `${who}: ${n}`, you: "あなた",
         placeWarp: "ワープ: 移動する場所を選んでね", placeHole: "落とし穴: 掘る場所を選んでね", placeHint: "矢印 / マウス: 動かす   SPACE / クリック: 決定   X: 使わない", again: "もう1回！",
         tuneTitle: "改造: 1つ選ぶ", tuneHint: "← → 選択   SPACE 決定",
@@ -84,7 +86,7 @@ const TEXT = {
         yourTurn: "轮到你了", cpuTurn: (n) => `轮到${n}`, out: "出局！", selfOut: "掉下去了！", win: "胜利！",
         lives: "备用", spin: "旋转", power: "力度", score: "SCORE",
         modeTitle: "选择模式", modeTag: "特别",
-        modes: { normal: ["普通", "经典的弹落对战，全凭技术。", ""], special: ["特别", "桌上会出现道具，用车碰到就能获得。", "自己回合自己拿到：车停下后立即使用。被撞而拿到：在自己回合开始时使用。"] },
+        modes: { normal: ["经典", "用单色橡皮车进行经典的弹落对战，全凭技术。", ""], special: ["特别", "车身为全彩涂装，桌上会出现道具，用车碰到就能获得。", "自己回合自己拿到：车停下后立即使用。被撞而拿到：在自己回合开始时使用。"] },
         itemGot: (n) => `获得${n}！`, itemLater: (n) => `${n}: 下回合使用`, itemUse: (who, n) => `${who}: ${n}`, you: "你",
         placeWarp: "瞬移: 选择移动的位置", placeHole: "陷阱: 选择挖洞的位置", placeHint: "方向键 / 鼠标: 移动   SPACE / 点击: 决定   X: 不使用", again: "再弹一次！",
         tuneTitle: "改装: 选择一项", tuneHint: "← → 选择   SPACE 决定",
@@ -158,7 +160,7 @@ const penPhys = (id) => { const p = PENS[id] || PENS.cuby; return { grip: p.grip
 
 let dataCache = null;
 async function loadData() {
-    if (!dataCache) dataCache = await (await fetch(new URL("./stages.json", import.meta.url))).json();
+    if (!dataCache) dataCache = await (await fetch(new URL(`./stages.json?v=${ASSET_VER}`, import.meta.url), { cache: "no-cache" })).json();
     return dataCache;
 }
 
@@ -417,6 +419,7 @@ export async function mount(container, host = {}) {
     }[settings.difficulty] || { lives: 3, aim: 1, guide: true };
     const audio = createAudio({ sound: settings.sound !== false, bgm: settings.bgm !== false, songs: SONGS });
     const sfx = makeSfx(audio);
+    // BGM は songs.js のファミコン風の曲(矩形波・三角波・ノイズをブラウザで鳴らす)
 
     // ---------- DOM ----------
     container.innerHTML = "";
@@ -439,14 +442,18 @@ export async function mount(container, host = {}) {
 
     // ---------- 素材 ----------
     const carDefs = data.cars;
-    const stacks = {};
-    await Promise.all(Object.entries(carDefs).map(async ([id, d]) => {
-        stacks[id] = await loadStrip(new URL(`./cars/${id}.png?v=${ASSET_VER}`, import.meta.url).href, d.slices);
-    }));
+    // クラシックは単色ゴム(cars/<id>.png)、スペシャルは塗装したフルカラー(cars/<id>_color.png)
+    const stacks = {}, colorStacks = {};
+    await Promise.all(Object.entries(carDefs).flatMap(([id, d]) => [
+        loadStrip(new URL(`./cars/${id}.png?v=${ASSET_VER}`, import.meta.url).href, d.slices).then((s) => { stacks[id] = s; }),
+        loadStrip(new URL(`./cars/${id}_color.png?v=${ASSET_VER}`, import.meta.url).href, d.slices).then((s) => { colorStacks[id] = s; }),
+    ]));
     const penStacks = {};
     for (const id of Object.keys(PENS)) penStacks[id] = penStack(PENS[id]);
-    const flipped = {};
-    for (const id of Object.keys(stacks)) flipped[id] = flipStack(stacks[id]);
+    const flipped = {}, colorFlipped = {};
+    for (const id of Object.keys(stacks)) { flipped[id] = flipStack(stacks[id]); colorFlipped[id] = flipStack(colorStacks[id]); }
+    const carSet = (mode) => (mode === "special" ? colorStacks : stacks);
+    const runCars = () => carSet(run?.mode);
     const portraits = {};
     for (const k of Object.keys(LOOKS)) portraits[k] = paintPortrait(k);
     // ComfyUI で描いた顔(faces/<who>_<expr>.webp、会話用は <who>_icon.webp)。読めなければドット絵の顔のまま
@@ -1423,7 +1430,7 @@ export async function mount(container, host = {}) {
         if (behindPass) return;
         drawStack(s, sx(p.x), sy(p.y), p.a);
     }
-    const carStack = (c) => (c.up ? stacks : flipped)[c.model];
+    const carStack = (c) => (c.up ? runCars() : run?.mode === "special" ? colorFlipped : flipped)[c.model];
     /** 落とし穴に落ちる物は、穴の口から下を隠す */
     function clipHole(h) {
         g.save();
@@ -1440,14 +1447,14 @@ export async function mount(container, host = {}) {
             if (!!f.behind !== behindPass) return;
             const alpha = clamp(1 - (f.t - 0.8) / 0.5, 0, 1);
             if (f.hole) { clipHole(f.hole); drawStack(s, sx(c.x), sy(c.y) + f.z * 0.7, turn, alpha); g.restore(); return; }
-            if (c.flip) drawRolled(g, stacks[c.model], sx(c.x), sy(c.y) + f.z, turn, rollOf(c), 0, alpha);
+            if (c.flip) drawRolled(g, runCars()[c.model], sx(c.x), sy(c.y) + f.z, turn, rollOf(c), 0, alpha);
             else drawStack(s, sx(c.x), sy(c.y) + f.z, turn, alpha);
             return;
         }
         if (behindPass) return;
         if (c.flip) {
             const k = clamp(c.flip.t / PH.FLIP_T, 0, 1);
-            drawRolled(g, stacks[c.model], sx(c.x), sy(c.y), turn, rollOf(c), Math.sin(Math.PI * k) * 16);
+            drawRolled(g, runCars()[c.model], sx(c.x), sy(c.y), turn, rollOf(c), Math.sin(Math.PI * k) * 16);
         } else drawStack(s, sx(c.x), sy(c.y), turn);
     }
     /** 転がっている角度(長い軸のまわり)。起きていれば 0、裏返っていれば PI から始まる */
@@ -1637,7 +1644,7 @@ export async function mount(container, host = {}) {
         // 予備の消しゴム
         text(tr("lives"), 330, 5, 12, COL.gray);
         for (let i = 0; i < run.lives; i++) {
-            const b = stacks[run.car].get(-Math.PI / 2 + 0.0001);
+            const b = runCars()[run.car].get(-Math.PI / 2 + 0.0001);
             g.drawImage(b.img, 0, 0, b.img.width, b.img.height, 370 + i * 20, 2, b.img.width * 0.4, b.img.height * 0.4);
         }
         text(`${tr("score")} ${String(run.score).padStart(6, "0")}`, W - 8, 5, 12, COL.yellow, "right");
@@ -1671,13 +1678,16 @@ export async function mount(container, host = {}) {
     }
     function drawPanel() {
         if (ctx.story || !["aim", "cpu", "moving", "wait", "place", "roundEnd", "clear"].includes(ctx.state)) return;
-        const { x, y } = panelPos;
+        g.save();
+        g.translate(panelPos.x, panelPos.y);
+        g.scale(PANEL_K, PANEL_K);
+        const x = 0, y = 0;
         const f = panelFace();
         const id = Object.keys(meta).find((k) => meta[k].who === f.who) || "p";
         const color = meta[id]?.color || COL.yellow;
         // 枠
-        g.fillStyle = "rgba(4,8,24,0.88)"; g.fillRect(x, y, PANEL.w, PANEL.h);
-        g.strokeStyle = color; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, PANEL.w - 2, PANEL.h - 2);
+        g.fillStyle = "rgba(4,8,24,0.88)"; g.fillRect(x, y, 150, 156);
+        g.strokeStyle = color; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, 148, 154);
         // 顔(背景は人の色の光)
         const px = x + 6, py = y + 6, ps = 120;
         g.save();
@@ -1719,6 +1729,7 @@ export async function mount(container, host = {}) {
             g.fillStyle = "rgba(255,255,255,0.4)"; g.fillRect(gx - 1, y + 146, 14, 1);
             g.fillStyle = COL.cyan; g.fillRect(gx + 5 + Math.round(st.aim.spin * 6), y + 144, 3, 3);
         }
+        g.restore();
     }
     function drawBanner() {
         const b = ctx.banner;
@@ -1799,8 +1810,9 @@ export async function mount(container, host = {}) {
             g.fillRect(x - 90, y - 62, 180, 120);
             if (on) { g.strokeStyle = COL.yellow; g.lineWidth = 2; g.strokeRect(x - 89, y - 61, 178, 118); }
             const a = on ? ctx.t * 1.2 : -2.4;
-            drawShadow(stacks[id], x, y - 6, a);
-            drawStack(stacks[id], x, y - 6, a);
+            const sel = carSet(ctx.mode)[id];
+            drawShadow(sel, x, y - 6, a);
+            drawStack(sel, x, y - 6, a);
             text(loc(carDefs[id].name), x, y + 26, 12, on ? COL.white : COL.gray, "center");
         });
         const id = m.options[m.sel], d = carDefs[id];

@@ -195,13 +195,7 @@
       "bg": "old japanese candy shop storefront, dagashi, wooden bench, summer afternoon, cicadas, ramune bottles",
       "private_prompt": "wearing a light summer yukata, sitting on a wooden bench in front of an old candy shop, eating a popsicle, summer evening",
       "desk": [
-        {
-          "type": "rect",
-          "x": 0,
-          "y": 0,
-          "w": 500,
-          "h": 230
-        }
+        { "type": "rect", "x": 0, "y": -40, "w": 500, "h": 310 }
       ],
       "obstacles": [
         {
@@ -369,13 +363,7 @@
       "bg": "university lecture hall, long wooden desks, chalkboard, afternoon sunlight through windows",
       "private_prompt": "wearing a cardigan and glasses, sitting in an empty university lecture hall, reading a book, afternoon sunlight",
       "desk": [
-        {
-          "type": "rect",
-          "x": 0,
-          "y": 0,
-          "w": 560,
-          "h": 200
-        }
+        { "type": "rect", "x": 0, "y": -45, "w": 560, "h": 290 }
       ],
       "obstacles": [
         {

@@ -6,9 +6,11 @@ sprite-stacking スキルの views_to_slices.py でスライス列(横一列の 
   python tools/flick_cars.py                 # 全車
   python tools/flick_cars.py wedge arrow     # 指定した車だけ
   python tools/flick_cars.py --check DIR     # 確認用の check.png / viewer.html も DIR に出す
+  (毎回 単色版 <id>.png とフルカラー版 <id>_color.png の両方を作る)
 
 座標: SIDE は機首が左。x = 機首からの距離(0..L-1)、y = 中心からの横位置、z = 地面からの高さ。
-TOP は機首が下(スキルの決まり)。単色ゴムの消しゴムなので、色は 1色の濃淡だけで描く。
+TOP は機首が下(スキルの決まり)。クラシック用は単色ゴムの消しゴムなので 1色の濃淡だけで描き、
+スペシャル用(<id>_color.png)は塗装した車のフルカラー(ガラス・タイヤ・ライト・ストライプ)で描く。
 実在の車名・ロゴは使わない(全部オリジナルのデザイン)。
 """
 
@@ -46,7 +48,7 @@ def lerp_pts(pts, x):
 CARS = {
     # くさび型の低いミッドシップ(ブームの主役の雰囲気)
     "wedge": dict(
-        color=(70, 140, 235), L=48, W=24, clear=2, wr=4, wheels=[9, 38],
+        color=(70, 140, 235), stripe=(250, 250, 250), L=48, W=24, clear=2, wr=4, wheels=[9, 38],
         belt=[(0, 4), (12, 6), (30, 8), (47, 8)],
         plan=[(0, 8), (4, 11), (10, 12), (47, 12)],
         cabin=[(15, 8), (22, 12), (32, 12), (40, 8)], cw=8,
@@ -54,7 +56,7 @@ CARS = {
     ),
     # 長い鼻先のガルウイング・クーペ
     "gull": dict(
-        color=(245, 120, 170), L=48, W=24, clear=2, wr=4, wheels=[10, 37],
+        color=(245, 120, 170), stripe=(250, 250, 250), L=48, W=24, clear=2, wr=4, wheels=[10, 37],
         belt=[(0, 5), (8, 6), (40, 7), (47, 7)],
         plan=[(0, 9), (5, 11), (12, 12), (44, 12), (47, 11)],
         cabin=[(17, 7), (24, 12), (31, 12), (39, 8), (44, 7)], cw=8,
@@ -62,7 +64,7 @@ CARS = {
     ),
     # 大きなリアウイングの GT
     "wing": dict(
-        color=(245, 205, 60), L=48, W=24, clear=2, wr=4, wheels=[9, 37],
+        color=(245, 205, 60), stripe=(30, 30, 36), L=48, W=24, clear=2, wr=4, wheels=[9, 37],
         belt=[(0, 4), (10, 6), (34, 7), (47, 7)],
         plan=[(0, 9), (4, 11), (9, 12), (47, 12)],
         cabin=[(16, 7), (22, 11), (30, 11), (37, 7)], cw=7,
@@ -71,7 +73,7 @@ CARS = {
     ),
     # 前に小さいタイヤが4つある6輪のレーサー
     "six": dict(
-        color=(90, 200, 120), L=48, W=24, clear=2, wr=3, wheels=[6, 14, 39], wr_rear=4,
+        color=(90, 200, 120), stripe=(250, 250, 250), L=48, W=24, clear=2, wr=3, wheels=[6, 14, 39], wr_rear=4,
         belt=[(0, 4), (18, 5), (30, 7), (47, 7)],
         plan=[(0, 6), (3, 9), (8, 12), (47, 12)],
         cabin=[(21, 7), (25, 10), (30, 10), (33, 7)], cw=4,
@@ -80,7 +82,7 @@ CARS = {
     ),
     # 丸いボディのロードスター
     "roadster": dict(
-        color=(240, 240, 232), L=46, W=24, clear=2, wr=4, wheels=[9, 36],
+        color=(240, 240, 232), stripe=(220, 40, 50), L=46, W=24, clear=2, wr=4, wheels=[9, 36],
         belt=[(0, 5), (6, 7), (38, 7), (45, 6)],
         plan=[(0, 8), (3, 11), (8, 12), (40, 12), (45, 10)],
         cabin=[(18, 7), (21, 10), (23, 10), (24, 9), (30, 9), (32, 7)], cw=9,
@@ -88,7 +90,7 @@ CARS = {
     ),
     # 尻の長い耐久レーサー
     "tail": dict(
-        color=(250, 140, 60), L=52, W=24, clear=2, wr=4, wheels=[10, 38],
+        color=(250, 140, 60), stripe=(250, 250, 250), L=52, W=24, clear=2, wr=4, wheels=[10, 38],
         belt=[(0, 4), (12, 6), (34, 8), (51, 6)],
         plan=[(0, 8), (5, 11), (11, 12), (46, 12), (51, 10)],
         cabin=[(16, 8), (23, 12), (29, 12), (40, 8)], cw=7,
@@ -96,7 +98,7 @@ CARS = {
     ),
     # 箱型の重い GT(ライバルのボス用)
     "brick": dict(
-        color=(150, 110, 220), L=48, W=26, clear=2, wr=4, wheels=[10, 37],
+        color=(150, 110, 220), stripe=(245, 205, 60), L=48, W=26, clear=2, wr=4, wheels=[10, 37],
         belt=[(0, 6), (4, 8), (44, 8), (47, 7)],
         plan=[(0, 11), (3, 13), (47, 13)],
         cabin=[(16, 8), (20, 13), (33, 13), (38, 8)], cw=9,
@@ -109,11 +111,33 @@ def shade(c, k):
     return tuple(int(max(0, min(255, v * k))) for v in c)
 
 
-def build_views(spec):
-    """4面図(RGBA の numpy 配列 4枚)を描く"""
+# フルカラー版の部品の色(ボディ以外)
+PARTS = {
+    "glass": (70, 105, 150),   # 窓ガラス(青みのある濃い色)
+    "tire": (36, 36, 42),      # タイヤ
+    "hub": (190, 192, 200),    # ホイール(銀)
+    "head": (255, 248, 210),   # ヘッドライト
+    "tail": (225, 40, 40),     # テールランプ
+    "grille": (40, 40, 46),    # グリル・ウイングの支柱
+}
+
+
+def build_views(spec, full=False):
+    """4面図(RGBA の numpy 配列 4枚)を描く。full=True でフルカラー(スペシャル用)"""
     L, W = spec["L"], spec["W"]
     hw_max = W // 2
     base = spec["color"]
+    stripe = spec.get("stripe", base)
+
+    def P(part):
+        """部品の色。単色版はボディ色(濃淡は呼び出し側の係数だけ)"""
+        if not full:
+            return base
+        return stripe if part == "stripe" else PARTS[part]
+
+    # フルカラー版は部品ごとに色が違うので、単色版の濃淡の係数を 1.0 付近に戻す
+    def S(part, k_mono, k_full=1.0):
+        return shade(P(part), k_full if full else k_mono)
     clear, wr = spec["clear"], spec["wr"]
     wheels = spec["wheels"]
     radii = [wr] * len(wheels)
@@ -150,18 +174,21 @@ def build_views(spec):
                 if z == clear:
                     col = shade(base, 0.78)
             if ct is not None and b is not None and round(b) < z <= round(ct):
-                col = shade(base, 0.62)  # 窓(凹み)
+                col = S("glass", 0.62)  # 窓(凹み)
                 if z == round(ct) or x in (cx0, cx1):
                     col = shade(base, 1.0)
             if wh is not None and z <= 2 * wh[1] - 1:
                 d = ((x - wh[0]) ** 2 + (z - (wh[1] - 0.5)) ** 2) ** 0.5
-                col = shade(base, 0.5) if d > wh[1] - 1.6 else shade(base, 0.8)
+                col = S("tire", 0.5) if d > wh[1] - 1.6 else S("hub", 0.8)
             if wing:
                 x0, x1, z0, z1, struts, _ = wing
                 if x0 <= x <= x1 and z0 <= z <= z1:
                     col = shade(base, 1.08 if z == z1 else 0.85)
                 if x in struts and b is not None and round(b) < z < z0:
-                    col = shade(base, 0.7)
+                    col = S("grille", 0.7)
+            # 横のストライプ(フルカラーのみ): ベルトラインの 2段下
+            if full and col == shade(base, 0.92) and b is not None and z == round(b) - 2 and wh is None:
+                col = shade(stripe, 1.0)
             if col:
                 side[r, x] = (*col, 255)
     # ドアの線(縦の細い溝)
@@ -192,15 +219,15 @@ def build_views(spec):
                         if z <= (belt_end or 0):
                             col = shade(base, 0.82)  # 鼻先 / 尻の面
                 if belt_max < z <= cab_max and ay <= cw - (1 if z == cab_max else 0):
-                    col = shade(base, 0.62 if z < cab_max else 1.0)
+                    col = S("glass", 0.62) if z < cab_max else shade(base, 1.0)
                 if z < clear and wheel_col:
-                    col = shade(base, 0.5)
+                    col = S("tire", 0.5)
                 if wing:
                     x0, x1, z0, z1, struts, sy = wing
                     if z0 <= z <= z1 and ay <= hw_max - 1:
                         col = shade(base, 1.08 if z == z1 else 0.85)
                     if belt_max < z < z0 and abs(ay - sy) < 1:
-                        col = shade(base, 0.7)
+                        col = S("grille", 0.7)
                 if col:
                     v[r, i] = (*col, 255)
         # ライト
@@ -212,14 +239,14 @@ def build_views(spec):
                 continue
             if is_back:
                 if hw_max - 6 <= ay <= hw_max - 2:
-                    v[r, i, :3] = shade(base, 0.55)
+                    v[r, i, :3] = S("tail", 0.55)
             else:
                 if spec["lights"] == "round" and hw_max - 6 <= ay <= hw_max - 3:
-                    v[r, i, :3] = shade(base, 1.18)
+                    v[r, i, :3] = S("head", 1.18)
                 elif spec["lights"] in ("slit", "pop") and hw_max - 7 <= ay <= hw_max - 2:
-                    v[r, i, :3] = shade(base, 1.15)
+                    v[r, i, :3] = S("head", 1.15)
                 if ay < 3:
-                    v[r, i, :3] = shade(base, 0.6)  # グリル
+                    v[r, i, :3] = S("grille", 0.6)  # グリル
         return v
 
     front = cross(False)
@@ -238,13 +265,21 @@ def build_views(spec):
             if cx0 <= x <= cx1 and ay <= cw:
                 ct, b = cabin_top(x), belt(x)
                 is_glass = ct is not None and b is not None and ct - b >= 2.5
-                col = shade(base, 0.62) if is_glass and ay <= cw - 1 else shade(base, 1.1)
+                col = S("glass", 0.62) if is_glass and ay <= cw - 1 else shade(base, 1.1)
             if wing and wing[0] <= x <= wing[1] and ay <= hw_max - 1:
                 col = shade(base, 1.08 if x not in (wing[0], wing[1]) else 0.85)
             top[row, i] = (*col, 255)
         # ボンネットの中心線
-    for x in range(2, cx0 - 1):
-        top[L - 1 - x, W // 2, :3] = shade(base, 0.85)
+    if full:
+        # 2本のレーシングストライプ(窓の上は通らない)
+        for x in range(L):
+            for i in range(W):
+                ay = abs(i - (W - 1) / 2)
+                if 1 <= ay <= 2.5 and top[L - 1 - x, i, 3] and top[L - 1 - x, i, :3].tolist() != list(PARTS["glass"]):
+                    top[L - 1 - x, i, :3] = shade(stripe, 1.0)
+    else:
+        for x in range(2, cx0 - 1):
+            top[L - 1 - x, W // 2, :3] = shade(base, 0.85)
     if spec["lights"] == "pop":
         for x in (3, 4):
             for i in range(W):
@@ -277,20 +312,21 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     work = a.check or (ROOT / "tools" / "_flick_work")
     work.mkdir(parents=True, exist_ok=True)
-    for name in names:
+    for name, full in [(n, f) for n in names for f in (False, True)]:
         spec = CARS[name]
-        views = build_views(spec)
+        views = build_views(spec, full)
         H = views[1].shape[0]
-        sheet_path = work / f"{name}_views.png"
+        stem = f"{name}_color" if full else name
+        sheet_path = work / f"{stem}_views.png"
         sheet(views).save(sheet_path)
-        out = OUT_DIR / f"{name}.png"
+        out = OUT_DIR / f"{stem}.png"
         cmd = [sys.executable, str(SLICER), str(sheet_path), str(out), "--slices", str(H),
                "--order", "auto", "--top-nose", "down", "--side-nose", "left",
                "--colours", "0", "--shade", "0.12", "--dark-thresh", "0"]
         if a.check:
-            cmd += ["--preview", str(work / f"{name}_check.png"), "--html", str(work / f"{name}_viewer.html")]
+            cmd += ["--preview", str(work / f"{stem}_check.png"), "--html", str(work / f"{stem}_viewer.html")]
         res = subprocess.run(cmd, capture_output=True, text=True)
-        print(f"[{name}] slices={H} {res.stdout.strip()} {res.stderr.strip()}")
+        print(f"[{stem}] slices={H} {res.stdout.strip()} {res.stderr.strip()}")
         if res.returncode:
             sys.exit(res.returncode)
 
