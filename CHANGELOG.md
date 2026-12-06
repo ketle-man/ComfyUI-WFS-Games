@@ -2,16 +2,25 @@
 
 The pack version (`pyproject.toml`) changes with every release. Each game also has its own `version` in its `game.json`, which changes only when that game changes. Games keep being improved after release; each entry below lists the games it touched with their new game versions.
 
-## v0.9.0 — Vector Horizon (game 13)
+## v0.9.0 — Flick Heart & Vector Horizon (games 12-13)
 
-- **Vector Horizon** (`vector-horizon`, game 0.2.0) — new: a 3D neon wireframe shooter, ported from the standalone React + three.js project to a native ES-module WFS game.
-  - Six sectors — Synthwave Horizon, Cyber Metropolis, Orbital Matrix, Crimson Wasteland, Verdant Ruins and Stratosphere Range — each ending with a boss (Monolith Core MK-I, Aegis Sentinel V-02, Omega Tesseract Zero, Siege Titan Goliath, Arachne Walker Widow, Skyfall Bastion X-9). Wireframe squadrons, boost rings, destructible scenery and full-screen bloom.
-  - The last three sectors add ground wars: tank columns fire heavy shells, four-legged walkers fire bursts, and missile pods launch homing missiles. Each new boss has its own pattern: Goliath artillery and mortar barrages, Arachne leg lasers and ground shockwaves, Skyfall homing salvos and vertical missile rain.
-  - Mouse aiming with `WASD` / arrow steering, twin bolts, a lock-on homing volley (up to 6 targets), barrel roll and a combo multiplier. Easy / normal / hard change shield and damage; high score is kept in `localStorage`.
-  - Procedural WebAudio music and sound effects per sector, plus a plain-DOM HUD (title sector select, pause, stage clear / victory / game over) localized in English, Japanese and Chinese.
-  - Image prompts: style, the VX-84 interceptor, each sector's scene and landscape (`clear`) prompt, the ending and a defeat scene. Stage prompts are in `web/games/vector-horizon/stages.json`.
+- **Flick Heart** (`flick`, game 0.8.1) — new: a supercar eraser battle from the late-1970s supercar boom.
+  - Kaede flicks little rubber supercars with the back of a click pen across 5 tables (candy shop bench, round cafe table, lecture hall desk, L-shaped office desk, championship final). Knock every rival off the desk; falling off costs a spare eraser.
+  - 6 original eraser cars with their own weight and slide, and a tune-up after each win (staple runners, glued tires, lead weight, stronger pen spring, hollowed-out body). Rivals read the physics before every shot.
+  - Two modes: CLASSIC with plain one-color rubber erasers, and SPECIAL with full-color painted cars and desk items (WARP, DOUBLE SHOT, WEIGHT, PITFALL).
+  - Every car, prop and the pen is drawn with sprite stacking; the cars' slice strips are made by `tools/flick_cars.py`. Kaede's faces are drawn with ComfyUI (`tools/flick_faces/`).
+  - Chiptune BGM written for this game (`songs.js`); `tools/song_overlap.mjs` checks that a game's songs are not too close to the songs of the other games.
+  - Images: Kaede at every win (a private photo when no spare was lost), the ending and a defeat scene.
+- **Vector Horizon** (`vector-horizon`, game 0.3.0) — new: a 3D neon wireframe shooter built with three.js, ported from a standalone React + three.js project to a native ES-module WFS game.
+  - Pilot Mio flies the VX-84 interceptor through six sectors — Synthwave Horizon, Cyber Metropolis, Orbital Matrix, Crimson Wasteland, Verdant Ruins and Stratosphere Range — each ending with its own boss. The ship AI VEGA briefs her before each sector and talks after each clear.
+  - The last three sectors are ground wars: tank columns, four-legged walkers and missile pods fire shells, bursts and homing missiles.
+  - Mouse aiming with `WASD` / arrow steering, a lock-on homing volley (up to 6 targets), barrel roll and combos. Menus work with the keyboard; a gamepad also works.
+  - 5 pink hearts per sector: collect all 5 for a private photo of Mio instead of the victory shot.
+  - On game over: continue from the sector start (score back to the sector start) or give up (generates the defeat scene).
+  - Mio's faces for the dialogue box are drawn with ComfyUI (`tools/vector_faces/`).
+  - Fixes from the port: meshes and GPU buffers are freed when enemies leave, rendering stops while paused, keys are released when the window loses focus.
   - three.js r186 post-processing addons (EffectComposer, RenderPass, UnrealBloomPass, RoomEnvironment) are vendored in `web/vendor/three/addons/`.
-- README: Vector Horizon row, controls, and a three.js third-party note.
+- README: Flick Heart and Vector Horizon rows, controls and screenshots; a three.js third-party note.
 
 ## v0.8.0 — Lucky Heart (game 11)
 
