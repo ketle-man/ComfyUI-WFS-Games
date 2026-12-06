@@ -1,0 +1,111 @@
+{
+  "heroine": { "name": { "en": "Mio", "ja": "ミオ", "zh": "澪" } },
+  "ai": { "name": { "en": "VEGA", "ja": "ヴェガ", "zh": "织女" } },
+  "prompts": {
+    "style": "retro artstyle, 1980s (style), anime screencap, cel shading, synthwave, neon lights, retro-futuristic, glowing vector lines",
+    "character": "1girl, solo, adult, fighter pilot, (long magenta hair:1.2), high ponytail, violet eyes, black and magenta pilot jacket, white bodysuit, headset, visor pushed up on forehead",
+    "character_private": "1girl, solo, adult, (long magenta hair:1.2), loose hair, violet eyes, oversized black hoodie with neon print, bike shorts, sneakers, relaxed smile",
+    "victory": "victory pose, peace sign, confident smile, looking at viewer, white and cyan wireframe jet fighter behind her",
+    "worn": "battle-worn, scratches on pilot jacket, sweat, tired but determined smile, white and cyan wireframe jet fighter behind her",
+    "ending": "standing in front of a white and cyan wireframe jet fighter on a neon runway at sunrise, giant striped retro sun, wind in hair, triumphant smile, saluting, wide shot",
+    "gameover": "sitting in a damaged cockpit, sparks, cracked visor, red warning lights, exhausted, tears, defeated",
+    "negative": "realistic, photorealistic, 3d, blurry, text, watermark, signature, nude, nsfw, nipples, child",
+    "private_negative": "pilot jacket, bodysuit, helmet, visor, cockpit",
+    "gameover_negative": "smile, victory"
+  },
+  "intro": [
+    { "speaker": "narr", "text": { "en": "Year 2084. A rogue program has turned the six sectors of the neon grid into wireframe fortresses.", "ja": "2084年。暴走したプログラムが、ネオン・グリッドの6つのセクターをワイヤーフレームの要塞に変えた。", "zh": "2084年。失控的程序把霓虹网格的六个星区变成了线框要塞。" } },
+    { "speaker": "ai", "text": { "en": "Mio, the VX-84 is ready. Mouse to aim, WASD to steer, left click or Space to fire.", "ja": "ミオ、VX-84 発進準備完了。マウスで照準、WASD で移動、左クリックか Space で射撃です。", "zh": "澪，VX-84 准备完毕。鼠标瞄准，WASD 移动，左键或 Space 射击。" } },
+    { "speaker": "ai", "text": { "en": "Hold right click or F to mark up to six targets, then let go for a homing volley. Shift or E rolls through enemy fire.", "ja": "右クリックか F を押したまま照準を動かすと最大6機をロックオン。離すとホーミング弾です。Shift か E のバレルロールで弾をかわせます。", "zh": "按住右键或 F 移动准星，最多锁定6个目标，松开发射追踪弹。Shift 或 E 翻滚可以躲开子弹。" } },
+    { "speaker": "heroine", "text": { "en": "Got it, VEGA. VX-84, launching!", "ja": "了解、ヴェガ。VX-84、出るよ!", "zh": "明白，织女。VX-84，出击！" } }
+  ],
+  "ending": [
+    { "speaker": "ai", "text": { "en": "The last fortress is down. All six sectors are free.", "ja": "最後の要塞、沈黙。6つのセクターすべて解放されました。", "zh": "最后的要塞沉默了。六个星区全部解放。" } },
+    { "speaker": "heroine", "text": { "en": "Look, VEGA. The sun is coming up over the grid.", "ja": "見て、ヴェガ。グリッドの向こうから太陽が昇ってくる。", "zh": "你看，织女。太阳从网格那头升起来了。" } },
+    { "speaker": "heroine", "text": { "en": "Let's fly home. The long way.", "ja": "帰ろう。遠回りしてね。", "zh": "回家吧。绕远一点。" } }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "number": "01",
+      "name": { "en": "Synthwave Horizon", "ja": "ネオン・グリッド地平線", "zh": "霓虹网格地平线" },
+      "subtitle": { "en": "Cross the Outrun canyon toward the crimson electronic sun.", "ja": "アウトラン峡谷を越え、紅蓮の電子太陽へ向かえ。", "zh": "穿越落日峡谷，飞向绯红的电子太阳。" },
+      "bg": "endless magenta wireframe canyon at night, cyan neon grid floor, giant striped retro sun on the horizon, purple sky",
+      "boss_bg": "a colossal wireframe monolith exploding into glowing magenta shards above a neon canyon in background, shockwave rings, giant striped retro sun",
+      "private_prompt": "sitting on the hood of a retro sports car at a neon roadside diner at night, drinking soda from a straw, palm trees",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Sector 1, Synthwave Horizon. A monolith core is waiting past the canyon.", "ja": "セクター1、ネオン・グリッド地平線。峡谷の先にモノリスの中枢がいます。", "zh": "第1星区，霓虹网格地平线。峡谷尽头有巨石核心。" } },
+        { "speaker": "ai", "text": { "en": "Five pink hearts will drift through each sector. Fly through all of them!", "ja": "各セクターにはピンクのハートが5つ流れてきます。機体でくぐって全部集めて!", "zh": "每个星区会飘来5颗粉色爱心。驾驶战机穿过去，全部收集！" } }
+      ],
+      "clear": [ { "speaker": "heroine", "text": { "en": "Monolith down. The canyon's glowing again.", "ja": "モノリス撃破。峡谷にまた光が戻ったね。", "zh": "巨石击破。峡谷又亮起来了。" } } ]
+    },
+    {
+      "id": 2,
+      "number": "02",
+      "name": { "en": "Cyber Metropolis", "ja": "電脳ハイウェイ都市", "zh": "赛博都市高速公路" },
+      "subtitle": { "en": "Break through the wireframe skyscraper corridor and its data gates.", "ja": "摩天楼のワイヤーフレーム回廊とデータゲートを突破せよ。", "zh": "突破摩天楼线框回廊与数据之门。" },
+      "bg": "neon cyber metropolis at night, towering teal and amber wireframe skyscrapers, glowing data gates over a wide highway",
+      "boss_bg": "a huge wireframe war machine collapsing in a burst of amber and teal lines between neon skyscrapers in background",
+      "private_prompt": "playing a retro arcade cabinet in a neon game center at night, holding the joystick, excited smile, glowing screens",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Sector 2, Cyber Metropolis. The Aegis Sentinel guards the highway.", "ja": "セクター2、電脳ハイウェイ都市。ハイウェイをイージス・センチネルが守っています。", "zh": "第2星区，赛博都市。神盾哨兵守着高速公路。" } },
+        { "speaker": "heroine", "text": { "en": "Neon all the way down. I'd love to walk here someday.", "ja": "どこまでもネオンだね。いつか歩いてみたいな。", "zh": "到处都是霓虹。真想哪天来逛逛。" } }
+      ],
+      "clear": [ { "speaker": "heroine", "text": { "en": "The city lights are ours again.", "ja": "街の灯り、取り戻したよ。", "zh": "城市的灯光夺回来了。" } } ]
+    },
+    {
+      "id": 3,
+      "number": "03",
+      "name": { "en": "Orbital Matrix", "ja": "軌道マトリックス回廊", "zh": "轨道矩阵回廊" },
+      "subtitle": { "en": "Reach the deepest trench and destroy the Omega core.", "ja": "高次元トレンチ最深部、オメガ中枢を破壊せよ。", "zh": "抵达高维壕沟最深处，摧毁欧米茄中枢。" },
+      "bg": "deep orbital trench, emerald and magenta wireframe octagonal tunnel, starfield, a distant planet and moon",
+      "boss_bg": "a giant wireframe hypercube shattering into green and pink lines in background, supernova shockwave, starfield",
+      "private_prompt": "space station observation deck, looking at a blue planet through a huge window, holding a mug of cocoa, soft smile",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Sector 3, Orbital Matrix. The Omega Tesseract fires in rings - watch the gaps.", "ja": "セクター3、軌道マトリックス回廊。オメガ・テッセラクトは輪の形に撃ってきます。すき間を見て。", "zh": "第3星区，轨道矩阵回廊。欧米茄超立方体会发射环形弹幕，注意空隙。" } }
+      ],
+      "clear": [ { "speaker": "heroine", "text": { "en": "So many stars out here... OK, back to work.", "ja": "星がいっぱい……よし、次いこう。", "zh": "好多星星……好，继续前进。" } } ]
+    },
+    {
+      "id": 4,
+      "number": "04",
+      "name": { "en": "Crimson Wasteland", "ja": "紅蓮の荒野", "zh": "绯红荒原" },
+      "subtitle": { "en": "Storm the burning badlands and break the siege titan's artillery line.", "ja": "灼熱の荒野を突破し、攻城巨神の砲列を沈黙させろ。", "zh": "冲过燃烧的荒原，摧毁攻城巨神的炮列。" },
+      "bg": "burning crimson wasteland battlefield at dusk, wireframe ruins and shattered pylons, glowing orange grid floor, smoke and embers",
+      "boss_bg": "a super-heavy wireframe tank exploding into molten orange shards on a crimson wasteland in background, shockwave rings across the ground",
+      "private_prompt": "sitting at the edge of a desert motel swimming pool at sunset, dipping feet in the water, neon motel sign, holding a popsicle",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Sector 4 is a ground war. Tanks, walkers and missile pods - and Goliath's mortars from above.", "ja": "セクター4からは地上戦です。戦車・歩行戦車・ミサイルポッド、それにゴライアスの砲撃が降ってきます。", "zh": "第4星区开始是地面战。坦克、步行战车、导弹巢，还有歌利亚从天而降的炮击。" } },
+        { "speaker": "heroine", "text": { "en": "Then I'll fly low and fast.", "ja": "じゃあ、低く速く飛ぶだけ。", "zh": "那就飞得又低又快。" } }
+      ],
+      "clear": [ { "speaker": "heroine", "text": { "en": "The guns are quiet. Phew, it's hot down here.", "ja": "砲撃が止んだ。ふう、ここ暑すぎ。", "zh": "炮声停了。呼，这里太热了。" } } ]
+    },
+    {
+      "id": 5,
+      "number": "05",
+      "name": { "en": "Verdant Ruins", "ja": "翡翠遺跡", "zh": "翡翠遗迹" },
+      "subtitle": { "en": "Thread the overgrown ruins and bring down the four-legged hunter.", "ja": "密林の遺跡を抜け、四脚の狩人を撃ち落とせ。", "zh": "穿过密林遗迹，击落四足猎手。" },
+      "bg": "overgrown jungle ruins at night, giant wireframe trees and stepped stone shrines, emerald and violet neon lines, fireflies",
+      "boss_bg": "a four-legged wireframe war machine collapsing in jungle ruins in background, violet and lime sparks, giant neon trees",
+      "private_prompt": "treehouse cafe in a jungle at night, string lights, sitting by the window with a tropical drink, fireflies outside",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Sector 5, Verdant Ruins. Arachne sweeps lasers with its legs and stomps out shockwaves.", "ja": "セクター5、翡翠遺跡。アラクネは脚からレーザーを払い、踏みつけで衝撃波を出します。", "zh": "第5星区，翡翠遗迹。阿剌克涅会用腿扫射激光，踏地放出冲击波。" } }
+      ],
+      "clear": [ { "speaker": "heroine", "text": { "en": "The fireflies are back. Pretty.", "ja": "ホタルが戻ってきた。きれい。", "zh": "萤火虫回来了。真美。" } } ]
+    },
+    {
+      "id": 6,
+      "number": "06",
+      "name": { "en": "Stratosphere Range", "ja": "成層圏ミサイル演習場", "zh": "平流层导弹靶场" },
+      "subtitle": { "en": "Climb into the missile range and silence the Skyfall Bastion.", "ja": "成層圏のミサイル網を抜け、スカイフォール要塞を沈黙させろ。", "zh": "冲入平流层导弹网，让天降要塞沉默。" },
+      "bg": "stratosphere missile range above the clouds, rows of wireframe missile silos and radar dishes, violet and red neon grid, distant planet",
+      "boss_bg": "a missile fortress breaking apart in the upper atmosphere in background, homing missiles and violet rings scattering, clouds below",
+      "private_prompt": "sitting on the rooftop of a tall tower above the clouds at dawn, headphones around neck, wind in hair, peaceful smile",
+      "story": [
+        { "speaker": "ai", "text": { "en": "Final sector. The Skyfall Bastion fires homing salvos and rains missiles straight down.", "ja": "最終セクターです。スカイフォール要塞は追尾弾と、真上からのミサイルの雨を撃ってきます。", "zh": "最终星区。天降要塞会发射追踪弹，还会从正上方降下导弹雨。" } },
+        { "speaker": "heroine", "text": { "en": "Last one, VEGA. Let's end this.", "ja": "最後だね、ヴェガ。終わらせよう。", "zh": "最后一个了，织女。结束这一切吧。" } }
+      ],
+      "clear": []
+    }
+  ]
+}

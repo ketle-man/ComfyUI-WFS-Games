@@ -1,1 +1,2 @@
 three.js r186 (npm three@0.186.1), MIT License. Files: build/three.module.js, build/three.core.js (unmodified).
+addons/ (for Vector Horizon): examples/jsm environments/RoomEnvironment.js, postprocessing/{EffectComposer,MaskPass,Pass,RenderPass,ShaderPass,UnrealBloomPass}.js, shaders/{CopyShader,LuminosityHighPassShader}.js. The bare 'three' import is rewritten to the relative '../../three.module.js' (no import map in Workflow Studio).

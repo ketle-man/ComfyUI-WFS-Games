@@ -10,3 +10,6 @@ web/games/slot/_*
 # Flick Heart のテスト用ページと、車の4面図の作業フォルダ(ローカルだけで使う)
 web/games/flick/_*
 tools/_flick_work/
+
+# Vector Horizon のテスト用ページ(ローカルだけで使う)
+web/games/vector-horizon/_*
